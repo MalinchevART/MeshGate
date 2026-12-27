@@ -21,9 +21,15 @@ An ordinary MQTT server passes everything to everyone. In MeshGate every place t
 
 | Network tree | Filters along the packet's path |
 |---|---|
-| ![Gateways](docs/images/gateways.png) | ![Filters](docs/images/filters.png) |
-| **Time and usefulness** | **Metro look** |
-| ![Time](docs/images/time.png) | ![Metro](docs/images/metro.png) |
+| ![Network tree](docs/images/gateways.png) | ![Filters along the packet's path](docs/images/filters.png) |
+| **Map** | **Packets in plain words** |
+| ![Map](docs/images/map.png) | ![Packets in plain words](docs/images/packets.png) |
+| **Nodes** | **Trust zones** |
+| ![Nodes](docs/images/nodes.png) | ![Trust zones](docs/images/zones.png) |
+| **Points and trust levels** | **Time and usefulness** |
+| ![Points and trust levels](docs/images/points.png) | ![Time and usefulness](docs/images/time.png) |
+| **Metro look** |  |
+| ![Metro look](docs/images/metro.png) |  |
 
 There are two looks, **NOC** and **Metro**. The pictures show made-up gateways and nodes.
 
