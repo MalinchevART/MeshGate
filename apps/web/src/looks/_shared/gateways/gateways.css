@@ -1,0 +1,154 @@
+/* Единен екран „Гейтове“ (NOC + Метро) — само токени, 13 px, без светене. Височината на работната зона е вързана към екрана,
+ * за да се събира всичко наведнъж; под нея са измервателните панели. */
+.gu { --gu-r: 6px; --gu-f: 13px; --gu-h: clamp(340px, calc(calc(100dvh / var(--z, 1)) - 410px), 760px); display: flex; flex-direction: column; gap: 10px; min-width: 0; font-size: var(--gu-f); color: var(--text-primary); }
+.gu--sp { --gu-r: 12px; }
+.gu *, .gu *::before, .gu *::after { box-sizing: border-box; }
+.gu button, .gu input, .gu select, .gu table { font-family: inherit; font-size: var(--gu-f); }
+.gu :is(.noc-page-title, .sp-head) { margin-bottom: 0; }
+.gu .noc-page-title h1, .gu .sp-head h1 { font-size: 22px; margin: 0; }
+.gu .noc-card__head h2, .gu .sp-panel__head h2 { font-size: 15px; }
+.gu .noc-card, .gu .sp-panel { margin: 0; }
+.gu .noc-page-title p, .gu .sp-head p { font-size: 13px; margin: 2px 0 0; color: var(--text-muted); }
+
+.gu-act { display: flex; gap: 8px; align-items: center; flex-wrap: wrap; }
+.gu-seg { display: inline-flex; border: 1px solid var(--border-default); border-radius: var(--gu-r); overflow: hidden; background: var(--bg-panel); }
+.gu-seg button { min-height: 28px; padding: 2px 11px; font-weight: 600; color: var(--text-muted); background: none; border: 0; border-right: 1px solid var(--border-default); cursor: pointer; }
+.gu-seg button:last-child { border-right: 0; } .gu-seg button.on { color: var(--on-accent); background: var(--accent-primary); }
+.gu-search { width: 190px; min-height: 28px; padding: 3px 9px; color: var(--text-primary); background: var(--bg-surface); border: 1px solid var(--border-default); border-radius: var(--gu-r); }
+.gu-search:focus { outline: 2px solid var(--accent-primary); outline-offset: -1px; }
+
+/* числа + лента „през колко моста“ */
+.gu-top { display: grid; grid-template-columns: minmax(0, 1.15fr) minmax(0, 1fr); gap: 10px; align-items: stretch; }
+.gu-stats { display: grid; grid-template-columns: repeat(5, minmax(0, 1fr)); border: 1px solid var(--border-default); border-radius: var(--gu-r); background: var(--bg-panel); overflow: hidden; }
+.gu-stat { --c: var(--text-primary); display: flex; flex-direction: column; align-items: flex-start; gap: 0; width: 100%; padding: 6px 12px; text-align: left; color: var(--text-primary); background: none; border: 0; border-right: 1px solid var(--border-default); cursor: pointer; }
+.gu-stats > .gu-stat:last-child { border-right: 0; }
+.gu-stat span { font-size: 13px; color: var(--text-muted); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; max-width: 100%; }
+.gu-stat b { font-size: 20px; line-height: 1.2; font-variant-numeric: tabular-nums; color: var(--c); }
+.gu-stat:hover { background: color-mix(in srgb, var(--accent-primary) 8%, var(--bg-panel)); }
+.gu-via { display: flex; flex-direction: column; gap: 3px; padding: 5px 10px 6px; border: 1px solid var(--border-default); border-radius: var(--gu-r); background: var(--bg-panel); min-width: 0; }
+.gu-via__t { font-size: 13px; color: var(--text-muted); }
+.gu-via__bar { display: flex; gap: 3px; flex: 1; min-height: 34px; }
+.gu-via__bar button { --c: var(--text-muted); min-width: max-content; display: flex; flex-direction: column; justify-content: center; align-items: flex-start; padding: 2px 9px; line-height: 1.15; color: var(--text-primary); cursor: pointer; border: 1px solid color-mix(in srgb, var(--c) 60%, var(--border-default)); border-radius: calc(var(--gu-r) - 2px); background: color-mix(in srgb, var(--c) 20%, var(--bg-panel)); }
+.gu-via__bar button b { font-size: 16px; font-variant-numeric: tabular-nums; } .gu-via__bar button span { font-size: 13px; color: var(--text-muted); white-space: nowrap; }
+.gu-via__bar button.on { outline: 2px solid var(--c); outline-offset: 1px; background: color-mix(in srgb, var(--c) 38%, var(--bg-panel)); }
+
+/* филтри */
+.gu-pick { display: flex; gap: 5px; align-items: center; flex-wrap: wrap; }
+.gu-chip { --c: var(--accent-primary); display: inline-flex; align-items: center; gap: 6px; min-height: 26px; padding: 1px 10px; font-weight: 600; color: var(--text-primary); cursor: pointer; background: var(--bg-panel); border: 1px solid var(--border-default); border-radius: 14px; }
+.gu-chip b { font-weight: 600; font-size: 13px; color: var(--text-muted); font-variant-numeric: tabular-nums; }
+.gu-chip:hover { border-color: var(--accent-primary); }
+.gu-chip.on { color: var(--on-accent); background: var(--accent-primary); border-color: var(--accent-primary); } .gu-chip.on b { color: var(--on-accent); }
+.gu-chip--br i { width: 9px; height: 9px; border-radius: 2px; background: var(--c); }
+.gu-chip--br.on { color: var(--text-primary); background: color-mix(in srgb, var(--c) 30%, var(--bg-panel)); border-color: var(--c); }
+.gu-sep { width: 1px; height: 18px; background: var(--border-default); margin: 0 3px; }
+.gu-n { margin-left: auto; color: var(--text-muted); font-size: 13px; }
+
+/* работна зона */
+.gu-main { display: grid; grid-template-columns: minmax(0, 1.75fr) minmax(330px, 1fr); gap: 10px; min-height: var(--gu-h); }
+.gu-main > .gu-map, .gu-side { min-height: 0; }
+.gu-map { display: flex; flex-direction: column; contain: size; }
+.gu-map > .kit-viz { flex: 1; display: flex; flex-direction: column; min-height: 0; }
+.gu-map > .kit-viz > .kit-viz__body { flex: 1; min-height: 0; overflow: auto; display: flex; flex-direction: column; }
+.gu-side { display: flex; flex-direction: column; gap: 10px; }
+.gu-detail { flex: 0 0 auto; }
+.gu-listp { flex: 1; min-height: 0; display: flex; flex-direction: column; }
+
+.gu-empty, .gu-hint--pad { color: var(--text-muted); padding: 12px 4px; }
+.gu-hint { color: var(--text-muted); font-size: 13px; padding: 4px 6px; }
+
+/* орбити */
+.gu-orbit { position: relative; flex: 1; min-height: 300px; display: flex; flex-direction: column; }
+.gu-orbit svg { position: absolute; inset: 0; width: 100%; height: 100%; }
+.gu-orbit .gu-hint { position: absolute; left: 4px; bottom: 0; }
+.gu-svgt { font-size: 13px; fill: var(--text-primary); font-family: inherit; paint-order: stroke; stroke: var(--bg-panel); stroke-width: 3.5px; stroke-linejoin: round; } .gu-svgt--n { fill: var(--text-muted); font-size: 13px; } .gu-svgt--c { font-size: 13px; font-weight: 700; fill: var(--accent-primary); }
+.gu-od, .gu-bn { cursor: pointer; outline: none; } .gu-od:focus-visible circle:nth-of-type(2) { stroke: var(--accent-primary); stroke-width: 3; }
+.gu-od { transition: opacity 0.15s; }
+
+/* групи */
+.gu-groups { display: flex; flex-direction: column; gap: 4px; padding: 4px; flex: 1; min-height: 0; } .gu-groups__r { flex: 1; max-height: 130px; }
+.gu-groups__h, .gu-groups__r { display: grid; grid-template-columns: 120px repeat(var(--cols), minmax(0, 1fr)) 76px; gap: 4px; align-items: stretch; }
+.gu-groups__h button { --c: var(--text-muted); display: flex; align-items: center; gap: 5px; min-height: 28px; padding: 2px 7px; font-weight: 600; color: var(--text-primary); background: none; border: 0; border-bottom: 3px solid var(--c); cursor: pointer; overflow: hidden; white-space: nowrap; }
+.gu-groups__h button.on { background: color-mix(in srgb, var(--c) 22%, var(--bg-panel)); } .gu-groups__h button i { width: 9px; height: 9px; border-radius: 2px; background: var(--c); flex: none; }
+.gu-groups__t { align-self: end; text-align: center; color: var(--text-muted); font-size: 13px; }
+.gu-groups__g { --c: var(--text-muted); display: flex; align-items: center; gap: 7px; padding: 4px 9px; font-weight: 700; color: var(--text-primary); background: var(--bg-panel); border: 1px solid var(--border-default); border-left: 4px solid var(--c); border-radius: var(--gu-r); cursor: pointer; }
+.gu-groups__g.on { background: color-mix(in srgb, var(--c) 22%, var(--bg-panel)); border-color: var(--c); } .gu-groups__g i { width: 9px; height: 9px; border-radius: 50%; background: var(--c); }
+.gu-groups__c { --c: var(--accent-primary); --v: 0; min-height: 56px; display: flex; flex-direction: column; align-items: center; justify-content: center; color: var(--text-primary); cursor: pointer; border: 1px solid color-mix(in srgb, var(--c) 50%, var(--border-default)); border-radius: var(--gu-r); background: color-mix(in srgb, var(--c) calc(8% + var(--v) * 42%), var(--bg-panel)); }
+.gu-groups__c b { font-size: 22px; line-height: 1.1; font-variant-numeric: tabular-nums; } .gu-groups__c small { font-size: 13px; color: var(--text-muted); }
+.gu-groups__c--0 { color: var(--text-muted); background: var(--bg-canvas); border-style: dashed; cursor: default; }
+.gu-groups__tot { display: flex; flex-direction: column; align-items: center; justify-content: center; border: 1px solid var(--border-default); border-radius: var(--gu-r); background: var(--bg-surface); }
+.gu-groups__tot b { font-size: 18px; } .gu-groups__tot small { font-size: 13px; color: var(--text-muted); }
+
+/* матрица */
+.gu-heat { display: flex; flex-direction: column; gap: 2px; padding: 2px; }
+.gu-heat__h, .gu-heat__r { display: grid; grid-template-columns: minmax(190px, 1.7fr) repeat(var(--cols), minmax(46px, 1fr)) 40px; gap: 2px; align-items: center; }
+.gu-heat__h { position: sticky; top: 0; z-index: 1; background: var(--bg-panel); padding-bottom: 2px; }
+.gu-heat__h span { --c: var(--text-muted); display: flex; align-items: center; gap: 4px; min-width: 0; font-size: 13px; font-weight: 600; color: var(--text-muted); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; border-bottom: 2px solid var(--c); padding: 0 2px 2px; }
+.gu-heat__h span i { width: 8px; height: 8px; border-radius: 2px; background: var(--c); flex: none; }
+.gu-heat__r.on .gu-heat__gw { background: color-mix(in srgb, var(--accent-primary) 16%, var(--bg-panel)); }
+.gu-heat__gw { display: flex; align-items: center; gap: 6px; min-width: 0; min-height: 24px; padding: 0 6px; text-align: left; color: var(--text-primary); background: none; border: 0; cursor: pointer; border-radius: 4px; overflow: hidden; white-space: nowrap; text-overflow: ellipsis; }
+.gu-heat__gw i { width: 8px; height: 8px; border-radius: 50%; flex: none; }
+.gu-heat__c { --c: var(--accent-primary); --v: 0; display: flex; align-items: center; justify-content: center; min-height: 24px; color: var(--text-primary); cursor: pointer; border: 0; border-radius: 4px; background: color-mix(in srgb, var(--c) calc(10% + var(--v) * 68%), var(--bg-panel)); font-variant-numeric: tabular-nums; }
+.gu-heat__c b { font-weight: 600; font-size: 13px; } .gu-heat__c--0 { color: var(--text-muted); background: var(--bg-canvas); cursor: default; }
+.gu-heat__v { text-align: center; color: var(--text-muted); font-size: 13px; }
+.gu-more { margin: 4px auto; padding: 3px 12px; font-weight: 600; color: var(--text-primary); background: var(--bg-panel); border: 1px solid var(--border-default); border-radius: 14px; cursor: pointer; }
+
+/* таблица */
+.gu-scroll { overflow: auto; flex: 1; min-height: 0; }
+.gu-table { width: 100%; border-collapse: collapse; }
+.gu-table th { position: sticky; top: 0; z-index: 1; text-align: left; font-size: 13px; font-weight: 600; color: var(--text-muted); padding: 4px 8px; background: var(--bg-panel); border-bottom: 1px solid var(--border-default); white-space: nowrap; }
+.gu-table td { padding: 3px 8px; border-bottom: 1px solid color-mix(in srgb, var(--border-default) 55%, transparent); white-space: nowrap; }
+.gu-table .r { text-align: right; font-variant-numeric: tabular-nums; } .gu-table tbody tr { cursor: pointer; } .gu-table tbody tr:hover, .gu-table tbody tr.on { background: color-mix(in srgb, var(--accent-primary) 10%, var(--bg-panel)); }
+.gu-dot { display: inline-block; width: 8px; height: 8px; border-radius: 50%; }
+
+/* списък отдясно */
+.gu-list { flex: 1; min-height: 0; max-height: max(230px, calc(var(--gu-h) - 300px)); overflow: auto; display: flex; flex-direction: column; padding: 2px 4px 4px; }
+.gu-row { display: grid; grid-template-columns: minmax(0, 1fr) auto auto 62px auto; align-items: center; gap: 8px; padding: 1px 4px; border-radius: 4px; border-bottom: 1px solid color-mix(in srgb, var(--border-default) 45%, transparent); }
+.gu-row:not(:has(.gu-q)) { grid-template-columns: minmax(0, 1fr) auto 62px auto; }
+.gu-row.on { background: color-mix(in srgb, var(--accent-primary) 13%, var(--bg-panel)); }
+.gu-row__n { display: flex; align-items: center; gap: 7px; min-width: 0; min-height: 26px; padding: 0; text-align: left; color: var(--text-primary); background: none; border: 0; cursor: pointer; }
+.gu-row__n i { width: 8px; height: 8px; border-radius: 50%; flex: none; } .gu-row__n > span { overflow: hidden; white-space: nowrap; text-overflow: ellipsis; }
+.gu-row__b { display: inline-flex; gap: 3px; } .gu-row__b i { --c: var(--text-muted); width: 9px; height: 9px; border-radius: 2px; border: 1px solid var(--c); background: transparent; opacity: 0.5; } .gu-row__b i.on { background: var(--c); opacity: 1; }
+.gu-row__p { position: relative; display: block; height: 16px; border-radius: 3px; background: var(--bg-surface); overflow: hidden; }
+.gu-row__p i { position: absolute; left: 0; top: 0; bottom: 0; background: color-mix(in srgb, var(--accent-primary) 40%, transparent); } .gu-row__p b { position: absolute; right: 4px; top: 0; font-size: 13px; font-weight: 600; line-height: 16px; font-variant-numeric: tabular-nums; }
+.gu-q { color: var(--status-warning); font-weight: 700; }
+.gu-score { --c: var(--text-muted); display: inline-block; min-width: 30px; text-align: center; padding: 0 6px; font-weight: 700; font-size: 13px; color: var(--c); border: 1.5px solid var(--c); border-radius: 10px; }
+
+/* избран гейт */
+.gu-d { display: flex; flex-direction: column; gap: 6px; padding: 2px 8px 8px; }
+.gu-d__h { display: flex; flex-wrap: wrap; gap: 6px; align-items: center; }
+.gu-pill { --c: var(--text-muted); padding: 0 8px; font-size: 13px; font-weight: 600; border-radius: 10px; color: var(--c); border: 1px solid var(--c); } .gu-pill--q { --c: var(--status-warning); } .gu-pill--pin { --c: var(--accent-primary); }
+.gu-d__k { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 4px; }
+.gu-d__k span { display: flex; flex-direction: column; padding: 1px 8px; border: 1px solid var(--border-default); border-radius: calc(var(--gu-r) - 1px); background: var(--bg-surface); }
+.gu-d__k small, .gu-d__b small, .gu-d__a small { font-size: 13px; color: var(--text-muted); } .gu-d__k b { font-size: 15px; line-height: 1.2; font-variant-numeric: tabular-nums; }
+.gu-d__b { display: flex; flex-wrap: wrap; gap: 5px; align-items: center; }
+.gu-bchip { --c: var(--accent-primary); display: inline-flex; align-items: center; gap: 5px; padding: 0 8px; font-size: 13px; border-radius: 10px; border: 1px solid var(--c); background: color-mix(in srgb, var(--c) 14%, var(--bg-panel)); } .gu-bchip i { width: 8px; height: 8px; border-radius: 2px; background: var(--c); } .gu-bchip b { font-weight: 600; font-variant-numeric: tabular-nums; }
+.gu-d__a { display: flex; gap: 8px; align-items: center; flex-wrap: wrap; } .gu-d__a small { margin-right: auto; }
+.gu-btn { min-height: 26px; padding: 1px 11px; font-weight: 600; color: var(--on-accent); background: var(--accent-primary); border: 1px solid var(--accent-primary); border-radius: var(--gu-r); cursor: pointer; }
+
+.gu-under { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); gap: 10px; }
+
+@media (max-width: 1500px) {
+  .gu-main { grid-template-columns: minmax(0, 1.5fr) minmax(310px, 1fr); }
+}
+@media (max-width: 1100px) {
+  .gu-top { grid-template-columns: minmax(0, 1fr); }
+  .gu-main { grid-template-columns: minmax(0, 1fr); } .gu-map { height: 520px; } .gu-list { max-height: 420px; } .gu-under { grid-template-columns: minmax(0, 1fr); }
+}
+
+/* облик Метро: закръглено, „станции“ */
+.gu--sp .gu-stat b { font-size: 21px; }
+.gu--sp .gu-chip { border-radius: 16px; }
+.gu--sp .gu-heat__c, .gu--sp .gu-groups__c { border-radius: 10px; }
+.gu--sp .gu-heat__gw i, .gu--sp .gu-row__n i { box-shadow: 0 0 0 2px var(--bg-canvas), 0 0 0 3.5px var(--border-default); }
+/* облик NOC: плоско, гъсто */
+.gu--noc .gu-stat { padding: 5px 10px; } .gu--noc .gu-stats, .gu--noc .gu-via { background: var(--bg-surface); }
+
+.gu-fb { display: inline-flex; } .gu-fb > * { width: auto; margin: 0; }
+
+.gu .noc-page-title { flex-wrap: nowrap; align-items: baseline; gap: 14px; } .gu .noc-page-title h1 { white-space: nowrap; }
+.gu .noc-page-title p { flex: 1; min-width: 0; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; margin: 0; }
+.gu .noc-page-title > .noc-card__act { margin-left: auto; flex: none; }
+.gu .sp-head { align-items: flex-end; gap: 14px; flex-wrap: nowrap; } .gu .sp-head > div:first-child { min-width: 0; flex: 1; } .gu .sp-head p { overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+
+.gu-orbit { min-height: 320px; }
+.gu-stat--static { cursor: default; }

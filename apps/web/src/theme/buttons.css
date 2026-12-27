@@ -1,0 +1,82 @@
+/* ЕДИН вид бутони за целия интерфейс (NOC и Метро) и един цвят за „тук си“.
+ * Класовете по екраните остават за подредба (място, ред), видът се решава само тук:
+ *   действие   — син фон, тъмен надпис (--accent-primary / --on-accent)
+ *   второстепенно — същата форма и шрифт, без фон
+ *   опасно     — червено
+ *   избрано    — оранжево навсякъде: подменю, раздел, превключвател, отворена тема
+ *   главното меню, в което си — жълто
+ * Нов екран: `ui-btn`, `ui-btn ui-btn--go`, `ui-btn ui-btn--danger`. Не се пишат нови видове бутони. */
+:root { --here-top: #FFD23F; --here: #FF9F1C; --on-here: #14100A; --btn-r: 8px; }
+
+/* — форма и шрифт — */
+html body :is(button:not([class]), .ui-btn, .noc-act, .noc-btn, .sp-btn, .mgp__btn, .nav-btn, .pn-btn, .rt-btn, .flt-btn, .dash-btn, .itg-btn, .nmc-btn, .air-btn, .ghost-btn, .danger-btn, .upg-btn, .gu-btn, .stage__btn, button.ghost) {
+  font-family: inherit !important; font-size: 15px !important; font-weight: 600 !important; line-height: 1.2 !important; letter-spacing: 0 !important; text-transform: none !important;
+  min-height: 36px !important; padding: 6px 16px !important; border-radius: var(--btn-r) !important; box-sizing: border-box; cursor: pointer; text-decoration: none !important; white-space: nowrap;
+}
+html body :is(.flt-btn--sm, .rt-btn--sm, .pn-btn--sm, .sp-btn--sm, .ui-btn--sm, td .noc-act, td .sp-btn, td .nav-btn, td .mgp__btn, td .ghost-btn) { min-height: 30px !important; padding: 3px 12px !important; }
+html body .sp-btn--icon { padding: 6px 11px !important; }
+
+/* — второстепенно: само рамка — */
+html body :is(.ui-btn, .noc-act, .noc-btn, .sp-btn, .mgp__btn, .nav-btn, .pn-btn, .rt-btn, .flt-btn, .dash-btn, .itg-btn, .nmc-btn, .air-btn, .ghost-btn, .stage__btn, button.ghost) {
+  color: var(--text-primary) !important; background: var(--bg-panel) !important; border: 1px solid color-mix(in srgb, var(--accent-primary) 55%, var(--border-default)) !important; filter: none;
+}
+html body :is(.ui-btn, .noc-act, .noc-btn, .sp-btn, .mgp__btn, .nav-btn, .pn-btn, .rt-btn, .flt-btn, .dash-btn, .itg-btn, .nmc-btn, .air-btn, .ghost-btn, .stage__btn, button.ghost):hover:not(:disabled) {
+  border-color: var(--accent-primary) !important; background: color-mix(in srgb, var(--accent-primary) 16%, var(--bg-panel)) !important;
+}
+
+/* — действие — */
+html body :is(button:not([class]), .ui-btn--go, .noc-act--primary, .sp-btn--go, .mgp__btn--go, .pn-btn--accent, .rt-btn--accent, .dash-btn--go, .itg-btn--accent, .nmc-btn--main, .upg-btn, .gu-btn, .stage__btn--main),
+html body :is(.ui-btn--go, .noc-act--primary, .sp-btn--go, .mgp__btn--go, .pn-btn--accent, .rt-btn--accent, .dash-btn--go, .itg-btn--accent, .nmc-btn--main, .stage__btn--main, button.go):hover:not(:disabled) {
+  color: var(--on-accent) !important; background: var(--accent-primary) !important; border: 1px solid var(--accent-primary) !important;
+}
+html body :is(.ui-btn--go, .noc-act--primary, .sp-btn--go, .mgp__btn--go, .pn-btn--accent, .rt-btn--accent, .dash-btn--go, .itg-btn--accent, .nmc-btn--main, .upg-btn, .gu-btn, .stage__btn--main):hover:not(:disabled) { filter: brightness(1.12); }
+
+/* — опасно — */
+html body :is(.ui-btn--danger, .noc-act--danger, .sp-btn--danger, .mgp__btn--bad, .nav-btn.danger, .danger-btn, .nmc-btn--off, .incident-btn) {
+  color: var(--status-danger) !important; background: var(--bg-panel) !important; border: 1px solid var(--status-danger) !important;
+}
+html body :is(.ui-btn--danger, .noc-act--danger, .sp-btn--danger, .mgp__btn--bad, .nav-btn.danger, .danger-btn, .nmc-btn--off, button.danger):hover:not(:disabled) { background: color-mix(in srgb, var(--status-danger) 18%, var(--bg-panel)) !important; }
+
+html body :is(button, .ui-btn):disabled { opacity: .5; cursor: default; }
+
+/* — превключватели: бутоните в група са без собствена форма — */
+html body :is(.noc-seg, .kit-seg, .ms-seg, .rt-seg, .gu-seg, .mv-seg, .nmc-seg, .sp-seg, .tn-pick, .mgc-period, .itg-tabs, .mg-tabs, .dash-tools, .kit-switch) button:not([class]),
+html body :is(.noc-seg, .kit-seg, .ms-seg, .rt-seg, .gu-seg, .mv-seg, .nmc-seg, .sp-seg, .tn-pick, .mgc-period, .itg-tabs, .mg-tabs, .dash-tools, .kit-switch) button[class=''] {
+  color: var(--text-primary) !important; background: transparent !important; border-color: var(--border-default) !important;
+}
+html body :is(.noc-seg, .kit-seg, .ms-seg, .rt-seg, .gu-seg, .mv-seg, .nmc-seg, .sp-seg, .tn-pick) button { border-radius: 0 !important; border-top: 0 !important; border-bottom: 0 !important; border-left: 0 !important; }
+
+/* — избрано = оранжево — */
+html body :is(.noc-seg, .kit-seg, .ms-seg, .rt-seg, .gu-seg, .mv-seg, .nmc-seg, .sp-seg, .tn-pick, .mgc-period, .itg-tabs, .mg-tabs, .dash-tools, .kit-switch) button:is(.on, .active, [aria-pressed='true'], [aria-selected='true']),
+html body .kit-viz__tab.active, html body :is(.pf-chip, .gu-chip, .mgp__chip, .sp-fchip).on, html body .sp-btn.on, html body .nav-btn.active {
+  color: var(--on-here) !important; background: var(--here) !important; border-color: var(--here) !important; font-weight: 700 !important;
+}
+
+/* — раздели в страницата: истински бутони, избраният е оранжев като в менюто — */
+html body :is(.noc-tabs, .sp-tabs, .itg-tabs, .mg-tabs, .ui-tabs) { display: flex; flex-wrap: wrap; align-items: center; gap: 8px; border-bottom: 0; padding: 0; margin: 10px 0 4px; }
+html body :is(.noc-tabs a, .sp-tabs a, .itg-tabs button, .mg-tabs button, .ui-tabs button, .ui-tabs a, .kit-viz__tab) {
+  display: inline-flex; align-items: center; gap: 8px; font-family: inherit !important; font-size: 15px !important; font-weight: 600 !important; line-height: 1.2 !important; min-height: 38px !important; padding: 6px 18px !important; margin: 0 !important;
+  color: var(--text-primary) !important; background: var(--bg-panel) !important; border: 1px solid var(--border-default) !important; border-radius: var(--btn-r) !important; box-shadow: none !important; text-decoration: none; cursor: pointer;
+}
+html body :is(.noc-tabs a, .sp-tabs a, .itg-tabs button, .mg-tabs button, .ui-tabs button, .ui-tabs a, .kit-viz__tab):hover { border-color: var(--here) !important; }
+html body :is(.noc-tabs a.on, .sp-tabs a.on, .itg-tabs button.on, .mg-tabs button.active, .ui-tabs .on, .kit-viz__tab.active) { color: var(--on-here) !important; background: var(--here) !important; border-color: var(--here) !important; font-weight: 700 !important; }
+
+/* — менюта: главното е жълто, подменюто оранжево; вляво и горе, в двата облика — */
+html body .noc-rail__sec.here > h3 { background: var(--here-top); color: var(--on-here); border-top-color: var(--here-top); border-radius: 6px; padding: 6px 10px; margin-left: 0; margin-right: 0; }
+html body .noc-rail__sec.here > h3 b { color: var(--on-here); }
+html body .noc-rail a.on, html body .noc-rail a.on:hover { background: var(--here); color: var(--on-here); border-left-color: var(--here); font-weight: 700; }
+html body .noc-rail a.on svg { color: var(--on-here); }
+html body .sp-line.here > h3 { background: var(--here-top); color: var(--on-here); border-radius: 8px; padding: 5px 10px; margin-left: -4px; }
+html body .sp-line.here > h3 i { background: var(--on-here); }
+html body .sp-line li a.on, html body .sp-line li a.on:hover { background: var(--here); color: var(--on-here); font-weight: 700; }
+html body .sp-line li a.on .sp-stop { background: var(--here); border-color: var(--on-here); box-shadow: 0 0 0 3px var(--here); }
+html body .tn a.on, html body .tn a.on:hover { background: var(--here-top); color: var(--on-here); border-bottom-color: var(--here-top); font-weight: 700; }
+
+/* — полета: личат веднага. Отметка и избор — жълта рамка, избраното е оранжево; полетата за час и за писане — светлооранжева рамка. — */
+html body input:is([type='checkbox'], [type='radio']) { appearance: none; -webkit-appearance: none; box-sizing: border-box; flex: none; width: 22px; height: 22px; margin: 0; padding: 0; border: 2px solid var(--here-top) !important; border-radius: 5px; background: var(--bg-canvas); display: inline-grid; place-content: center; vertical-align: middle; cursor: pointer; }
+html body input[type='radio'] { border-radius: 50%; } html body input[type='checkbox'].big { width: 28px; height: 28px; }
+html body input[type='checkbox']:checked { background: var(--here); border-color: var(--here) !important; } html body input[type='checkbox']:checked::before { content: ''; width: 6px; height: 11px; border: solid var(--on-here); border-width: 0 3px 3px 0; transform: translateY(-1px) rotate(45deg); } html body input[type='radio']:checked::before { content: ''; width: 10px; height: 10px; border-radius: 50%; background: var(--here); }
+html body input:is([type='checkbox'], [type='radio']):focus-visible { outline: 3px solid var(--here); outline-offset: 2px; } html body input:is([type='checkbox'], [type='radio']):disabled { opacity: .55; cursor: default; }
+html body :is(input:not([type='checkbox'], [type='radio'], [type='range'], [type='color'], [type='file']), select, textarea):not(.kit-pal__input) { border: 1px solid color-mix(in srgb, var(--here) 70%, var(--border-default)) !important; }
+html body input:is([type='time'], [type='date'], [type='datetime-local']) { border: 2px solid var(--here) !important; color-scheme: dark; font-size: 17px; padding: 6px 10px; border-radius: 8px; } html[data-palette='light'] body input:is([type='time'], [type='date'], [type='datetime-local']) { color-scheme: light; }
+html body :is(input, select, textarea):focus-visible { border-color: var(--here-top) !important; outline: 2px solid var(--here-top); outline-offset: 1px; }

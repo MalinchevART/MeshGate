@@ -1,0 +1,34 @@
+<!doctype html><html lang="bg"><meta charset="utf-8"><title>MeshGate Backup</title><meta name="viewport" content="width=device-width"><style>/*STYLE*/</style>
+<header><h1>Mesh<b>Gate</b> Backup</h1><span class="v" id="ver"></span><div class="lang"><button data-l="bg">BG</button><button data-l="en">EN</button></div></header>
+<main><h2 data-t="h"></h2><p data-t="lead"></p>
+<form id="f"><div class="cols"><div>
+<label class="f"><span data-t="addr"></span><input id="address" type="text" placeholder="192.168.1.10" required spellcheck="false"></label>
+<label class="f"><span data-t="user"></span><input id="user" type="text" required autocomplete="off" spellcheck="false"></label>
+<label class="f"><span data-t="pass"></span><input id="pass" type="password" required autocomplete="off"></label>
+<label class="f"><span data-t="folder"></span><input id="folder" type="text" required spellcheck="false"></label></div>
+<div><label class="c"><input type="checkbox" id="db" checked><span><span data-t="db"></span><small data-t="db_h"></small></span></label>
+<label class="c"><input type="checkbox" id="settings" checked><span><span data-t="settings"></span><small data-t="settings_h"></small></span></label>
+<label class="c"><input type="checkbox" id="mqtt" checked><span><span data-t="mqtt"></span><small data-t="mqtt_h"></small></span></label>
+<div class="msg" data-t="note"></div></div></div>
+<div class="bar"><button class="go" id="go" data-t="go"></button></div></form>
+<div id="steps" style="margin-top:22px"></div><div id="m"></div></main>
+<script>
+const D={h:['Ръчен бекъп от разстояние','Manual backup from a distance'],lead:['Сваля избраното от сървъра на този компютър и проверява всеки файл.','Downloads what you choose from the server to this computer and checks every file.'],
+addr:['IP адрес или име на сървъра','IP address or name of the server'],user:['Потребител (администратор)','User (administrator)'],pass:['Парола','Password'],folder:['Папка тук','Folder here'],
+db:['База данни','Database'],db_h:['Хора, точки, филтри, правила, история. Сървърът прави пресен архив и го проверява.','People, points, filters, rules, history. The server makes a fresh archive and verifies it.'],
+settings:['Настройки','Settings'],settings_h:['Мостове, филтри, правила и канали като четим файл. Без пароли.','Bridges, filters, rules and channels as a readable file. Without passwords.'],
+mqtt:['MQTT потребители и права','MQTT users and rights'],mqtt_h:['Акаунтите на гейтовете и програмите — те са в брокера, не в базата.','The accounts of the gateways and programs; they are in the broker, not in the database.'],
+note:['Паролите на мостовете и ключовете на каналите в базата са криптирани. Ключът им остава на сървъра и не се сваля оттук.','The bridge passwords and channel keys in the database are encrypted. Their key stays on the server and is not downloaded from here.'],
+go:['Свали избраното','Download the chosen'],'s.connect':['Свързване','Connecting'],'s.db':['База данни','Database'],'s.settings':['Настройки','Settings'],'s.mqtt':['MQTT потребители и права','MQTT users and rights'],'s.folder':['Записано в','Saved in'],
+ok:['Готово. Всичко избрано е свалено и проверено.','Done. Everything chosen is downloaded and checked.'],
+'e.unreachable':['Сървърът не отговаря на този адрес.','The server does not answer at this address.'],'e.not-meshgate':['На този адрес няма MeshGate.','There is no MeshGate at this address.'],'e.certificate':['Сертификатът на сървъра не е валиден. Паролата не е изпратена.','The certificate of the server is not valid. The password was not sent.'],
+'e.login':['Грешен потребител или парола.','Wrong user or password.'],'e.address':['Адресът не е разпознат. Пример: 192.168.1.10','The address is not recognised. Example: 192.168.1.10'],'e.nothing':['Избери поне едно.','Choose at least one.'],'e.busy':['Вече тече бекъп.','A backup is already running.'],
+'e.partial':['Част от избраното не е свалено — виж редовете с „✕“.','Part of the chosen was not downloaded; see the rows with “✕”.'],'e.other':['Нещо се обърка.','Something went wrong.']};
+/*COMMON*/
+let S={},J=null;
+function draw(){$('#ver').textContent=S.version||'';if(!J)return;$('#steps').innerHTML=(J.steps||[]).map(s=>row(s.state,T('s.'+s.id),s.note&&D['e.'+s.note]?T('e.'+s.note):s.note||'','')).join('');
+ $('#m').innerHTML=J.error?`<div class="msg bad">${esc(D['e.'+J.error]?T('e.'+J.error):err(J.error))}</div>`:J.done?`<div class="msg good">${T('ok')}</div>`:'';$('#go').disabled=J.running}
+$('#f').onsubmit=async e=>{e.preventDefault();$('#m').innerHTML='';try{await post('backup',{address:$('#address').value,user:$('#user').value,password:$('#pass').value,folder:$('#folder').value,db:$('#db').checked,settings:$('#settings').checked,mqtt:$('#mqtt').checked});
+ for(;;){J=await(await fetch('job')).json();draw();if(!J.running)break;await new Promise(r=>setTimeout(r,800))}}catch(x){$('#m').innerHTML=`<div class="msg bad">${esc(err(x.message))}</div>`}};
+(async()=>{S=await post('start');$('#folder').value=S.folder;lang(L)})();
+</script></html>

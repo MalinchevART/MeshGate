@@ -1,0 +1,82 @@
+/* Студио за правила (общо за NOC и Метро) — само токени, без светене. 13 px; блоковете носят цвета на ролята си (--k-*). */
+.rt { --k-src: var(--status-info); --k-flt: var(--cat-3); --k-pay: var(--status-success); --k-trf: var(--status-warning); --k-dst: var(--accent-primary);
+  --rt-r: 6px; --rt-f: 13px; display: flex; flex-direction: column; gap: 10px; min-width: 0; font-size: var(--rt-f); color: var(--text-primary); }
+.rt--sp { --rt-r: 12px; }
+.rt *, .rt *::before, .rt *::after { box-sizing: border-box; }
+.rt button, .rt select, .rt input, .rt textarea, .rt .rt-in, .rt .rt-btn, .rt .rt-seg button, .rt .rt-rule, .rt .rt-pb, .rt label { font-family: inherit; font-size: var(--rt-f); }
+.rt-dim { color: var(--text-muted); } .rt-mono { font-family: var(--font-mono, ui-monospace, 'JetBrains Mono', Consolas, monospace); font-size: 13px; }
+.rt .danger { color: var(--status-danger); } .rt .ok { color: var(--status-success); } .rt .warn { color: var(--status-warning); }
+.rt label { display: flex; flex-direction: column; gap: 3px; font-size: 13px; color: var(--text-muted); margin-bottom: 6px; }
+.rt label.rt-chk { flex-direction: row; align-items: center; gap: 8px; color: var(--text-primary); font-size: var(--rt-f); }
+.rt-chk input { width: 16px; height: 16px; accent-color: var(--accent-primary); }
+.rt-in { width: 100%; min-height: 32px; padding: 5px 9px; color: var(--text-primary); background: var(--bg-surface); border: 1px solid var(--border-default); border-radius: calc(var(--rt-r) - 1px); }
+.rt-in:focus { outline: 2px solid var(--accent-primary); outline-offset: -1px; border-color: var(--accent-primary); } textarea.rt-in { resize: vertical; }
+.rt-btn { display: inline-flex; align-items: center; gap: 6px; min-height: 32px; padding: 4px 12px; font-weight: 600; color: var(--text-primary); cursor: pointer; background: var(--bg-panel); border: 1px solid var(--border-default); border-radius: var(--rt-r); }
+.rt-btn:hover:not(:disabled) { border-color: var(--accent-primary); } .rt-btn:disabled { opacity: 0.5; cursor: default; }
+.rt-btn--accent { background: var(--accent-primary); color: var(--on-accent); border-color: var(--accent-primary); } .rt-btn--sm { min-height: 28px; padding: 2px 9px; }
+.rt-btns { display: flex; flex-wrap: wrap; gap: 6px; align-items: center; margin: 6px 0; } .rt-sp { flex: 1; }
+.rt-seg { display: inline-flex; border: 1px solid var(--border-default); border-radius: var(--rt-r); overflow: hidden; background: var(--bg-panel); }
+.rt-seg button { min-height: 28px; padding: 2px 11px; font-weight: 600; color: var(--text-muted); background: none; border: 0; cursor: pointer; border-right: 1px solid var(--border-default); }
+.rt-seg button:last-child { border-right: 0; } .rt-seg button.on { color: var(--on-accent); background: var(--accent-primary); }
+.rt-pill { display: inline-flex; align-items: center; padding: 0 8px; border-radius: 10px; font-size: 13px; font-weight: 600; border: 1px solid var(--border-default); color: var(--text-primary); }
+.rt-pill--ok { color: var(--status-success); border-color: var(--status-success); } .rt-pill--warn { color: var(--status-warning); border-color: var(--status-warning); } .rt-pill--muted { color: var(--text-muted); }
+.rt-err { padding: 7px 11px; border-radius: var(--rt-r); color: var(--status-danger); border: 1px solid var(--status-danger); background: color-mix(in srgb, var(--status-danger) 10%, var(--bg-canvas)); }
+.rt-okb { padding: 7px 11px; border-radius: var(--rt-r); color: var(--status-success); border: 1px solid var(--status-success); background: color-mix(in srgb, var(--status-success) 10%, var(--bg-canvas)); margin: 6px 0; }
+.rt-empty { color: var(--text-muted); padding: 10px 0; }
+
+/* списък на правилата */
+.rt-rules { display: flex; gap: 6px; flex-wrap: wrap; align-items: center; }
+.rt-rule { display: inline-flex; align-items: center; gap: 8px; padding: 4px 12px; min-height: 32px; color: var(--text-primary); cursor: pointer; border-radius: var(--rt-r); border: 1px solid var(--border-default); background: var(--bg-panel); }
+.rt-rule i { width: 9px; height: 9px; border-radius: 50%; background: var(--text-muted); } .rt-rule i.on { background: var(--status-success); } .rt-rule i.new { background: var(--status-warning); }
+.rt-rule.on { border-color: var(--accent-primary); background: color-mix(in srgb, var(--accent-primary) 12%, var(--bg-panel)); }
+.rt-tpl { flex-direction: row !important; align-items: center; margin: 0 !important; color: var(--text-muted); } .rt-tpl select { min-width: 190px; }
+
+/* платно с блокове */
+.rt-rt__scroll { overflow: auto; padding: 4px 2px 6px; }
+.rt-rt__cv { position: relative; margin: 0 auto; min-width: 100%; background-image: radial-gradient(color-mix(in srgb, var(--text-muted) 30%, transparent) 1px, transparent 1.4px); background-size: 22px 22px; border-radius: var(--rt-r); }
+.rt-rt__edges { position: absolute; left: 0; top: 0; pointer-events: none; }
+.rt-rt__e { fill: none; stroke: var(--text-muted); stroke-width: 2.4; opacity: 0.55; }
+.rt-rt__e--flow { stroke: var(--text-primary); stroke-width: 1.8; stroke-dasharray: 3 10; opacity: 0; }
+.rt-rt__cv.ok .rt-rt__e { stroke: var(--status-success); opacity: 0.8; } .rt-rt__cv.bad .rt-rt__e { stroke: var(--status-danger); opacity: 0.8; }
+.rt-rt__cv.ok .rt-rt__e--flow, .rt-rt__cv.bad .rt-rt__e--flow { opacity: 0.9; animation: rt-flow 0.9s linear infinite; }
+@keyframes rt-flow { to { stroke-dashoffset: -13; } }
+html:not([data-motion="full"]) .rt-rt__cv .rt-rt__e--flow { animation: none; }
+.rt-rb { --k: var(--accent-primary); position: absolute; display: flex; flex-direction: column; gap: 2px; align-items: flex-start; text-align: left; padding: 8px 10px; overflow: hidden; color: var(--text-primary); cursor: pointer;
+  border-radius: var(--rt-r); border: 1.5px solid var(--k); background: color-mix(in srgb, var(--k) 10%, var(--bg-panel)); }
+.rt-rb--src { --k: var(--k-src); } .rt-rb--flt { --k: var(--k-flt); } .rt-rb--pay { --k: var(--k-pay); } .rt-rb--trf { --k: var(--k-trf); } .rt-rb--dst { --k: var(--k-dst); }
+.rt-rb:hover { background: color-mix(in srgb, var(--k) 18%, var(--bg-panel)); }
+.rt-rb.sel { background: color-mix(in srgb, var(--k) 22%, var(--bg-panel)); box-shadow: inset 0 0 0 1.5px var(--k); }
+.rt-rb:focus-visible { outline: 2px solid var(--accent-primary); outline-offset: 2px; }
+.rt-rb__h { display: flex; align-items: center; gap: 7px; font-weight: 700; color: var(--k); } .rt-rb__h i { font-style: normal; width: 22px; height: 22px; border-radius: calc(var(--rt-r) - 2px); display: grid; place-items: center; font-size: 13px; background: var(--k); color: var(--bg-canvas); flex: none; }
+.rt--sp .rt-rb__h i { border-radius: 50%; }
+.rt-rb__l { font-family: var(--font-mono, ui-monospace, 'JetBrains Mono', Consolas, monospace); font-size: 13px; line-height: 1.3; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; max-width: 100%; }
+.rt-rb__dot { position: absolute; right: 9px; top: 11px; width: 8px; height: 8px; border-radius: 50%; background: var(--k); }
+.rt-rb__ok { position: absolute; right: 9px; bottom: 5px; color: var(--status-success); font-size: 18px; font-weight: 800; }
+.rt-palette { display: flex; align-items: center; gap: 8px; flex-wrap: wrap; margin-top: 8px; }
+.rt-pb { --k: var(--accent-primary); min-height: 30px; padding: 3px 11px; font-weight: 600; color: var(--k); cursor: pointer; border-radius: var(--rt-r); border: 1px solid var(--k); background: color-mix(in srgb, var(--k) 10%, var(--bg-canvas)); }
+.rt-pb:hover { background: color-mix(in srgb, var(--k) 20%, var(--bg-canvas)); } .rt-pb--pay { --k: var(--k-pay); } .rt-pb--trf { --k: var(--k-trf); } .rt-pb--dst { --k: var(--k-dst); }
+
+/* свойства, общи, тест */
+.rt-grid { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 10px; align-items: start; }
+@media (max-width: 1500px) { .rt-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); } .rt-grid > :last-child { grid-column: 1 / -1; } }
+@media (max-width: 900px) { .rt-grid { grid-template-columns: 1fr; } }
+.rt-props { display: flex; flex-direction: column; gap: 2px; } .rt-ptone { border-left: 3px solid var(--k); padding-left: 10px; }
+.rt-term { display: grid; grid-template-columns: 1.4fr 0.7fr 1fr auto; gap: 6px; margin-bottom: 6px; align-items: center; }
+.rt-row2 { display: flex; gap: 10px; flex-wrap: wrap; } .rt-row2 > label { flex: 1; min-width: 110px; }
+.rt-chips { display: flex; flex-wrap: wrap; gap: 5px; margin: 4px 0; }
+.rt-chipb { padding: 2px 10px; color: var(--text-primary); background: var(--bg-surface); border: 1px solid var(--border-default); border-radius: 12px; cursor: pointer; max-width: 100%; overflow: hidden; text-overflow: ellipsis; }
+.rt-chipb:hover { border-color: var(--accent-primary); }
+.rt-pre { margin: 0; padding: 10px 12px; font-family: var(--font-mono, ui-monospace, 'JetBrains Mono', Consolas, monospace); font-size: 13px; background: var(--bg-surface); border: 1px solid var(--border-default); border-radius: var(--rt-r); overflow: auto; max-height: 280px; white-space: pre-wrap; word-break: break-all; }
+.rt-pre--tall { max-height: 360px; }
+.rt-table { width: 100%; border-collapse: collapse; } .rt-table th { text-align: left; width: 170px; color: var(--text-muted); font-weight: 600; padding: 5px 8px; vertical-align: top; } .rt-table td { padding: 5px 8px; } .rt-table tr + tr { border-top: 1px solid var(--border-default); }
+.rt-trace { padding: 9px 11px; border-radius: var(--rt-r); border: 1px solid var(--status-danger); margin-bottom: 8px; background: color-mix(in srgb, var(--status-danger) 7%, var(--bg-canvas)); }
+.rt-trace.ok { border-color: var(--status-success); background: color-mix(in srgb, var(--status-success) 7%, var(--bg-canvas)); }
+.rt-trace__h b { font-size: 14px; } .rt-trace.ok b { color: var(--status-success); } .rt-trace.bad b { color: var(--status-danger); }
+.rt-tl { list-style: none; margin: 4px 0; padding: 0; display: flex; flex-direction: column; gap: 3px; } .rt-tl li { display: flex; gap: 8px; align-items: center; }
+/* NOC/Метро имат правила за input/select по-високо от един клас — изравняваме размера на полетата тук */
+.rt .rt-in.rt-in { font-size: var(--rt-f); min-height: 32px; padding: 5px 9px; border-radius: calc(var(--rt-r) - 1px); }
+
+/* заглавията в рамката на облика — не огромни (финални правила): страница 22 px, карта 15 px */
+.rt .sp-head h1, .rt .noc-page-title h1 { font-size: 22px; line-height: 1.2; } .rt .sp-head p, .rt .noc-page-title p { font-size: var(--rt-f); }
+.rt .sp-panel__head h2, .rt .noc-card__head h2 { font-size: 15px; } .rt .sp-panel__head { margin-bottom: 8px; } .rt .sp-panel__sub, .rt .noc-card__sub { font-size: var(--rt-f); }
+.rt .sp-panel, .rt .noc-card { padding: 10px 12px 12px; }

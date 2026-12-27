@@ -1,0 +1,68 @@
+/* „Мрежа и трафик“ — общите форми и таблици (рисунките са на всеки облик). Едро, на цялата ширина. */
+.nt { display: grid; gap: 14px; font-size: 17px; line-height: 1.45; }
+.nt-row { display: flex; flex-wrap: wrap; gap: 10px 14px; align-items: center; }
+.nt-sp { flex: 1; }
+.nt-dim { color: var(--text-secondary, var(--text-muted)); font-weight: 400; }
+.nt-up { color: var(--status-success); font-weight: 800; }
+.nt-down { color: var(--status-danger); font-weight: 800; }
+.nt-tag { display: inline-block; padding: 2px 10px; border-radius: 999px; border: 1px solid var(--border-default); font-size: 15px; font-weight: 700; white-space: nowrap; }
+.nt-tag--mine { border-color: var(--status-success); } .nt-tag--friend { border-color: var(--status-info); }
+.nt-tag--unknown { border-color: var(--status-warning); } .nt-tag--public { border-color: var(--status-danger); }
+.nt-tag--stop { color: var(--status-danger); border-color: var(--status-danger); } .nt-tag--watch { color: var(--status-warning); border-color: var(--status-warning); }
+.nt-tag--live { color: var(--status-success); border-color: var(--status-success); }
+.nt-table { width: 100%; border-collapse: collapse; font-size: 16px; }
+.nt-table th { text-align: left; font-size: 15px; color: var(--text-secondary, var(--text-muted)); padding: 8px 12px; border-bottom: 2px solid var(--border-default); white-space: nowrap; }
+.nt-table td { padding: 9px 12px; border-bottom: 1px solid var(--border-default); vertical-align: middle; }
+.nt-table .r { text-align: right; font-variant-numeric: tabular-nums; }
+.nt-table tr.go { cursor: pointer; } .nt-table tr.go:hover td, .nt-table tr.on td { background: color-mix(in srgb, var(--accent-primary) 10%, transparent); }
+.nt-table tr.grp td { background: color-mix(in srgb, var(--text-muted) 12%, transparent); font-weight: 800; }
+.nt .nt-table tr.grp td button { all: unset; cursor: pointer; display: inline-flex; gap: 10px; align-items: center; background: none; color: inherit; font: inherit; font-weight: 800; padding: 0; box-shadow: none; } .nt-table tr.grp button:focus-visible { outline: 2px solid var(--accent-primary); }
+.nt-scroll { overflow-x: auto; }
+.nt-btn { font: inherit; font-size: 16px; font-weight: 700; padding: 7px 14px; border-radius: 9px; border: 1px solid var(--border-strong, var(--border-default)); background: transparent; color: var(--text-primary); cursor: pointer; }
+.nt-btn:hover:not(:disabled) { border-color: var(--accent-primary); background: color-mix(in srgb, var(--accent-primary) 14%, transparent); }
+.nt-btn:disabled { opacity: .5; cursor: default; }
+.nt-btn--go { background: var(--accent-primary); border-color: var(--accent-primary); color: var(--bg-base, #000); }
+.nt-btn--stop { border-color: var(--status-danger); } .nt-btn--stop:hover:not(:disabled) { background: color-mix(in srgb, var(--status-danger) 20%, transparent); border-color: var(--status-danger); }
+.nt-btn--pub { background: #e8842b; border-color: #e8842b; color: #14100a; } .nt-btn--pub:hover:not(:disabled) { background: #f39a47; border-color: #f39a47; }
+.nt-btn.on { border-color: var(--accent-primary); background: color-mix(in srgb, var(--accent-primary) 22%, transparent); }
+.nt-in { font: inherit; font-size: 17px; padding: 8px 11px; border-radius: 9px; border: 1px solid var(--border-default); background: var(--bg-surface, transparent); color: var(--text-primary); min-width: 0; max-width: 100%; }
+.nt-form { display: grid; grid-template-columns: repeat(auto-fit, minmax(260px, 1fr)); gap: 14px 20px; align-items: start; }
+.nt-form > label, .nt-lab { display: grid; gap: 5px; font-weight: 700; } .nt-form > label > small, .nt-lab > small { font-weight: 400; font-size: 15px; color: var(--text-secondary, var(--text-muted)); }
+.nt-form .nt-in { width: 100%; box-sizing: border-box; }
+.nt-own { display: grid; grid-template-columns: repeat(auto-fit, minmax(230px, 1fr)); gap: 10px; }
+.nt-own button { font: inherit; text-align: left; display: grid; gap: 4px; padding: 12px 14px; border-radius: 12px; border: 2px solid var(--border-default); background: transparent; color: var(--text-primary); cursor: pointer; }
+.nt-own button b { font-size: 18px; } .nt-own button span { font-size: 15.5px; } .nt-own button.on { border-color: var(--accent-primary); background: color-mix(in srgb, var(--accent-primary) 14%, transparent); }
+.nt-box { padding: 12px 16px; border-radius: 12px; border: 1px solid var(--border-default); border-left: 6px solid var(--accent-primary); display: grid; gap: 7px; }
+.nt-box--ok { border-left-color: var(--status-success); } .nt-box--warn { border-left-color: var(--status-warning); } .nt-box--bad { border-left-color: var(--status-danger); }
+.nt-box code { font-size: 18px; user-select: all; }
+.nt-empty { padding: 18px; text-align: center; color: var(--text-secondary, var(--text-muted)); }
+.nt details > summary { cursor: pointer; font-weight: 800; font-size: 17px; padding: 6px 0; }
+.nt-strip { display: flex; flex-wrap: wrap; gap: 6px 26px; align-items: baseline; font-size: 16px; padding: 4px 2px; }
+.nt-strip b { font-size: 20px; font-variant-numeric: tabular-nums; }
+.nt-bar { height: 10px; border-radius: 5px; min-width: 80px; background: color-mix(in srgb, var(--text-muted) 22%, transparent); overflow: hidden; } .nt-bar i { display: block; height: 100%; background: var(--status-warning); }
+/* връзките между канали */
+.lk-ends { display: grid; grid-template-columns: 1fr 1fr; gap: 14px 40px; } .lk-ends > label { display: grid; gap: 6px; font-weight: 800; font-size: 18px; }
+.lk-ends select { width: 100%; font-size: 18px; padding: 10px 12px; }
+.lk-tpl { display: grid; grid-template-columns: repeat(auto-fill, minmax(250px, 1fr)); gap: 10px; }
+.lk-tpl button { font: inherit; text-align: left; padding: 11px 14px; border-radius: 11px; border: 1px solid var(--border-default); background: transparent; color: var(--text-primary); cursor: pointer; display: grid; gap: 3px; }
+.lk-tpl button:hover, .lk-tpl button.on { border-color: var(--accent-primary); background: color-mix(in srgb, var(--accent-primary) 12%, transparent); } .lk-tpl span { font-size: 15px; color: var(--text-secondary, var(--text-muted)); }
+.lk-side { fill: var(--text-primary); font-size: 17px; font-weight: 700; } .lk-sub { fill: var(--text-secondary, var(--text-muted)); font-size: 14px; }
+@media (max-width: 760px) { .lk-ends { grid-template-columns: 1fr; } }
+
+/* прозорецът с мащаб */
+.zb { display: grid; gap: 10px; min-width: 0; } .zb-v { position: relative; overflow: hidden; height: max(460px, calc(calc(100vh / var(--z, 1)) - 300px)); border: 1px solid var(--border-default); border-radius: 8px; user-select: none; } .zb-v.free { cursor: grab; border-color: var(--status-warning); } .zb-lock.on { border-color: var(--status-warning); } .zb-v.grab { cursor: grabbing; } .zb-v > svg:first-child { display: block; }
+.zb--wide { position: fixed; inset: 0; z-index: 400; background: var(--bg-base, #101216); padding: 12px 16px; grid-template-rows: auto 1fr; } .zb--wide .zb-v { height: auto; min-height: 0; }
+.zb-z { display: inline-flex; align-items: center; gap: 8px; } .zb-z input { width: 150px; accent-color: var(--accent-primary); } .zb-z b { min-width: 54px; text-align: right; font-variant-numeric: tabular-nums; }
+.zb-mini { position: absolute; right: 10px; bottom: 10px; background: color-mix(in srgb, var(--bg-base, #111) 88%, transparent); border: 1px solid var(--border-strong, var(--border-default)); border-radius: 6px; cursor: crosshair; } .zb-win { fill: color-mix(in srgb, var(--accent-primary) 18%, transparent); stroke: var(--accent-primary); stroke-width: 2; vector-effect: non-scaling-stroke; }
+.zb-tip { position: absolute; pointer-events: none; max-width: 420px; padding: 7px 12px; border-radius: 7px; font-size: 18px; font-weight: 700; background: var(--bg-elevated, #000); color: var(--text-primary); border: 1px solid var(--accent-primary); z-index: 3; }
+.tr-sw { display: inline-flex; align-items: center; gap: 7px; font-size: 16px; cursor: pointer; } .tr-sw input { width: 19px; height: 19px; accent-color: #ffb020; outline: 2px solid #ffb020; outline-offset: 1px; border-radius: 3px; } .tr-say { font-size: 18px; min-height: 40px; }
+
+/* малкото меню над избраната връзка */
+.lk-at { position: absolute; transform: translateX(-50%); z-index: 5; } .lk-m { width: 410px; max-width: 92vw; display: grid; gap: 9px; padding: 11px 13px; border-radius: 10px; background: var(--bg-elevated, var(--bg-surface, #1b1e24)); border: 2px solid var(--accent-primary); box-shadow: 0 10px 34px rgb(0 0 0 / .5); font-size: 17px; }
+.lk-m-h { display: flex; justify-content: space-between; align-items: center; gap: 10px; font-size: 18px; } .lk-x { font: inherit; background: none; border: 0; color: var(--text-primary); cursor: pointer; padding: 2px 8px; } .lk-m-r { display: flex; gap: 7px; } .lk-m-r button { font: inherit; font-size: 16px; font-weight: 700; flex: 1 1 auto; padding: 8px 10px; border-radius: 8px; border: 2px solid var(--b, var(--border-strong, var(--border-default))); background: transparent; color: var(--text-primary); cursor: pointer; white-space: nowrap; } .lk-m-r button:disabled { opacity: .45; cursor: default; }
+.lk-m-r .t { --b: #ffd23f; } .lk-m-r .g { --b: var(--status-success); } .lk-m-r .s { --b: var(--status-danger); } .lk-m-r .t.on, .lk-m-r .g.on { background: var(--b); color: #0d120d; } .lk-m-r .s.on { background: var(--b); color: #fff; } .lk-m-r .d { font-size: 21px; line-height: 1; } .lk-m-r .d.on, .lk-m-r .f.on { background: #ff9f1c; border-color: #ff9f1c; color: #14100a; } .lk-m-r button:hover:not(:disabled):not(.on) { background: color-mix(in srgb, var(--b, var(--accent-primary)) 20%, transparent); }
+.lk-m-s { font-size: 15.5px; line-height: 1.4; color: var(--text-secondary, var(--text-muted)); } .lk-m-s.bad { color: var(--status-danger); font-weight: 700; }
+.lk-m-s ul { margin: 5px 0 0; padding-left: 20px; } .lk-m-s li { margin: 2px 0; }
+
+.tr-f { display: inline-flex; align-items: center; gap: 8px; } .tr-f select { min-width: 210px; max-width: 320px; } .tr-f.on select { border-color: var(--accent-primary); background: color-mix(in srgb, var(--accent-primary) 16%, transparent); } .tr-x { all: unset; cursor: pointer; font-size: 24px; line-height: 1; padding: 2px 8px; border-radius: 6px; } .tr-x:hover, .tr-x:focus-visible { background: var(--status-danger); color: var(--bg-canvas); }
+.nt .nx-rf.oth:not(.lit), .nt .ml-rf.oth:not(.lit) { opacity: .3; } .nt .mainr { fill: none; stroke: var(--accent-primary); stroke-width: 4; }

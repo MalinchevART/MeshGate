@@ -1,0 +1,75 @@
+<!doctype html><html lang="bg"><meta charset="utf-8"><title>MeshGate Setup</title><meta name="viewport" content="width=device-width"><style>/*STYLE*/</style>
+<header><h1>Mesh<b>Gate</b></h1><span class="v" id="ver"></span><div class="lang"><button data-l="bg">BG</button><button data-l="en">EN</button></div></header>
+<main>
+<section id="p1"><h2 data-t="h1"></h2><p id="lead"></p>
+<label class="f"><span data-t="folder"></span><input id="target" type="text" spellcheck="false"></label>
+<div id="list"></div><div id="m1"></div>
+<div class="bar"><button id="fix" class="go" data-t="fix" hidden></button><button id="next" class="go" data-t="next" disabled></button><button id="again" data-t="again"></button></div></section>
+<section id="p2" hidden><h2 data-t="h2"></h2><p id="lead2"></p>
+<label class="f"><span data-t="name"></span><input id="inst" type="text" maxlength="24" spellcheck="false"></label>
+<div id="copy" hidden><label class="c"><input type="checkbox" id="bridges"><span><span data-t="bridges"></span><small data-t="bridges_h"></small></span></label>
+<label class="c"><input type="checkbox" id="notify"><span><span data-t="notify"></span><small data-t="notify_h"></small></span></label></div>
+<div class="bar"><button id="go" class="go" data-t="go"></button><button id="back" data-t="back"></button></div><div id="m2"></div></section>
+<section id="p3" hidden><h2 id="h3"></h2><p id="lead3"></p><div id="steps"></div><div id="m3"></div>
+<div class="bar"><button id="open" class="go" data-t="open" hidden></button><button id="retry" data-t="again" hidden></button></div>
+<details><summary data-t="log"></summary><pre id="log"></pre></details></section>
+</main>
+<script>
+const D={h1:['Проверка на компютъра','Checking this computer'],
+lead:['Програмата гледа какво има тук и какво липсва. Нищо не се инсталира, преди да натиснеш „Инсталирай липсващото“.','The program looks at what is here and what is missing. Nothing is installed before you press “Install what is missing”.'],
+leadx:['До програмата има копие на сървър ({v}, от {d}). Ще го разгърна тук като отделен сървър с нова самоличност. Старият продължава да работи.','There is a copy of a server next to this program ({v}, from {d}). It will be set up here as a separate server with a new identity. The old one keeps working.'],
+folder:['Папка за MeshGate','Folder for MeshGate'],fix:['Инсталирай липсващото','Install what is missing'],next:['Напред','Next'],again:['Провери пак','Check again'],back:['Назад','Back'],
+h2:['Настройки','Settings'],lead2:['Чиста инсталация: празна база, нови пароли. При първия вход се отваря „Първи старт“.','Clean install: empty database, new passwords. “First start” opens at the first sign-in.'],
+lead2x:['Копието идва с хората, паролите им за вход, точките, филтрите и историята. Паролите на базата и брокера и ключът на тайните са нови.','The copy comes with the people, their sign-in passwords, the points, the filters and the history. The database and broker passwords and the secrets key are new.'],
+name:['Име на този сървър — излиза до логото, напр. „MeshGate DevOps“','Name of this server, shown next to the logo, e.g. “MeshGate DevOps”'],
+bridges:['Пусни мостовете веднага','Start the bridges at once'],bridges_h:['Ще се свържат към външните брокери под друго име и няма да пречат на стария сървър. Ако не отметнеш — пускаш ги после от „Мостове“.','They connect to the external brokers under another name and do not disturb the old server. If left off, start them later from “Bridges”.'],
+notify:['Пусни известията веднага','Start the notifications at once'],notify_h:['Докато и старият сървър работи, всяко известие ще идва два пъти.','While the old server also works, every notification will arrive twice.'],
+go:['Инсталирай MeshGate','Install MeshGate'],h3:['Инсталирам…','Installing…'],h3f:['Инсталирам липсващото…','Installing what is missing…'],h3ok:['Готово. MeshGate работи.','Done. MeshGate is running.'],h3bad:['Спря по средата','Stopped halfway'],
+lead3:['Не затваряй прозореца. Първия път отнема 5–15 минути.','Do not close this window. The first time takes 5–15 minutes.'],lead3ok:['Вход: admin / admin. Програмата ще поиска нова парола.','Sign in: admin / admin. The program will ask for a new password.'],lead3x:['Влез със същия потребител и парола като на стария сървър.','Sign in with the same user and password as on the old server.'],
+open:['Отвори MeshGate','Open MeshGate'],log:['Подробности','Details'],checking:['Проверявам…','Checking…'],
+allok:['Всичко нужно е тук.','Everything needed is here.'],need:['Липсва отбелязаното с „!“. При инсталирането Windows ще поиска разрешение. С инсталирането на Docker Desktop приемаш условията му (безплатен е за лична употреба и малки фирми).','What is marked with “!” is missing. Windows will ask for permission during the install. By installing Docker Desktop you accept its terms (free for personal use and small businesses).'],
+'c.windows':['Windows','Windows'],'w.windows':['Нужен е 64-битов Windows 10 (22H2) или Windows 11.','64-bit Windows 10 (22H2) or Windows 11 is needed.'],
+'c.memory':['Памет','Memory'],'w.memory':['Препоръчват се 8 GB или повече: базата, брокерът и уеб сървърът работят едновременно.','8 GB or more is recommended: the database, the broker and the web server work together.'],
+'c.virtual':['Виртуализация','Virtualisation'],'w.virtual':['Docker не тръгва без нея. Включва се от BIOS/UEFI (Intel VT-x или AMD SVM).','Docker does not start without it. It is switched on in BIOS/UEFI (Intel VT-x or AMD SVM).'],
+'c.disk':['Свободно място','Free space'],'w.disk':['Около 15 GB: програмите заемат 3–4 GB, останалото е за историята.','About 15 GB: the programs take 3–4 GB, the rest is for the history.'],
+'c.wsl':['WSL 2','WSL 2'],'w.wsl':['Частта от Windows, върху която работи Docker. След инсталирането може да се наложи рестарт.','The part of Windows that Docker runs on. A restart may be needed after installing it.'],
+'c.docker':['Docker Desktop','Docker Desktop'],'w.docker':['Държи частите на MeshGate в отделни контейнери, без да пипа останалите програми.','Keeps the parts of MeshGate in separate containers without touching other programs.'],
+'c.engine':['Docker работи','Docker is running'],'w.engine':['Инсталиран е, но е спрян. Ще го пусна.','It is installed but stopped. It will be started.'],
+'c.ports':['Свободни портове','Free ports'],'w.ports':['80 за интерфейса, 1883 за MQTT, 8977 за спасителния вход. Заетият се освобождава, като се спре другата програма.','80 for the interface, 1883 for MQTT, 8977 for the rescue sign-in. Free a busy one by stopping the other program.'],
+'c.other':['Друг MeshGate','Another MeshGate'],'w.other':['На този компютър вече има MeshGate в друга папка. Не го пипам. За обновяване посочи неговата папка.','This computer already has a MeshGate in another folder. It is left alone. To update it, enter its folder.'],
+'c.leftover':['Стари данни','Old data'],'w.leftover':['Docker пази база от предишен MeshGate (meshgate_pg_data). Не я трия и не я презаписвам.','Docker keeps a database from an earlier MeshGate (meshgate_pg_data). It is neither deleted nor overwritten.'],
+'s.wsl':['WSL 2','WSL 2'],'s.docker':['Docker Desktop','Docker Desktop'],'s.engine':['Пускане на Docker','Starting Docker'],
+'s.files':['Файлове','Files'],'s.secrets':['Нови пароли и ключове','New passwords and keys'],'s.images':['Контейнери','Containers'],'s.database':['База данни от копието','Database from the copy'],'s.mqtt':['MQTT потребители и права','MQTT users and rights'],'s.identity':['Нова самоличност','New identity'],'s.start':['Пускане','Start'],'s.health':['Проверка, че работи','Checking that it works'],
+'e.restart':['Windows трябва да се рестартира. След това пусни същия файл отново — продължава оттам.','Windows must be restarted. Then run the same file again; it continues from there.'],
+'e.docker':['Docker Desktop не се инсталира. Свали го от docker.com/products/docker-desktop, инсталирай го и пусни програмата пак.','Docker Desktop was not installed. Download it from docker.com/products/docker-desktop, install it and run this program again.'],
+'e.engine':['Docker не тръгна за 6 минути. Отвори Docker Desktop, приеми условията му, изчакай „Engine running“ и натисни „Провери пак“.','Docker did not start within 6 minutes. Open Docker Desktop, accept its terms, wait for “Engine running” and press “Check again”.'],
+'e.wsl':['WSL 2 не се инсталира. Разрешението отказано ли беше?','WSL 2 was not installed. Was the permission refused?'],
+'e.folder':['Папката не става. Пример: D:\\MeshGate','This folder cannot be used. Example: D:\\MeshGate'],
+'e.has-data':['В тази папка вече има работещ MeshGate. Копието не се налива върху него — избери друга папка.','This folder already has a working MeshGate. The copy is not written over it; choose another folder.'],
+'e.images':['Контейнерите не се сглобиха. Най-често няма интернет.','The containers were not built. Usually there is no internet.'],
+'e.health':['Всичко е пуснато, но програмата още не отговаря.','Everything is started but the program does not answer yet.'],
+'e.files':['Файловете не са цели или папката не се пише. Пренеси папката отново и опитай пак.','The files are damaged or the folder cannot be written. Copy the folder again and retry.'],
+'e.busy':['Вече тече работа.','Work is already running.'],'e.other':['Нещо се обърка. Подробностите са в setup.log в папката на MeshGate.','Something went wrong. The details are in setup.log in the MeshGate folder.']};
+/*COMMON*/
+let S={},C=null,mode='',J=null,fixing=false;
+const show=p=>['p1','p2','p3'].forEach(x=>$('#'+x).hidden=x!==p);
+function draw(){
+ $('#ver').textContent=S.version||'';const x=S.export;
+ $('#lead').textContent=x?T('leadx').replace('{v}',x.version).replace('{d}',(x.at||'').slice(0,10)):T('lead');$('#lead2').textContent=T(x?'lead2x':'lead2');$('#copy').hidden=!x;
+ if(C){$('#list').innerHTML=C.map(c=>row(c.state,T('c.'+c.id),T('w.'+c.id),c.note)).join('');
+  const f=C.some(c=>c.fix),b=C.some(c=>c.block);$('#fix').hidden=!f||b;$('#next').hidden=f;$('#next').disabled=b||f;
+  $('#m1').innerHTML=f&&!b?`<div class="msg">${T('need')}</div>`:!b&&!f?`<div class="msg good">${T('allok')}</div>`:''}
+ else $('#list').innerHTML=`<p>${T('checking')}</p>`;
+ if(J){const bad=J.error,ok=J.done;$('#h3').textContent=T(bad?'h3bad':ok?'h3ok':fixing?'h3f':'h3');$('#lead3').textContent=bad?'':ok?T(x?'lead3x':'lead3ok'):T('lead3');
+  $('#steps').innerHTML=(J.steps||[]).map(s=>row(s.state,T('s.'+s.id),'',s.note==='restart'?'':s.note)).join('');
+  $('#m3').innerHTML=bad?`<div class="msg bad">${esc(err(bad))}</div>`:'';$('#open').hidden=!ok||fixing;$('#retry').hidden=!bad;$('#log').textContent=(J.log||[]).join('\n')}
+}
+async function check(){show('p1');C=null;$('#fix').hidden=true;$('#next').disabled=true;$('#m1').innerHTML='';draw();try{C=await post('checks',{target:$('#target').value});draw()}catch(e){$('#list').innerHTML='';$('#m1').innerHTML=`<div class="msg bad">${esc(err(e.message))}</div>`}}
+async function follow(){show('p3');for(;;){J=await(await fetch('job')).json();draw();if(!J.running)break;await new Promise(r=>setTimeout(r,1000))}if(fixing&&J.done){fixing=false;J=null;check()}}
+$('#again').onclick=$('#retry').onclick=()=>{fixing=false;J=null;check()};$('#target').onchange=check;
+$('#fix').onclick=async()=>{fixing=true;await post('fix');follow()};
+$('#next').onclick=()=>show('p2');$('#back').onclick=()=>show('p1');
+$('#go').onclick=async()=>{$('#m2').innerHTML='';try{fixing=false;await post('install',{target:$('#target').value,instance:$('#inst').value,bridges:$('#bridges').checked,notify:$('#notify').checked});follow()}catch(e){$('#m2').innerHTML=`<div class="msg bad">${esc(err(e.message))}</div>`}};
+$('#open').onclick=()=>post('open');
+(async()=>{S=await post('start');$('#target').value=S.target;$('#inst').value=S.export?'DevOps':'';lang(L);check()})();
+</script></html>

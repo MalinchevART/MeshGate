@@ -1,0 +1,389 @@
+# MeshGate stack — built by the N&M Control team.
+name: meshgate
+
+services:
+  traefik:
+    # v3.7.14 — актуалната v3 линия; v3.3 не разбира Docker Engine 29.x
+    image: traefik:v3.7.14
+    command: --configFile /etc/traefik/traefik.yml
+    ports:
+      - "80:80"
+    volumes:
+      - /var/run/docker.sock:/var/run/docker.sock:ro
+      - ./traefik/traefik.yml:/etc/traefik/traefik.yml:ro
+    networks: [meshnet]
+    healthcheck:
+      test: ["CMD", "traefik", "healthcheck", "--ping"]
+      interval: 15s
+      timeout: 5s
+      retries: 5
+    restart: unless-stopped
+
+  emqx:
+    build: ./emqx
+    environment:
+      # node името е по подразбиране (emqx@127.0.0.1) — emqx ctl/status трябва
+      # да може да пинга node-а отвътре; single-node MVP.
+      EMQX_NODE__COOKIE: meshgate-secret-cookie
+      # №18: опашка за постоянната сесия на приемника (QoS 1) докато API-то е спряно за обновяване
+      EMQX_MQTT__MAX_MQUEUE_LEN: ${MESHGATE_MQUEUE_LEN:-50000}
+      # №30: профил „Raspberry Pi 5“ (стойностите по подразбиране = поведението досега)
+      EMQX_LISTENERS__TCP__DEFAULT__MAX_CONNECTIONS: ${MESHGATE_EMQX_MAX_CONN:-infinity}
+      EMQX_MQTT__MAX_PACKET_SIZE: ${MESHGATE_EMQX_MAX_PACKET:-1MB}
+      # автентикация на MQTT клиентите (built-in DB, bootstrap от entrypoint-а)
+      EMQX_AUTHENTICATION__1__ENABLE: "true"
+      EMQX_AUTHENTICATION__1__MECHANISM: password_based
+      EMQX_AUTHENTICATION__1__BACKEND: built_in_database
+      EMQX_AUTHENTICATION__1__USER_ID_TYPE: username
+      EMQX_AUTHENTICATION__1__BOOTSTRAP_FILE: /opt/emqx/bootstrap/authn.json
+      # авторизация: permit по изрични правила, всичко останало — deny
+      EMQX_AUTHORIZATION__NO_MATCH: deny
+      EMQX_AUTHORIZATION__SOURCES: "[{type=built_in_database,enable=true}]"
+      # dashboard (само вътрешен; паролата се ползва от api adapter-а)
+      EMQX_DASHBOARD__DEFAULT_PASSWORD: ${EMQX_DASHBOARD_PASSWORD:?set in .env}
+      EMQX_INGEST_USER: ${EMQX_INGEST_USER:?set in .env}
+      EMQX_INGEST_PASSWORD: ${EMQX_INGEST_PASSWORD:?set in .env}
+    ports:
+      - "1883:1883"   # MQTT TCP — единственият публичен порт на брокера
+    volumes:
+      - emqx_data:/opt/emqx/data
+    networks: [meshnet]
+    healthcheck:
+      test: ["CMD", "emqx", "ctl", "status"]
+      interval: 10s
+      timeout: 20s
+      retries: 10
+      start_period: 45s
+    restart: unless-stopped
+
+  postgres:
+    image: postgres:16.9-alpine
+    # №30: настройки по профил; стойностите по подразбиране са тези на PostgreSQL
+    command: ["postgres", "-c", "shared_buffers=${PG_SHARED_BUFFERS:-128MB}", "-c", "effective_cache_size=${PG_EFFECTIVE_CACHE_SIZE:-4GB}",
+              "-c", "work_mem=${PG_WORK_MEM:-4MB}", "-c", "maintenance_work_mem=${PG_MAINTENANCE_WORK_MEM:-64MB}",
+              "-c", "max_connections=${PG_MAX_CONNECTIONS:-100}", "-c", "max_wal_size=${PG_MAX_WAL_SIZE:-1GB}",
+              "-c", "checkpoint_timeout=${PG_CHECKPOINT_TIMEOUT:-5min}", "-c", "random_page_cost=${PG_RANDOM_PAGE_COST:-4}"]
+    environment:
+      POSTGRES_USER: ${POSTGRES_USER:-meshgate}
+      POSTGRES_PASSWORD: ${POSTGRES_PASSWORD:?set in .env}
+      POSTGRES_DB: ${POSTGRES_DB:-meshgate}
+    volumes:
+      - pg_data:/var/lib/postgresql/data
+    networks: [meshnet]
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U ${POSTGRES_USER:-meshgate} -d ${POSTGRES_DB:-meshgate}"]
+      interval: 5s
+      timeout: 3s
+      retries: 20
+    restart: unless-stopped
+    # порт 5432 НЕ се публикува — достъпен само в meshes мрежата
+
+  api:
+    build:
+      context: ../apps/api
+    environment:
+      # часовете на брифа/тишите часове са МЕСТНИ за оператора — без TZ
+      # контейнерът е UTC и digest_hour=8 звъни в 11:00 през лятото
+      TZ: ${TZ:-Europe/Sofia}
+      PGHOST: postgres
+      MESHGATE_PROFILE: ${MESHGATE_PROFILE:-standard}
+      # името на този сървър: копие на друг компютър има свое (инсталаторът го пише в .env)
+      MESHGATE_INSTANCE: ${MESHGATE_INSTANCE:-main}
+      MESHGATE_SERVER_NAME: ${MESHGATE_SERVER_NAME:-}
+      PGPORT: "5432"
+      PGUSER: ${POSTGRES_USER:-meshgate}
+      PGPASSWORD: ${POSTGRES_PASSWORD:?set in .env}
+      PGDATABASE: ${POSTGRES_DB:-meshgate}
+      MESHGATE_SECRET_KEY: ${MESHGATE_SECRET_KEY:?set in .env}
+      MESHGATE_ADMIN_USER: ${MESHGATE_ADMIN_USER:-admin}
+      MESHGATE_ADMIN_PASSWORD: ${MESHGATE_ADMIN_PASSWORD:?set in .env}
+      EMQX_HOST: emqx
+      EMQX_API_PORT: "18083"
+      EMQX_DASHBOARD_USER: admin
+      EMQX_DASHBOARD_PASSWORD: ${EMQX_DASHBOARD_PASSWORD:?set in .env}
+      EMQX_INGEST_USER: ${EMQX_INGEST_USER:?set in .env}
+      EMQX_INGEST_PASSWORD: ${EMQX_INGEST_PASSWORD:?set in .env}
+      RETENTION_PACKETS_RAW: ${RETENTION_PACKETS_RAW:-14}
+      RETENTION_EVENTS: ${RETENTION_EVENTS:-365}
+      # Т7: цикъл на критичния evaluator (тест профилът го смъква до 2s)
+      CRITICAL_TICK_S: ${CRITICAL_TICK_S:-30}
+      # SMTP за имейл известия (Фаза 5; празен host = имейл каналите дават грешка)
+      SMTP_HOST: ${SMTP_HOST:-}
+      SMTP_PORT: ${SMTP_PORT:-587}
+      SMTP_USER: ${SMTP_USER:-}
+      SMTP_PASSWORD: ${SMTP_PASSWORD:-}
+      SMTP_FROM: ${SMTP_FROM:-}
+      # интеграционните тестове споделят 127.0.0.1 и влизат многократно;
+      # 120/min/IP остава защита срещу brute-force отвън
+      MESHGATE_LOGIN_MAX: ${MESHGATE_LOGIN_MAX:-120}
+      # N&M Control Center (ADR-012). Празни по подразбиране: стар .env не чупи стека
+      MESHGATE_PUBLIC_URL: ${MESHGATE_PUBLIC_URL:-}
+      CENTER_DEPLOYER_TOKEN: ${CENTER_DEPLOYER_TOKEN:-}
+      CENTER_MESHCONTROL_URL: ${CENTER_MESHCONTROL_URL:-}
+      CENTER_NETSIGHT_URL: ${CENTER_NETSIGHT_URL:-}
+      # Ф16b: токен само за четене на /metrics (Prometheus на Grafana профила). Празен = изключен
+      MESHGATE_METRICS_TOKEN: ${MESHGATE_METRICS_TOKEN:-}
+      # бекъп по график (03:30, пазят се 7): архивите са в deploy/backups на този компютър
+      MESHGATE_BACKUP_DIR: /backups
+      # спасителен вход (супер администратор): слуша в контейнера, а навън е само на 127.0.0.1 — виж ports по-долу
+      MESHGATE_RESCUE_PORT: "8977"
+      MESHGATE_RESCUE_BIND: 0.0.0.0
+    ports:
+      # НИКОГА без 127.0.0.1: това е единственото, което прави входа „само от самия компютър“
+      - "127.0.0.1:8977:8977"
+    volumes:
+      - ./backups:/backups
+    networks: [meshnet]
+    labels:
+      - traefik.enable=true
+      - traefik.http.routers.api.rule=PathPrefix(`/api`)
+      - traefik.http.routers.api.entrypoints=web
+      - traefik.http.services.api.loadbalancer.server.port=8000
+      - traefik.http.middlewares.stripprefix.stripprefix.prefixes=/api
+      - traefik.http.routers.api.middlewares=apiheaders,stripprefix
+      # защитни заглавки за интерфейса и API-то: чужд сайт не може да ги вгради в рамка, браузърът не гадае типове
+      # и не зарежда код отвън (n8n и Grafana имат свои рутери и не минават оттук)
+      # отделно име от това на web: Traefik не чете етикетите на още невдигнат api и уебът щеше да дава 404 дотогава
+      - traefik.http.middlewares.apiheaders.headers.customframeoptionsvalue=SAMEORIGIN
+      - traefik.http.middlewares.apiheaders.headers.contenttypenosniff=true
+      - traefik.http.middlewares.apiheaders.headers.referrerpolicy=same-origin
+      - "traefik.http.middlewares.apiheaders.headers.contentsecuritypolicy=default-src 'self'; script-src 'self'; style-src 'self' 'unsafe-inline'; img-src 'self' data: blob:; font-src 'self' data:; connect-src 'self' ws: wss:; object-src 'none'; base-uri 'self'; form-action 'self'; frame-ancestors 'self'"
+    depends_on:
+      postgres:
+        condition: service_healthy
+      emqx:
+        condition: service_healthy
+    healthcheck:
+      test: ["CMD", "python", "-c", "import httpx;httpx.get('http://127.0.0.1:8000/v1/system/health',timeout=5).raise_for_status()"]
+      interval: 15s
+      timeout: 8s
+      retries: 10
+      start_period: 30s
+    restart: unless-stopped
+
+  web:
+    build:
+      context: ../apps/web
+      args:
+        MG_COMMIT: ${MG_COMMIT:-dev}   # пише го ГЕЙТ.bat при всяко обновяване/ребилд
+    networks: [meshnet]
+    labels:
+      - traefik.enable=true
+      - traefik.http.routers.web.rule=PathPrefix(`/`)
+      - traefik.http.routers.web.entrypoints=web
+      - traefik.http.routers.web.middlewares=secheaders
+      - traefik.http.middlewares.secheaders.headers.customframeoptionsvalue=SAMEORIGIN
+      - traefik.http.middlewares.secheaders.headers.contenttypenosniff=true
+      - traefik.http.middlewares.secheaders.headers.referrerpolicy=same-origin
+      - traefik.http.middlewares.secheaders.headers.permissionspolicy=camera=(), microphone=(), geolocation=()
+      - "traefik.http.middlewares.secheaders.headers.contentsecuritypolicy=default-src 'self'; script-src 'self'; style-src 'self' 'unsafe-inline'; img-src 'self' data: blob:; font-src 'self' data:; connect-src 'self' ws: wss:; object-src 'none'; base-uri 'self'; form-action 'self'; frame-ancestors 'self'"
+      - traefik.http.services.web.loadbalancer.server.port=80
+    depends_on:
+      api:
+        condition: service_healthy
+    restart: unless-stopped
+
+  # --- Ф16a: вграден n8n (ADR-010). Профил n8n, ИЗКЛЮЧЕН по подразбиране:
+  # N8N_* са с празен default (не `:?`), защото compose интерполира целия файл —
+  # иначе стар .env без тях би счупил ВЕЧЕ работещия стек. Липсващите ключове
+  # се добавят от n8n/ensure-env.sh (вика го менюто преди старт).
+  #   docker compose --profile n8n up -d n8n
+  # Порт 5678 НЕ се публикува; достъп само през Traefik на /n8n/ със собствен
+  # вход (owner акаунт на n8n). Няма docker.sock, няма community пакети.
+  n8n-db-init:
+    image: postgres:16.9-alpine
+    entrypoint: ["sh", "/init-db.sh"]
+    environment:
+      PGHOST: postgres
+      PGUSER: ${POSTGRES_USER:-meshgate}
+      PGPASSWORD: ${POSTGRES_PASSWORD:?set in .env}
+      N8N_DB_PASSWORD: ${N8N_DB_PASSWORD:-}
+    volumes:
+      - ./n8n/init-db.sh:/init-db.sh:ro
+    networks: [meshnet]
+    profiles: ["n8n"]
+    depends_on:
+      postgres:
+        condition: service_healthy
+    restart: "no"
+
+  n8n:
+    # 1.123.60 (22.06.2026) — последната 1.x линия; без `latest`, за да не
+    # скача на 2.x (смяна на поведение/миграции) при pull. Сменя се ръчно.
+    image: n8nio/n8n:${N8N_VERSION:-1.123.60}  # точна версия; ако pull не намери тага — сложи N8N_VERSION в .env от hub.docker.com/r/n8nio/n8n/tags
+    environment:
+      # подпапка /n8n/ (docs: Deployment environment variables — N8N_PATH,
+      # N8N_EDITOR_BASE_URL); Traefik реже префикса /n8n (виж ADR-010)
+      N8N_PATH: /n8n/
+      N8N_HOST: ${MESHGATE_PUBLIC_HOST:-localhost}
+      N8N_PORT: "5678"
+      N8N_PROTOCOL: http
+      N8N_EDITOR_BASE_URL: ${MESHGATE_PUBLIC_URL:-http://localhost}/n8n/
+      WEBHOOK_URL: ${MESHGATE_PUBLIC_URL:-http://localhost}/n8n/
+      # зад Traefik (1 прокси) — иначе X-Forwarded-For дава грешки в rate limit
+      N8N_PROXY_HOPS: "1"
+      # Днес е само HTTP (Traefik :80, без TLS) — със Secure cookie браузърът
+      # би отхвърлил сесията и входът би бил невъзможен. При HTTPS: true.
+      N8N_SECURE_COOKIE: "false"
+      GENERIC_TIMEZONE: Europe/Sofia
+      TZ: Europe/Sofia
+      N8N_DIAGNOSTICS_ENABLED: "false"
+      N8N_PERSONALIZATION_ENABLED: "false"
+      N8N_VERSION_NOTIFICATIONS_ENABLED: "false"
+      N8N_TEMPLATES_ENABLED: "false"
+      # същите принципи като Node-RED: без външни пакети, без команди/файлове
+      N8N_COMMUNITY_PACKAGES_ENABLED: "false"
+      NODES_EXCLUDE: '["n8n-nodes-base.executeCommand","n8n-nodes-base.readWriteFile","n8n-nodes-base.ssh"]'
+      N8N_BLOCK_ENV_ACCESS_IN_NODE: "true"
+      EXECUTIONS_DATA_PRUNE: "true"
+      EXECUTIONS_DATA_MAX_AGE: "168"
+      N8N_ENCRYPTION_KEY: ${N8N_ENCRYPTION_KEY:-}
+      # отделна база `n8n` в същия Postgres (създава я n8n-db-init)
+      DB_TYPE: postgresdb
+      DB_POSTGRESDB_HOST: postgres
+      DB_POSTGRESDB_PORT: "5432"
+      DB_POSTGRESDB_DATABASE: n8n
+      DB_POSTGRESDB_USER: n8n
+      DB_POSTGRESDB_PASSWORD: ${N8N_DB_PASSWORD:-}
+    volumes:
+      - n8n_data:/home/node/.n8n
+    networks: [meshnet]
+    labels:
+      - traefik.enable=true
+      - traefik.http.routers.n8n.rule=PathPrefix(`/n8n`)
+      - traefik.http.routers.n8n.entrypoints=web
+      - traefik.http.services.n8n.loadbalancer.server.port=5678
+      - traefik.http.middlewares.n8n-strip.stripprefix.prefixes=/n8n
+      - traefik.http.routers.n8n.middlewares=n8n-strip
+    profiles: ["n8n"]
+    depends_on:
+      n8n-db-init:
+        condition: service_completed_successfully
+    restart: unless-stopped
+
+  # --- Ф16b: вграден Grafana (по образеца на n8n, ADR-010). Профил grafana,
+  # ИЗКЛЮЧЕН по подразбиране (Raspberry Pi): Grafana + малък Prometheus, който
+  # събира /metrics на API-то (Grafana не чете текстовия /metrics директно).
+  #   docker compose --profile grafana up -d prometheus grafana
+  # Порт 3000 НЕ се публикува; достъп само през Traefik на /grafana/ (без
+  # stripprefix — Grafana сама обслужва подпапката), собствен вход (admin).
+  # Няма docker.sock. Липсващите GRAFANA_*/MESHGATE_METRICS_TOKEN се дописват
+  # от grafana/ensure-env.sh (вика го менюто преди старт).
+  prometheus:
+    image: prom/prometheus:${PROMETHEUS_VERSION:-v2.55.1}
+    # токенът за /metrics идва от .env; конфигът няма разширяване на променливи,
+    # затова го записваме във файл при старт (credentials_file)
+    entrypoint: ["/bin/sh", "-c", "printf '%s' \"$$METRICS_TOKEN\" > /tmp/metrics-token && exec /bin/prometheus --config.file=/etc/prometheus/prometheus.yml --storage.tsdb.path=/prometheus --storage.tsdb.retention.time=15d --web.enable-lifecycle"]
+    environment:
+      METRICS_TOKEN: ${MESHGATE_METRICS_TOKEN:-}
+    volumes:
+      - ./grafana/prometheus.yml:/etc/prometheus/prometheus.yml:ro
+      - prometheus_data:/prometheus
+    networks: [meshnet]
+    profiles: ["grafana"]
+    depends_on:
+      api:
+        condition: service_healthy
+    restart: unless-stopped
+
+  grafana:
+    image: grafana/grafana-oss:${GRAFANA_VERSION:-11.6.1}  # точна версия; ако pull не намери тага — сложи GRAFANA_VERSION в .env от hub.docker.com/r/grafana/grafana-oss/tags
+    environment:
+      GF_SERVER_ROOT_URL: ${MESHGATE_PUBLIC_URL:-http://localhost}/grafana/
+      GF_SERVER_SERVE_FROM_SUB_PATH: "true"
+      GF_SECURITY_ADMIN_USER: admin
+      # по подразбиране "admin" (стар .env без ключа) — СМЕНИ я; ensure-env.sh слага случайна
+      GF_SECURITY_ADMIN_PASSWORD: ${GRAFANA_ADMIN_PASSWORD:-admin}
+      GF_USERS_ALLOW_SIGN_UP: "false"
+      GF_AUTH_ANONYMOUS_ENABLED: "false"
+      GF_ANALYTICS_REPORTING_ENABLED: "false"
+      GF_ANALYTICS_CHECK_FOR_UPDATES: "false"
+      GF_ANALYTICS_CHECK_FOR_PLUGIN_UPDATES: "false"
+      GF_NEWS_NEWS_FEED_ENABLED: "false"
+      GF_PLUGINS_PLUGIN_ADMIN_ENABLED: "false"
+      GF_DASHBOARDS_DEFAULT_HOME_DASHBOARD_PATH: /var/lib/grafana/dashboards/meshgate.json
+      # Общ вход (ADR-013): Traefik forwardAuth към гейта слага X-WEBAUTH-*; Grafana
+      # доверява заглавките само от подмрежата meshnet. Формата за вход остава за мастер админа.
+      GF_AUTH_PROXY_ENABLED: "true"
+      GF_AUTH_PROXY_HEADER_NAME: X-WEBAUTH-USER
+      GF_AUTH_PROXY_HEADER_PROPERTY: username
+      GF_AUTH_PROXY_AUTO_SIGN_UP: "true"
+      GF_AUTH_PROXY_HEADERS: "Name:X-WEBAUTH-NAME Role:X-WEBAUTH-ROLE"
+      GF_AUTH_PROXY_SYNC_TTL: "60"
+      GF_AUTH_PROXY_ENABLE_LOGIN_TOKEN: "true"
+      GF_AUTH_PROXY_WHITELIST: 172.16.0.0/12  # частните мрежи на Docker; портът 3000 не се публикува, а Traefik чисти подадените отвън X-Webauth-*
+      GF_AUTH_DISABLE_LOGIN_FORM: "false"
+      TZ: Europe/Sofia
+    volumes:
+      - grafana_data:/var/lib/grafana
+      - ./grafana/provisioning:/etc/grafana/provisioning:ro
+      - ./grafana/dashboards:/var/lib/grafana/dashboards:ro
+    networks: [meshnet]
+    labels:
+      - traefik.enable=true
+      - traefik.http.routers.grafana.rule=PathPrefix(`/grafana`)
+      - traefik.http.routers.grafana.entrypoints=web
+      - traefik.http.services.grafana.loadbalancer.server.port=3000
+      # forwardAuth директно към api (вътрешно, без /api префикса); optional=1 = без сесия
+      # минава без заглавки и Grafana показва собствената си форма (авариен вход)
+      # Защита от подправяне: първо махаме всякакви X-Webauth-* от заявката на клиента,
+      # чак после forwardAuth ги слага от отговора на гейта (двоен предпазител).
+      - traefik.http.middlewares.grafana-noauthhdr.headers.customrequestheaders.X-Webauth-User=
+      - traefik.http.middlewares.grafana-noauthhdr.headers.customrequestheaders.X-Webauth-Name=
+      - traefik.http.middlewares.grafana-noauthhdr.headers.customrequestheaders.X-Webauth-Role=
+      - traefik.http.middlewares.grafana-sso.forwardauth.address=http://api:8000/v1/auth/forward?optional=1
+      - traefik.http.middlewares.grafana-sso.forwardauth.trustForwardHeader=true
+      - traefik.http.middlewares.grafana-sso.forwardauth.authResponseHeaders=X-Webauth-User,X-Webauth-Name,X-Webauth-Role
+      - traefik.http.routers.grafana.middlewares=grafana-noauthhdr,grafana-sso
+    profiles: ["grafana"]
+    depends_on:
+      - prometheus
+    restart: unless-stopped
+
+  # --- N&M Control Center (ADR-012) ---
+  # Интерфейсът на Центъра: статични файлове (nginx), винаги включен, на /center/.
+  # Говори само с /api/v1/center/* на същия origin (сесийната бисквитка на MeshGate).
+  center-ui:
+    build:
+      context: ../apps/center
+    networks: [meshnet]
+    labels:
+      - traefik.enable=true
+      - traefik.http.routers.center.rule=PathPrefix(`/center`)
+      - traefik.http.routers.center.entrypoints=web
+      - traefik.http.services.center.loadbalancer.server.port=80
+    restart: unless-stopped
+
+  # Авто-разгръщане: профил center, ИЗКЛЮЧЕН по подразбиране.
+  #   bash center/ensure-env.sh && docker compose up -d api && docker compose --profile center up -d --build center-deployer
+  # Единственият контейнер с docker.sock освен Traefik. Без портове; само изходящо
+  # към api:8000 с CENTER_DEPLOYER_TOKEN; изпълнява САМО белия списък в deployer.py
+  # (днес: n8n up/stop/restart/pull). Границата е описана в docs/adr/012-control-center.md.
+  center-deployer:
+    build: ./center
+    environment:
+      CENTER_API: http://api:8000
+      CENTER_DEPLOYER_TOKEN: ${CENTER_DEPLOYER_TOKEN:-}
+      COMPOSE_PROJECT_NAME: meshgate
+      MESHGATE_HOST_DEPLOY_DIR: ${MESHGATE_HOST_DEPLOY_DIR:-}
+    volumes:
+      - /var/run/docker.sock:/var/run/docker.sock
+      - ./:/deploy:ro
+    networks: [meshnet]
+    profiles: ["center"]
+    depends_on:
+      api:
+        condition: service_healthy
+    restart: unless-stopped
+
+networks:
+  # БЕЗ фиксирана подмрежа: смяната ѝ кара Docker да пресъздаде мрежата и спира
+  # целия стек (15.11 — точно това се случи при пускането на Grafana).
+  meshnet:
+
+volumes:
+  pg_data:
+  emqx_data:
+  n8n_data:
+  grafana_data:
+  prometheus_data:

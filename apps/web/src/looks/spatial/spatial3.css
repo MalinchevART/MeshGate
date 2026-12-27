@@ -1,0 +1,67 @@
+/* Метро — финален мащаб (от прегледа на собственика): по-дребен шрифт по подразбиране, заглавията и подзаглавията не са огромни,
+ * по-плътно, без излишно скролване. Бутоните A− · A · A+ · A++ мащабират от тази основа. Зарежда се последен. */
+.sp { font-size: 14px; line-height: 1.4; }
+.sp button, .sp select, .sp input { font-size: 13px; }
+.sp .mono, .sp-dim, .sp-panel__sub, .sp-kpi__n, .sp-kpi__l, .sp-legend summary, .sp-legend dd, .sp-banner, .sp-banner button, .sp-banner a, .sp-online, .sp-samples li, .sp-gdet__nums span, .sp-bcard__nums span { font-size: 13px; }
+.sp-page { gap: 12px; } .sp-main { padding: 12px 18px 60px; } .sp-stack { gap: 12px; }
+.sp-head h1 { font-size: 22px; font-weight: 750; letter-spacing: -.2px; } .sp-head p { font-size: 13px; margin-top: 3px; } .sp-kicker, .sp .sp-kicker { font-size: 13px; letter-spacing: 1.4px; margin-bottom: 2px; }
+.sp-head { gap: 12px; }
+.sp-panel__head h2 { font-size: 15px; font-weight: 750; letter-spacing: 0; }
+.sp-panel { --sp-pad: 12px; } .sp-panel { padding: 11px 14px 13px; }
+.sp-kpis { gap: 10px; } .sp-kpi { padding: 8px 12px 9px; border-top-width: 4px; } .sp-kpi__v, .sp-kpi__v small { } .sp-kpi__v { font-size: 26px; } .sp-kpi__v small { font-size: 14px; }
+.sp-kpis--4 { grid-template-columns: repeat(4, minmax(0, 1fr)); } .sp-kpis--5 { grid-template-columns: repeat(5, minmax(0, 1fr)); }
+@media (max-width: 1100px) { .sp-kpis--4, .sp-kpis--5 { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
+.sp-table { font-size: 13px; } .sp-table th, .sp th { font-size: 13px !important; padding: 6px 10px; letter-spacing: .6px; } .sp-table td { padding: 6px 10px; }
+.sp-pill { font-size: 13px; padding: 1px 9px; } .sp-btn { min-height: 30px; padding: 3px 12px; } .sp-btn--sm { min-height: 26px; font-size: 13px; padding: 1px 9px; }
+.sp .kit-viz__tab { font-size: 13px; min-height: 32px; padding: 5px 13px; }
+.sp-brand b { font-size: 18px; } .sp-brand em { font-size: 13px !important; } .sp-top { min-height: 52px; padding: 6px 16px; gap: 12px; }
+.sp-user b { font-size: 13px; } .sp-user em { font-size: 13px !important; }
+.sp-line h3, .sp-line h3 { font-size: 13px !important; letter-spacing: 1.2px; } .sp-line li a { font-size: 13.5px; min-height: 30px; padding-top: 4px; padding-bottom: 4px; }
+.sp-bdg, .sp-time__tick, .sp .kit-switch *, .sp-top .kit-switch button, .sp .kit-chip__name, .sp small { font-size: 13px !important; }
+.sp kbd, .sp .mg-live__label, .sp .kit-switch button, .sp-top button { font-size: 13px; }
+.sp-side { top: 52px; height: calc(calc(100dvh / var(--z, 1)) - 52px); padding-top: 10px; }
+.sp-time__title { font-size: 14px; } .sp-time__read { font-size: 13px; } .sp-time__note { font-size: 13px; }
+.sp-h3 { font-size: 14px; margin: 10px 0 5px; } .sp-gdet__h h3 { font-size: 16px; } .sp-gdet__nums b { font-size: 19px; } .sp-bcard h2 { font-size: 18px; } .sp-lose b { font-size: 28px; }
+.sp-form { gap: 10px; } .sp-form label { font-size: 13px; } .sp-fig { padding: 2px 10px; }
+.sp--topnav .sp-side { top: 92px; height: calc(calc(100dvh / var(--z, 1)) - 92px); } .tn--sp { top: 52px; }
+
+.sp-kpi--static { cursor: default; } .sp-kpi--static:hover { border-color: var(--sp-edge); }
+.sp-link { color: var(--accent-primary); text-decoration: none; cursor: pointer; } .sp-link:hover { text-decoration: underline; }
+.sp-hbars .sp-hbar-btn { display: grid; grid-template-columns: minmax(150px, 220px) 1fr 80px; gap: 10px; align-items: center; background: none; border: 1px solid transparent; border-radius: 8px; padding: 3px 6px; color: inherit; font: inherit; text-align: left; cursor: pointer; width: 100%; }
+.sp-hbars .sp-hbar-btn:hover, .sp-hbars .sp-hbar-btn.on { border-color: var(--accent-primary); background: var(--bg-hover, transparent); }
+.sp-bars i { cursor: default; } .sp-bars--big i { cursor: default; }
+
+/* Оперативни екрани (Инцидент, Аномалия, n8n, Grafana) */
+.sp-panel--alert { border-color: var(--status-danger); }
+.sp-incl { list-style: none; margin: 0; padding: 0; display: grid; gap: 6px; max-height: 460px; overflow: auto; }
+.sp-incl .sp-btn { width: 100%; flex-direction: column; align-items: flex-start; gap: 1px; text-align: left; font-weight: 500; }
+.sp-steps { margin: 0; padding-left: 24px; display: grid; gap: 10px; line-height: 1.5; }
+.sp-pre { background: var(--bg-surface); border: 1px solid var(--border-default); border-radius: 8px; padding: 8px 10px; white-space: pre-wrap; word-break: break-word; margin: 0; max-height: 260px; overflow: auto; }
+.sp-skin .nav-btn, .sp-skin button { background: var(--bg-surface); color: var(--text-primary); border: 1px solid var(--border-default); border-radius: 8px; padding: 6px 12px; font: inherit; cursor: pointer; }
+.sp-skin .nav-btn:hover, .sp-skin button:hover { border-color: var(--accent-primary); }
+.sp-skin input, .sp-skin select, .sp-skin textarea { background: var(--bg-surface); color: var(--text-primary); border: 1px solid var(--border-default); border-radius: 8px; padding: 6px 9px; font: inherit; }
+.sp-skin .muted { color: var(--text-muted); }
+.sp-incl .sp-btn.on .sp-dim { color: inherit; opacity: .85; }
+/* Е1ж: нова спирка (гейт, чут за първи път, докато екранът е отворен) се „строи“ — расте от нищото с разширяващ се кръг */
+html[data-motion="full"] .sp-station--new { animation: mv-build .9s ease-out; transform-box: fill-box; transform-origin: center; }
+html[data-motion="full"] .sp-station--new .sp-st, html[data-motion="full"] .sp-station--new .sp-cap { stroke-width: 4; }
+/* Е1ж: Радарът — лъчът се върти от общата верига (само при движение „пълно“); гейт светва, когато лъчът мине и той е чут; непознатите в края мигат */
+html:not([data-motion="full"]) .sp-sweep2 { display: none; }
+.sp-lit { fill: none; stroke-width: 3; opacity: 0; transform-box: fill-box; transform-origin: center; pointer-events: none; }
+html[data-motion="full"] .sp-blip--unk { animation: sp-unk 1.6s ease-in-out infinite; }
+@keyframes sp-unk { 0%, 100% { opacity: 1; } 50% { opacity: .3; } }
+
+/* „?“ стои до заглавието, не под него */
+.sp-panel__head .sp-hint { display: inline-flex; align-items: center; border-bottom: 0; }
+.sp-panel__head .sp-hint h2 { display: inline; }
+.sp-tl li { grid-template-columns: 230px 260px 120px 1fr; }
+
+/* табло: най-важното и „Какво чака теб“ на една ниска лента */
+.sp-now { display: grid; grid-template-columns: minmax(0, 1.15fr) minmax(0, 1fr); gap: 12px; height: 100%; } .sp-now section { min-width: 0; border-radius: 14px; background: var(--bg-panel); border: 1px solid var(--sp-edge); padding: 9px 16px; }
+.sp-now--bad { --t: var(--status-danger); } .sp-now--warn { --t: var(--status-warning); } .sp-now--info { --t: var(--status-info); } .sp-now--ok { --t: var(--status-success); }
+.sp-now__a { border-left: 6px solid var(--t) !important; display: grid; grid-template-columns: minmax(0, 1fr) auto; gap: 0 16px; align-items: center; align-content: center; } .sp-now__a > .sp-now__k, .sp-now__a > b, .sp-now__a > p { grid-column: 1; } .sp-now__a > .sp-btn { grid-column: 2; grid-row: 1 / span 3; } .sp-now__a > b { font-size: 20px; line-height: 1.25; } .sp-now p { margin: 0; color: var(--text-muted); font-size: 15px; }
+.sp-now__k { display: flex; align-items: center; gap: 8px; font-size: 14px; font-weight: 800; color: var(--t, var(--text-primary)); } .sp-now__k .sp-btn { margin-left: auto; }
+.sp-now__b { display: grid; gap: 3px; align-content: start; } .sp-now__r { display: flex; align-items: center; gap: 10px; min-width: 0; font-size: 16px; } .sp-now__r > i { font-style: normal; color: var(--t); } .sp-now__r > span { flex: 1; min-width: 0; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; font-weight: 600; } .sp-now .sp-btn { font-size: 14px; padding: 3px 11px; min-height: 0; }
+.sp-panocard { border: 1px solid var(--sp-edge); border-radius: 18px; background: var(--bg-panel); padding: 10px 14px; min-width: 0; display: grid; gap: 10px; align-content: start; }
+@media (max-width: 1200px) { .sp-now { grid-template-columns: minmax(0, 1fr); } }
+.sp .dash-bar__b { flex-direction: column; align-items: stretch; justify-content: center; } .sp .dash--edit .dash-bar__b { flex-direction: row; align-items: center; }

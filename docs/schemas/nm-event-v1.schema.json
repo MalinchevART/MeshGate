@@ -1,0 +1,46 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://nm-control.local/schemas/nm-event-v1.schema.json",
+  "title": "nm.event.v1",
+  "description": "Общият плик на събитията на комплекта N&M Control (вътрешен протокол, зона internal).",
+  "type": "object",
+  "required": ["schema", "id", "ts", "source", "kind", "severity", "data"],
+  "additionalProperties": false,
+  "properties": {
+    "schema": {"const": "nm.event.v1"},
+    "id": {"type": "string", "minLength": 8, "maxLength": 64, "description": "уникален id на събитието (uuid)"},
+    "ts": {"type": "string", "format": "date-time", "description": "RFC3339 UTC, милисекунди"},
+    "source": {
+      "type": "object",
+      "required": ["product", "instance"],
+      "additionalProperties": false,
+      "properties": {
+        "product": {"type": "string", "pattern": "^[a-z0-9][a-z0-9-]{1,30}$"},
+        "instance": {"type": "string", "pattern": "^[A-Za-z0-9_-]{1,48}$"},
+        "version": {"type": "string", "maxLength": 32}
+      }
+    },
+    "kind": {"type": "string", "pattern": "^[a-z0-9_]+(\\.[a-z0-9_]+)+$", "description": "напр. mesh.text, node.new"},
+    "severity": {"enum": ["info", "warn", "critical"]},
+    "subject": {
+      "type": ["object", "null"],
+      "additionalProperties": false,
+      "required": ["type", "id"],
+      "properties": {
+        "type": {"type": "string"},
+        "id": {"type": "string"},
+        "name": {"type": ["string", "null"]},
+        "long_name": {"type": ["string", "null"]},
+        "short_name": {"type": ["string", "null"]}
+      }
+    },
+    "gateway": {"type": ["string", "null"]},
+    "channel": {"type": ["string", "null"]},
+    "zone": {"type": ["string", "null"], "description": "зона на трафика-източник (internal|own|external|bridge:<id>|iot|ha)"},
+    "data": {
+      "type": "object",
+      "description": "плосък речник; стойности: низ, число, bool или null",
+      "additionalProperties": {"type": ["string", "number", "boolean", "null"]}
+    }
+  }
+}

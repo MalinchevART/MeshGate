@@ -1,0 +1,22 @@
+/* Етап 8 — пръстени и потоци. Шрифтове ≥ 15 px (собственика чете трудно дребен текст). */
+.mv { width: 100%; }
+.mv-bar { display: flex; flex-wrap: wrap; gap: 14px; align-items: center; margin-bottom: 10px; }
+.mv-seg { display: inline-flex; border: 1px solid var(--border-default, #444); border-radius: 10px; overflow: hidden; }
+.mv-seg button { background: none; border: 0; color: var(--text-secondary, #bbb); padding: 8px 16px; font-size: 16px; cursor: pointer; }
+.mv-seg button.on { background: var(--accent-primary); color: var(--text-on-accent, #fff); font-weight: 700; }
+.mv-dim { color: var(--text-muted, #999); font-size: 15px; }
+.mv-wrap { width: 100%; overflow: hidden; }
+.mv-wrap svg { display: block; }
+.mv-t { fill: var(--text-primary, #eee); font-size: 16px; }
+.mv-t--sm { font-size: 15px; fill: var(--text-secondary, #bbb); }
+.mv-t--lv { font-size: 17px; font-weight: 700; }
+.mv-t--core { font-size: 22px; font-weight: 800; }
+.mv-ring, .mv-pt, .mv-leg, .mv-node, .mv-edge { cursor: pointer; }
+.mv-ring:hover circle { stroke-opacity: 1; stroke-width: 3; }
+.mv-pt:hover circle, .mv-pt:focus circle { stroke: var(--text-primary); stroke-width: 3; }
+.mv-node:hover rect, .mv-node:focus rect { stroke-width: 4; }
+.mv-edge:hover { opacity: 1 !important; }
+.mv-legend { display: flex; flex-wrap: wrap; gap: 8px 22px; margin-top: 10px; font-size: 15px; color: var(--text-secondary, #bbb); }
+.mv-legend i { display: inline-block; width: 14px; height: 14px; border-radius: 50%; margin-right: 6px; vertical-align: -2px; }
+.mv-legend i.mv-dash { border-radius: 0; width: 22px; height: 0; border-top: 3px dashed; vertical-align: 4px; background: none; }
+.mv-empty { padding: 26px; font-size: 17px; color: var(--text-muted, #999); }

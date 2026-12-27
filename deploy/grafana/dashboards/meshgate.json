@@ -1,0 +1,279 @@
+{
+ "title": "MeshGate",
+ "uid": "meshgate-overview",
+ "tags": [
+  "meshgate"
+ ],
+ "schemaVersion": 39,
+ "version": 1,
+ "refresh": "1m",
+ "time": {
+  "from": "now-6h",
+  "to": "now"
+ },
+ "timezone": "Europe/Sofia",
+ "panels": [
+  {
+   "id": 1,
+   "type": "stat",
+   "title": "Прием: възраст на последното съобщение (s)",
+   "gridPos": {
+    "x": 0,
+    "y": 0,
+    "w": 8,
+    "h": 6
+   },
+   "datasource": {
+    "type": "prometheus",
+    "uid": "meshgate-prometheus"
+   },
+   "targets": [
+    {
+     "expr": "meshgate_ingest_last_message_age_seconds",
+     "legendFormat": "",
+     "refId": "A"
+    }
+   ]
+  },
+  {
+   "id": 2,
+   "type": "stat",
+   "title": "Активни гейтове (10 мин)",
+   "gridPos": {
+    "x": 8,
+    "y": 0,
+    "w": 8,
+    "h": 6
+   },
+   "datasource": {
+    "type": "prometheus",
+    "uid": "meshgate-prometheus"
+   },
+   "targets": [
+    {
+     "expr": "meshgate_gateways_active_10m",
+     "legendFormat": "",
+     "refId": "A"
+    }
+   ]
+  },
+  {
+   "id": 3,
+   "type": "stat",
+   "title": "Пакети за 5 мин",
+   "gridPos": {
+    "x": 16,
+    "y": 0,
+    "w": 8,
+    "h": 6
+   },
+   "datasource": {
+    "type": "prometheus",
+    "uid": "meshgate-prometheus"
+   },
+   "targets": [
+    {
+     "expr": "meshgate_packets_5m",
+     "legendFormat": "",
+     "refId": "A"
+    }
+   ]
+  },
+  {
+   "id": 4,
+   "type": "timeseries",
+   "title": "Мост: пуснати/спрени (5 мин)",
+   "gridPos": {
+    "x": 0,
+    "y": 6,
+    "w": 12,
+    "h": 8
+   },
+   "datasource": {
+    "type": "prometheus",
+    "uid": "meshgate-prometheus"
+   },
+   "targets": [
+    {
+     "expr": "meshgate_bridge_messages_5m",
+     "legendFormat": "{{bridge}} {{verdict}}",
+     "refId": "A"
+    }
+   ]
+  },
+  {
+   "id": 5,
+   "type": "timeseries",
+   "title": "Спрени по защита (5 мин)",
+   "gridPos": {
+    "x": 12,
+    "y": 6,
+    "w": 12,
+    "h": 8
+   },
+   "datasource": {
+    "type": "prometheus",
+    "uid": "meshgate-prometheus"
+   },
+   "targets": [
+    {
+     "expr": "meshgate_guard_blocks_5m",
+     "legendFormat": "{{guard}} {{verdict}}",
+     "refId": "A"
+    }
+   ]
+  },
+  {
+   "id": 6,
+   "type": "timeseries",
+   "title": "Активни аномалии по вид",
+   "gridPos": {
+    "x": 0,
+    "y": 14,
+    "w": 12,
+    "h": 8
+   },
+   "datasource": {
+    "type": "prometheus",
+    "uid": "meshgate-prometheus"
+   },
+   "targets": [
+    {
+     "expr": "sum by (kind) (meshgate_anomalies_active)",
+     "legendFormat": "{{kind}}",
+     "refId": "A"
+    }
+   ]
+  },
+  {
+   "id": 7,
+   "type": "timeseries",
+   "title": "Изход: бюджет (оставащи токени / лимит)",
+   "gridPos": {
+    "x": 12,
+    "y": 14,
+    "w": 6,
+    "h": 8
+   },
+   "datasource": {
+    "type": "prometheus",
+    "uid": "meshgate-prometheus"
+   },
+   "targets": [
+    {
+     "expr": "meshgate_outbound_budget_tokens",
+     "legendFormat": "токени",
+     "refId": "A"
+    },
+    {
+     "expr": "meshgate_outbound_budget_per_min",
+     "legendFormat": "лимит/мин",
+     "refId": "B"
+    }
+   ]
+  },
+  {
+   "id": 8,
+   "type": "timeseries",
+   "title": "Изход: опашка и пауза",
+   "gridPos": {
+    "x": 18,
+    "y": 14,
+    "w": 6,
+    "h": 8
+   },
+   "datasource": {
+    "type": "prometheus",
+    "uid": "meshgate-prometheus"
+   },
+   "targets": [
+    {
+     "expr": "meshgate_outbound_queue",
+     "legendFormat": "опашка",
+     "refId": "A"
+    },
+    {
+     "expr": "meshgate_outbound_paused",
+     "legendFormat": "пауза",
+     "refId": "B"
+    }
+   ]
+  },
+  {
+   "id": 9,
+   "type": "timeseries",
+   "title": "Изхвърлени от опашките (скорост/5м)",
+   "gridPos": {
+    "x": 0,
+    "y": 22,
+    "w": 8,
+    "h": 7
+   },
+   "datasource": {
+    "type": "prometheus",
+    "uid": "meshgate-prometheus"
+   },
+   "targets": [
+    {
+     "expr": "increase(meshgate_queue_dropped_total[5m])",
+     "legendFormat": "{{queue}}",
+     "refId": "A"
+    }
+   ]
+  },
+  {
+   "id": 10,
+   "type": "timeseries",
+   "title": "Здраве: проверки (0 ок, 1 warn, 2 crit)",
+   "gridPos": {
+    "x": 8,
+    "y": 22,
+    "w": 8,
+    "h": 7
+   },
+   "datasource": {
+    "type": "prometheus",
+    "uid": "meshgate-prometheus"
+   },
+   "targets": [
+    {
+     "expr": "meshgate_health_check_level",
+     "legendFormat": "{{check}}",
+     "refId": "A"
+    }
+   ]
+  },
+  {
+   "id": 11,
+   "type": "timeseries",
+   "title": "Диск свободно % / бекъп възраст (s)",
+   "gridPos": {
+    "x": 16,
+    "y": 22,
+    "w": 8,
+    "h": 7
+   },
+   "datasource": {
+    "type": "prometheus",
+    "uid": "meshgate-prometheus"
+   },
+   "targets": [
+    {
+     "expr": "meshgate_disk_free_percent",
+     "legendFormat": "диск %",
+     "refId": "A"
+    },
+    {
+     "expr": "meshgate_backup_age_seconds",
+     "legendFormat": "бекъп s",
+     "refId": "B"
+    }
+   ]
+  }
+ ],
+ "templating": {
+  "list": []
+ },
+ "description": "Scrape: GET /metrics (Bearer MESHGATE_METRICS_TOKEN).",
+ "id": null
+}

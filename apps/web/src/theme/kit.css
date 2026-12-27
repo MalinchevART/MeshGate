@@ -1,0 +1,173 @@
+/* ============================================================================
+ * kit.css — стилове на общите примитиви (components/kit), администрацията и профила.
+ * САМО токени от палитрата (var(--…)): без hex. Минимален размер на текста 14px, основен 15–16px,
+ * цяла ширина (без „свит“ център) — изискване на собственика за четимост.
+ * ========================================================================== */
+
+/* --- цяла ширина и по-едър текст за всички страници на шела --- */
+.shell > .body > main { max-width: none; margin-inline: 0; padding: var(--space-6) var(--gutter); }
+body { font-size: 15px; }
+.shell .side-btn { font-size: var(--fs-15); padding-block: 10px; }
+.shell .side-title { font-size: var(--fs-13); }
+.sidebar { width: 250px; }
+a.brand { color: inherit; text-decoration: none; display: inline-flex; align-items: center; gap: var(--space-2); }
+a.topbar-user { color: var(--text-primary); text-decoration: none; }
+.topbar-right { flex-wrap: wrap; gap: var(--space-2); }
+.cl-search kbd, .help kbd, kbd { font-family: var(--font-mono); font-size: var(--fs-13); border: 1px solid var(--border-default); border-bottom-width: 2px; border-radius: 4px; padding: 0 6px; color: var(--text-muted); }
+.cl-search { font-size: var(--fs-14); }
+@media (max-width: 1100px) { .cl-search__txt { display: none; } }
+
+/* --- превключватели --- */
+.kit-seg { display: inline-flex; border: 1px solid var(--border-default); border-radius: var(--radius-md); overflow: hidden; }
+.kit-seg button { background: transparent; color: var(--text-muted); border: 0; border-radius: 0; padding: 6px 12px; font: inherit; font-size: var(--fs-14); cursor: pointer; }
+.kit-seg button.active { background: var(--accent-primary); color: var(--on-accent); font-weight: var(--fw-semibold); }
+.kit-seg--big button { padding: 10px 18px; font-size: var(--fs-16); }
+.kit-sel { display: inline-flex; align-items: center; gap: 6px; border: 1px solid var(--border-default); border-radius: var(--radius-md); padding: 0 8px; background: var(--bg-panel); }
+.kit-sel select { background: var(--bg-panel); color: var(--text-primary); border: 0; font: inherit; font-size: var(--fs-14); padding: 6px 2px; max-width: 160px; }
+/* Списъкът на падащото меню се рисува от системата: без явен фон и цвят става нечетим
+   в тъмните палитри (бяло на бяло). Задава се и на option, и на самия select. */
+.kit-sel select option, select option { background: var(--bg-surface); color: var(--text-primary); }
+select { color-scheme: dark; }
+:root[data-palette="light"] select { color-scheme: light; }
+.kit-sel__ico { color: var(--accent-primary); }
+.login-switch { display: flex; justify-content: space-between; gap: var(--space-2); margin-bottom: var(--space-3); }
+
+/* --- знаци --- */
+.glyph { display: inline-block; min-width: 1.1em; text-align: center; cursor: help; font-style: normal; line-height: 1; }
+.glyph--ok { color: var(--status-success); }
+.glyph--warn { color: var(--status-warning); }
+.glyph--danger { color: var(--status-danger); }
+.glyph--info { color: var(--status-info); }
+.glyph--muted { color: var(--text-muted); }
+.glyph--accent { color: var(--accent-primary); }
+.glyph:focus-visible, .kit-chip--click:focus-visible { outline: 2px solid var(--accent-primary); outline-offset: 2px; border-radius: 4px; }
+
+/* --- подсказка --- */
+.kit-tip { position: fixed; z-index: 200; transform: translate(-50%, 8px); max-width: 340px; min-width: 120px; padding: 10px 12px; background: var(--bg-panel); color: var(--text-primary);
+  border: 1px solid var(--accent-primary); border-radius: var(--radius-md); font-size: var(--fs-14); line-height: 1.45; box-shadow: 0 6px 24px rgb(0 0 0 / 0.35); }
+.kit-tip--up { transform: translate(-50%, calc(-100% - 8px)); }
+.kit-tip__detail { margin-top: 6px; color: var(--text-muted); }
+.kit-tip__more { display: inline-block; margin-top: 6px; color: var(--accent-primary); }
+
+/* --- чип на обект --- */
+.kit-chip { display: inline-flex; align-items: center; gap: 6px; padding: 3px 10px 3px 8px; border: 1px solid var(--chip-color); border-left-width: 4px; border-radius: 999px;
+  background: color-mix(in srgb, var(--chip-color) 12%, var(--bg-panel)); color: var(--text-primary); font-size: var(--fs-14); max-width: 100%; }
+.kit-chip--click { cursor: pointer; }
+.kit-chip--click:hover { background: color-mix(in srgb, var(--chip-color) 24%, var(--bg-panel)); }
+.kit-chip__dot { width: 9px; height: 9px; border-radius: 50%; background: var(--chip-color); flex: none; }
+.kit-chip__name { font-weight: var(--fw-medium); overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.kit-chip__mark { color: var(--text-muted); font-size: 0.9em; }
+.kit-chip__name--temp { font-style: italic; color: var(--text-secondary, var(--text-muted)); }
+.kit-chip__id { color: var(--text-muted); font-size: var(--fs-13); }
+
+/* --- KPI --- */
+.kit-kpi { padding: var(--space-4); background: var(--bg-panel); border: 1px solid var(--border-default); border-left: 4px solid var(--border-default); border-radius: var(--radius-md); }
+.kit-kpi--success { border-left-color: var(--status-success); } .kit-kpi--warning { border-left-color: var(--status-warning); }
+.kit-kpi--danger { border-left-color: var(--status-danger); } .kit-kpi--info { border-left-color: var(--status-info); } .kit-kpi--accent { border-left-color: var(--accent-primary); }
+.kit-kpi__label { font-size: var(--fs-14); color: var(--text-muted); text-transform: uppercase; letter-spacing: .06em; }
+.kit-kpi__row { display: flex; align-items: baseline; gap: 8px; flex-wrap: wrap; }
+.kit-kpi__value { font-size: 40px; font-weight: var(--fw-semibold); line-height: 1.15; font-variant-numeric: tabular-nums; }
+.kit-kpi--lg .kit-kpi__value { font-size: 56px; }
+.kit-kpi__unit { color: var(--text-muted); font-size: var(--fs-18); }
+.kit-kpi__delta { font-size: var(--fs-14); } .kit-kpi__delta.up { color: var(--status-success); } .kit-kpi__delta.down { color: var(--status-danger); }
+.kit-kpi__link { color: inherit; text-decoration: none; display: block; }
+.kit-kpi__link:hover .kit-kpi { border-color: var(--accent-primary); }
+.kit-spark { display: block; margin-top: 6px; }
+
+/* --- VizSwitch --- */
+.kit-viz__bar { display: flex; gap: 4px; margin-bottom: var(--space-3); flex-wrap: wrap; }
+.kit-viz__tab { background: var(--bg-panel); color: var(--text-muted); border: 1px solid var(--border-default); border-radius: var(--radius-md); padding: 6px 14px; font: inherit; font-size: var(--fs-14); cursor: pointer; }
+.kit-viz__tab.active { background: var(--accent-primary); color: var(--on-accent); border-color: var(--accent-primary); font-weight: var(--fw-semibold); }
+
+/* --- панел „Знаци“ и палитра на командите --- */
+.kit-drawer-back, .kit-pal-back { position: fixed; inset: 0; z-index: 150; background: rgb(0 0 0 / 0.5); }
+.kit-drawer { position: absolute; right: 0; top: 0; bottom: 0; width: min(520px, 100%); background: var(--bg-surface); border-left: 1px solid var(--border-default); padding: var(--space-4) var(--space-6); overflow-y: auto; }
+.kit-drawer__head { display: flex; justify-content: space-between; align-items: center; }
+.kit-legend { display: grid; gap: 6px; margin: 0 0 var(--space-3); }
+.kit-legend > div { display: grid; grid-template-columns: 36px 1fr; gap: 10px; align-items: baseline; }
+.kit-legend dt { font-size: 20px; text-align: center; } .kit-legend dd { margin: 0; font-size: var(--fs-15); }
+.kit-swatches { display: grid; grid-template-columns: repeat(12, 1fr); gap: 4px; } .kit-swatches span { height: 28px; border-radius: 4px; }
+.kit-legend-btn { font-size: var(--fs-18); }
+.kit-pal-back { background: rgb(0 0 0 / 0.55); display: flex; justify-content: center; align-items: flex-start; padding-top: 12vh; }
+.kit-pal { width: min(720px, 94vw); background: var(--bg-surface); border: 1px solid var(--accent-primary); border-radius: var(--radius-lg); overflow: hidden; box-shadow: 0 12px 48px rgb(0 0 0 / 0.5); }
+.kit-pal__input { width: 100%; box-sizing: border-box; font-size: var(--fs-18); padding: 16px 20px; border: 0; border-bottom: 1px solid var(--border-default); background: transparent; color: var(--text-primary); outline: none; }
+.kit-pal__list { list-style: none; margin: 0; padding: 0; max-height: 52vh; overflow-y: auto; }
+.kit-pal__group { padding: 8px 20px 2px; font-size: var(--fs-13); color: var(--text-muted); text-transform: uppercase; letter-spacing: .08em; }
+.kit-pal__row { display: flex; justify-content: space-between; gap: 12px; width: 100%; text-align: left; padding: 10px 20px; background: transparent; border: 0; border-radius: 0; color: var(--text-primary); font: inherit; font-size: var(--fs-16); cursor: pointer; }
+.kit-pal__row.active { background: color-mix(in srgb, var(--accent-primary) 18%, transparent); }
+.kit-pal__sub { color: var(--text-muted); font-size: var(--fs-13); overflow: hidden; text-overflow: ellipsis; white-space: nowrap; max-width: 55%; }
+.kit-pal__empty, .kit-pal__foot { padding: 12px 20px; color: var(--text-muted); font-size: var(--fs-14); }
+.kit-pal__foot { border-top: 1px solid var(--border-default); }
+
+/* --- администрация и профил --- */
+.adm { font-size: var(--fs-16); width: 100%; }
+.adm h1 { font-size: 28px; } .adm h3 { font-size: var(--fs-16); margin: var(--space-4) 0 var(--space-2); }
+.adm-tabs { margin-bottom: var(--space-3); flex-wrap: wrap; }
+.adm-tabs a { padding: 10px 16px; color: var(--text-muted); text-decoration: none; border-bottom: 2px solid transparent; font-size: var(--fs-16); }
+.adm-tabs a.active { color: var(--accent-primary); border-bottom-color: var(--accent-primary); font-weight: var(--fw-semibold); }
+.adm-hint { max-width: 100ch; }
+.adm-scroll { overflow-x: auto; }
+.adm-table { width: 100%; border-collapse: collapse; font-size: var(--fs-15); }
+.adm-table th, .adm-table td { text-align: left; padding: 10px 12px; border-bottom: 1px solid var(--border-default); vertical-align: top; }
+.adm-table th { color: var(--text-muted); font-weight: var(--fw-medium); font-size: var(--fs-14); }
+.adm-actions { display: flex; gap: 6px; flex-wrap: wrap; }
+.adm-details { max-width: 520px; overflow-wrap: anywhere; font-size: var(--fs-13); color: var(--text-muted); }
+.nowrap { white-space: nowrap; }
+.adm-split { display: grid; grid-template-columns: repeat(auto-fit, minmax(420px, 1fr)); gap: var(--space-4); align-items: start; }
+.adm-form { display: grid; gap: var(--space-3); }
+.adm-form label { display: grid; gap: 4px; font-size: var(--fs-15); color: var(--text-muted); }
+.adm-form input:not([type=checkbox]), .adm-form select, .adm-select { font-size: var(--fs-16); padding: 9px 12px; }
+.adm-inline { grid-template-columns: repeat(auto-fit, minmax(220px, 1fr)); align-items: end; }
+.adm-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(260px, 1fr)); gap: var(--space-3); }
+.adm-grid label { display: grid; gap: 4px; color: var(--text-muted); font-size: var(--fs-14); }
+.adm-check { display: flex !important; align-items: center; gap: 8px; color: var(--text-primary) !important; }
+.adm-check input { width: 20px; height: 20px; }
+.adm-btnrow { display: flex; gap: var(--space-3); align-items: center; margin-top: var(--space-3); flex-wrap: wrap; }
+.adm-list { list-style: none; margin: 0 0 var(--space-4); padding: 0; display: grid; gap: 6px; }
+.adm-pick { width: 100%; display: grid; text-align: left; gap: 2px; padding: 10px 14px; background: var(--bg-surface); border: 1px solid var(--border-default); border-radius: var(--radius-md); color: var(--text-primary); cursor: pointer; font-size: var(--fs-16); }
+.adm-pick.active { border-color: var(--accent-primary); background: color-mix(in srgb, var(--accent-primary) 12%, var(--bg-surface)); }
+.adm-matrix th[scope=row] { font-weight: var(--fw-medium); color: var(--text-primary); }
+.adm-matrix td, .adm-matrix thead th:not(:first-child) { text-align: center; }
+.adm-cell { width: 44px; height: 36px; border: 1px solid var(--border-default); border-radius: var(--radius-sm); background: var(--bg-surface); color: var(--on-accent); font-size: var(--fs-18); cursor: pointer; padding: 0; }
+.adm-cell.on { background: var(--status-success); border-color: var(--status-success); }
+.adm-cell:disabled { cursor: default; opacity: .85; }
+.adm-secret { display: inline-block; padding: 6px 10px; background: var(--bg-canvas); border: 1px dashed var(--accent-primary); border-radius: 6px; font-family: var(--font-mono); overflow-wrap: anywhere; }
+.adm-dl { display: grid; grid-template-columns: max-content 1fr; gap: 8px 20px; margin: 0; } .adm-dl dd { margin: 0; }
+.adm-st { display: inline-flex; gap: 6px; align-items: center; }
+.danger-btn { background: var(--status-danger); color: var(--bg-canvas); border-color: var(--status-danger); }
+.help-item { margin-bottom: var(--space-4); } .help-item h3 { margin-top: 0; } .help-item p { max-width: 80ch; }
+
+/* --- профил --- */
+.me-cards { display: grid; grid-template-columns: repeat(auto-fill, minmax(220px, 1fr)); gap: var(--space-3); }
+.me-card { display: grid; gap: 8px; text-align: left; padding: 12px; background: var(--bg-surface); border: 2px solid var(--border-default); border-radius: var(--radius-md); color: var(--text-primary); cursor: pointer; font-size: var(--fs-16); }
+.me-card.active { border-color: var(--accent-primary); }
+.me-swatch { display: flex; gap: 6px; align-items: center; height: 54px; padding: 8px; border: 1px solid; border-radius: var(--radius-sm); }
+.me-swatch i { width: 40px; height: 100%; border: 1px solid; border-radius: 4px; } .me-swatch b { width: 18px; height: 18px; border-radius: 50%; }
+
+/* --- първи старт --- */
+.onb-modal { max-width: 640px; } .onb-steps { display: grid; gap: 10px; margin: 12px 0; font-size: var(--fs-15); }
+.modal .form-row, .onb-modal .form-row { display: flex; gap: 8px; justify-content: flex-end; margin-top: 8px; }
+.adm-table th { text-transform: none; letter-spacing: 0; }
+.adm-split--roles { grid-template-columns: minmax(280px, 360px) minmax(0, 1fr); }
+.adm-matrix { min-width: 640px; }
+.adm-actions { padding: 0; }
+
+.kit-sel__lbl { font-weight: 600; white-space: nowrap; }
+
+/* бутон „Сцена“ в хедъра на обликите */
+.stage-open { font: inherit; font-size: 15px; font-weight: 700; padding: 6px 12px; border-radius: 8px; border: 1px solid var(--accent-primary); background: transparent; color: var(--accent-primary); cursor: pointer; white-space: nowrap; }
+.stage-open:hover { background: var(--accent-primary); color: var(--on-accent); }
+
+.kit-nlabel--temp { font-style: italic; }
+
+/* Профил на възел: откъде е името, ID с копиране, „Дай прякор“ */
+.kit-ident { display: inline-flex; flex-wrap: wrap; align-items: center; gap: 8px 16px; font-size: 16px; line-height: 1.5; }
+.kit-ident__why { color: var(--text-secondary, var(--text-muted)); }
+.kit-ident__why--temporary, .kit-ident__why--composite { font-style: italic; }
+.kit-ident__id .mono { font-size: 16px; }
+.kit-ident__btn { font: inherit; font-size: 15px; padding: 4px 12px; border: 1px solid var(--border-subtle, var(--text-muted)); border-radius: 6px; background: transparent; color: inherit; cursor: pointer; }
+.kit-ident__btn:hover, .kit-ident__btn:focus-visible { border-color: var(--accent-primary, currentColor); }
+.kit-ident__edit { display: inline-flex; flex-wrap: wrap; gap: 8px; align-items: center; }
+.kit-ident__edit input { font: inherit; font-size: 16px; padding: 6px 10px; min-width: 18em; }
+.kit-ident__err { color: var(--status-danger); }
+.kit-build { font-variant-numeric: tabular-nums; font-size: var(--fs-13); color: var(--text-muted); white-space: nowrap; }

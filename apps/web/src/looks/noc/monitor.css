@@ -1,0 +1,63 @@
+/* Мониторинг (NOC): по-дребен шрифт, малки заглавия, водещо число отляво и графика отдясно. Само токени. */
+.mon { --nf: 15px; --nfs: 14px; display: flex; flex-direction: column; gap: 12px; }
+.mon .noc-card__head h2 { font-size: 15px; }
+.noc-card.mon-lead { display: grid; grid-template-columns: minmax(230px, 300px) minmax(0, 1fr); gap: 18px; align-items: start; }
+.noc-card.mon-lead--text { grid-template-columns: minmax(260px, 380px) minmax(0, 1fr); }
+.mon-lead__n { display: flex; flex-direction: column; gap: 6px; align-items: flex-start; }
+.noc-card .mon-lead__v { font-size: 52px; line-height: 1; font-weight: 800; background: none; border: 0; padding: 0; color: var(--text-primary); cursor: pointer; font-variant-numeric: tabular-nums; border-bottom: 3px solid var(--accent-primary); }
+.noc-card .mon-lead__v:hover { color: var(--accent-primary); }
+.mon-lead__l { font-size: 15px; font-weight: 600; }
+.mon-lead__c { min-width: 0; }
+.mon-verdict { font-size: 19px; font-weight: 700; line-height: 1.3; border-left: 4px solid var(--status-warning); padding-left: 10px; }
+.mon-verdict.go { border-left-color: var(--status-success); }
+.mon-kpis .noc-kpi__v { font-size: 26px; }
+.mon-chart { width: 100%; min-height: 60px; }
+.mon-grid { stroke: var(--chart-grid); stroke-dasharray: 2 3; }
+.mon-ax { fill: var(--text-muted); font-size: 13px; }
+.mon-mark { cursor: pointer; outline: none; } .mon-mark:hover line, .mon-mark:focus line { stroke-width: 3; }
+.mon-row { background: none; border: 0; padding: 3px 0; color: inherit; font: inherit; text-align: left; cursor: pointer; width: 100%; }
+.mon-row:hover span { color: var(--accent-primary); }
+.mon-row span { overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.mon-chips { display: flex; flex-wrap: wrap; gap: 6px; }
+.mon-tr { cursor: pointer; }
+.mon-week { display: grid; gap: 2px; }
+.mon-week__r { display: grid; grid-template-columns: 34px repeat(24, minmax(0, 1fr)); gap: 2px; align-items: center; }
+.mon-week__r span, .mon-week__r em { font-size: 13px; color: var(--text-muted); font-style: normal; }
+.mon-week__r i { height: 20px; border-radius: 2px; background: color-mix(in srgb, var(--text-muted) 10%, transparent); }
+.mon-hours { display: grid; grid-template-columns: repeat(24, minmax(0, 1fr)); gap: 3px; height: 130px; }
+.mon-hours__b { display: flex; flex-direction: column; justify-content: flex-end; align-items: stretch; background: none; border: 0; padding: 0; cursor: pointer; min-width: 0; }
+.mon-hours__b i { display: block; border-radius: 2px 2px 0 0; } .mon-hours__b em { font-size: 13px; color: var(--text-muted); font-style: normal; text-align: center; height: 16px; }
+.mon-wf { display: grid; gap: 3px; min-width: 520px; }
+.mon-wf__r { display: grid; grid-template-columns: minmax(150px, 260px) 1fr; gap: 10px; align-items: center; }
+.mon-wf__l { overflow: hidden; text-overflow: ellipsis; white-space: nowrap; font-size: 14px; }
+.mon-wf__c { display: grid; grid-template-columns: repeat(var(--cols), minmax(2px, 1fr)); gap: 1px; }
+.mon-wf__c i { height: 18px; background: color-mix(in srgb, var(--text-muted) 9%, transparent); cursor: pointer; }
+.mon-wf__c i.enc { background: repeating-linear-gradient(45deg, var(--text-muted) 0 2px, transparent 2px 5px); opacity: .6; }
+.mon-fun { display: flex; flex-direction: column; gap: 6px; }
+.mon-fun__r { display: grid; grid-template-columns: minmax(110px, 190px) 1fr 80px minmax(110px, 230px); gap: 10px; align-items: center; background: none; border: 0; padding: 3px 0; color: inherit; font: inherit; text-align: left; cursor: pointer; }
+.mon-fun__r:hover span { color: var(--accent-primary); }
+.mon-fun__r div { height: 20px; background: color-mix(in srgb, var(--text-muted) 12%, transparent); border-radius: 3px; overflow: hidden; } .mon-fun__r i { display: block; height: 100%; }
+.mon-fun__r b { text-align: right; } .mon-fun__r em { font-style: normal; color: var(--text-muted); font-size: 14px; }
+@media (max-width: 1100px) { .mon-lead, .noc-card.mon-lead--text { grid-template-columns: 1fr; } .mon-fun__r { grid-template-columns: 90px 1fr 60px; } .mon-fun__r em { display: none; } }
+.mon-lead--alert { border-color: var(--status-danger); }
+button.mon-verdict { background: none; border-top: 0; border-right: 0; border-bottom: 0; color: inherit; cursor: pointer; text-align: left; font-family: inherit; }
+.mon-list { list-style: none; margin: 0; padding: 0; display: flex; flex-direction: column; gap: 4px; max-height: 420px; overflow: auto; }
+.mon-list button { width: 100%; display: flex; flex-direction: column; align-items: flex-start; gap: 1px; text-align: left; background: var(--bg-surface); color: var(--text-primary); border: 1px solid var(--border-default); border-radius: 6px; padding: 6px 10px; cursor: pointer; font: inherit; }
+.mon-list button:hover, .mon-list button.on { border-color: var(--accent-primary); }
+.mon-tl { list-style: none; margin: 0; padding: 0 0 0 14px; border-left: 2px solid var(--border-default); display: flex; flex-direction: column; gap: 8px; }
+.mon-tl li { position: relative; } .mon-tl li::before { content: ''; position: absolute; left: -20px; top: 7px; width: 9px; height: 9px; border-radius: 50%; background: var(--accent-primary); }
+.mon-tl li.sys::before { background: var(--text-muted); }
+.mon-tl time { font-weight: 600; margin-right: 8px; } .mon-tl p { margin: 2px 0 0; }
+.mon-actions { display: flex; gap: 8px; flex-wrap: wrap; margin-top: 10px; }
+.mon-steps { margin: 0; padding-left: 22px; display: flex; flex-direction: column; gap: 10px; line-height: 1.5; }
+.noc-form { display: flex; gap: 12px; flex-wrap: wrap; align-items: flex-end; } .noc-form label { display: flex; flex-direction: column; gap: 3px; color: var(--text-muted); font-size: var(--nfs); }
+.noc-form input, .noc-form select { background: var(--bg-surface); color: var(--text-primary); border: 1px solid var(--border-default); border-radius: 6px; padding: 6px 9px; font-size: var(--nf); min-width: 200px; }
+.ops-skin .nav-btn, .ops-skin button { background: var(--bg-surface); color: var(--text-primary); border: 1px solid var(--border-default); border-radius: 6px; padding: 6px 12px; font: inherit; cursor: pointer; }
+.ops-skin .nav-btn:hover, .ops-skin button:hover { border-color: var(--accent-primary); }
+.ops-skin input, .ops-skin select, .ops-skin textarea { background: var(--bg-surface); color: var(--text-primary); border: 1px solid var(--border-default); border-radius: 6px; padding: 6px 9px; font: inherit; }
+.ops-skin .muted { color: var(--text-muted); }
+html body .noc-card .mon-lead__v { font-size: 52px !important; min-height: 0 !important; padding: 0 !important; }
+/* Пренесени от Метро функции в рисунката на NOC: „Пусни пакет“, „Денонощието на мрежата“, „История на аномалиите“ */
+.prace { display: grid; gap: 6px; margin: 12px 0; } .prace-h { display: flex; flex-wrap: wrap; gap: 12px; align-items: center; margin-bottom: 4px; } .prace-r { display: grid; grid-template-columns: minmax(120px, 34%) minmax(0, 1fr) 92px; gap: 14px; align-items: center; font-size: 15px; opacity: .55; } .prace-r.on { opacity: 1; } .prace-r > :first-child { min-width: 0; overflow: hidden; text-overflow: ellipsis; } .prace-r > div { position: relative; height: 14px; margin-right: 8px; border-bottom: 1px solid var(--border-default); } .prace-r i { position: absolute; left: 0; bottom: 5px; height: 3px; background: var(--text-muted); } .prace-r u { position: absolute; bottom: 1px; width: 11px; height: 11px; margin-left: -5px; background: var(--status-warning); } .prace-r.first u, .prace-r.first i { background: var(--status-success); } .prace-r > b { text-align: right; font-variant-numeric: tabular-nums; } .prace-r.first > b { color: var(--status-success); }
+.dgr { display: grid; grid-template-columns: minmax(170px, 260px) repeat(var(--n), minmax(20px, 1fr)) 84px; gap: 2px; align-items: center; font-size: 15px; } .dgr em { font-style: normal; text-align: center; color: var(--text-muted); font-size: 14px; } .dgr > a { overflow: hidden; text-overflow: ellipsis; white-space: nowrap; } .dgr > b { text-align: right; font-variant-numeric: tabular-nums; } html body .dgr button { all: unset; height: 26px; background: var(--bg-surface); cursor: pointer; } html body .dgr button:disabled { cursor: default; } html body .dgr button:not(:disabled):hover, html body .dgr button:focus-visible { outline: 2px solid var(--text-primary); }
+.anl { display: grid; gap: 4px; } .anl-r { display: grid; grid-template-columns: minmax(150px, 230px) minmax(0, 1fr) 50px; gap: 14px; align-items: center; font-size: 15px; } .anl-r > div { position: relative; height: 26px; background: var(--bg-surface); overflow: hidden; } .anl-r--ax > div { background: none; height: 20px; overflow: visible; } .anl-r em { position: absolute; font-style: normal; font-size: 14px; color: var(--text-muted); } .anl-r a { position: absolute; top: 5px; height: 16px; background: var(--status-warning); opacity: .8; } .anl-r a.open { background: var(--status-danger); opacity: 1; } .anl-r a:hover, .anl-r a:focus-visible { outline: 2px solid var(--text-primary); } .anl-r > b { text-align: right; }

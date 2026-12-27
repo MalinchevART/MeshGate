@@ -1,0 +1,35 @@
+/* Сцена — цял екран върху шела; състояние „спокойно / тревога“ оцветява ръба на целия екран. */
+.stage { position: fixed; inset: 0; z-index: 900; background: radial-gradient(120% 90% at 30% 0%, var(--bg-panel), var(--bg-canvas) 60%); color: var(--text-primary); overflow: hidden; }
+.stage::after { content: ''; position: absolute; inset: 0; pointer-events: none; box-shadow: inset 0 0 140px 10px color-mix(in srgb, var(--accent-primary) 14%, transparent); transition: box-shadow .8s; }
+.stage--alarm::after { box-shadow: inset 0 0 160px 24px color-mix(in srgb, var(--status-danger) 26%, transparent); animation: stage-breathe 2.4s ease-in-out infinite; }
+.stage--replay::after { box-shadow: inset 0 0 140px 10px color-mix(in srgb, var(--status-warning) 22%, transparent); animation: none; }
+@keyframes stage-breathe { 50% { box-shadow: inset 0 0 200px 44px color-mix(in srgb, var(--status-danger) 34%, transparent); } }
+.stage__cv { position: absolute; inset: 0; width: 100%; height: 100%; }
+.stage__head { position: absolute; left: 0; right: 0; top: 0; display: flex; justify-content: space-between; align-items: flex-start; padding: 28px 36px; pointer-events: none; }
+.stage__head > * { pointer-events: auto; }
+.stage__say { max-width: min(1100px, 78vw); }
+.stage__state { font-size: 15px; font-weight: 800; letter-spacing: .14em; text-transform: uppercase; color: var(--accent-primary); }
+.stage--alarm .stage__state { color: var(--status-danger); }
+.stage--replay .stage__state { color: var(--status-warning); }
+.stage__say h1 { margin: 6px 0 8px; font-size: clamp(34px, 3.4vw, 60px); line-height: 1.08; font-weight: 850; letter-spacing: -.02em; font-variant-numeric: tabular-nums; }
+.stage--replay .stage__say h1 { font-size: clamp(56px, 6vw, 96px); }
+.stage__say p { margin: 0; font-size: 19px; color: var(--text-muted); min-height: 1.5em; }
+.stage__acts { display: flex; gap: 12px; margin-top: 16px; }
+.stage__btn { font: inherit; font-size: 17px; font-weight: 700; padding: 10px 18px; border-radius: 10px; border: 1px solid var(--border-default); background: color-mix(in srgb, var(--bg-surface) 80%, transparent); color: var(--text-primary); cursor: pointer; }
+.stage__btn:hover:not(:disabled) { border-color: var(--accent-primary); }
+.stage__btn:disabled { opacity: .5; cursor: default; }
+.stage__btn--main { background: var(--accent-primary); color: var(--on-accent); border-color: transparent; }
+.stage--alarm .stage__btn--main { background: var(--status-danger); color: #fff; }
+.stage__x { font-size: 22px; width: 46px; height: 46px; border-radius: 50%; border: 1px solid var(--border-default); background: transparent; color: var(--text-muted); cursor: pointer; }
+.stage__x:hover { color: var(--text-primary); border-color: var(--text-primary); }
+.stage__bar { position: absolute; left: 36px; right: 36px; bottom: 58px; height: 6px; border-radius: 3px; background: var(--border-default); }
+.stage__bar i { position: absolute; left: 0; top: 0; bottom: 0; border-radius: 3px; background: var(--status-warning); transition: width .25s linear; }
+.stage__bar b { position: absolute; top: -6px; width: 4px; height: 18px; border-radius: 2px; background: var(--status-danger); }
+.stage__foot { position: absolute; left: 36px; right: 36px; bottom: 20px; font-size: 15px; color: var(--text-muted); }
+/* Е1 т.7: режим за телевизор — по-едри думи, без бутони за излизане */
+.stage--tv .stage__say h1 { font-size: clamp(64px, 7vw, 120px); }
+.stage--tv .stage__say p { font-size: clamp(22px, 2vw, 34px); }
+
+/* ръководството на сцената — над платното, под заглавието */
+.stage__guide { position: absolute; z-index: 5; top: 240px; left: 24px; right: 24px; max-width: 1200px; }
+.stage__guide .mg-guide { background: var(--bg-canvas, #0b1016); box-shadow: 0 12px 40px rgba(0,0,0,.6); }

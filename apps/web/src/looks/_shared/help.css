@@ -1,0 +1,27 @@
+/* Видимият „?“ и панелът „Как работи тази страница“ — четими, на цялата ширина. */
+.mg-q { display: inline-grid; place-items: center; width: 22px; height: 22px; padding: 0; margin-left: 6px; vertical-align: middle; flex: none;
+  border-radius: 50%; border: 1.5px solid var(--status-info); background: transparent; color: var(--status-info);
+  font: 700 13px/1 system-ui, sans-serif; cursor: help; }
+.mg-q:hover, .mg-q:focus-visible { background: var(--status-info); color: var(--bg-canvas); outline: none; }
+.mg-q--big { width: 28px; height: 28px; font-size: 16px; margin: 0; }
+
+.mg-guide { border: 1.5px solid var(--status-info); border-radius: 10px; margin: 8px 0 14px; background: color-mix(in srgb, var(--status-info) 6%, transparent); }
+.mg-guide__btn { display: flex; align-items: center; gap: 12px; width: 100%; padding: 10px 14px; background: transparent; border: 0; color: var(--text-primary); font: inherit; font-size: 17px; text-align: left; cursor: pointer; }
+.mg-guide__state { margin-left: auto; color: var(--status-info); font-size: 15px; }
+.mg-guide__body { display: grid; grid-template-columns: repeat(auto-fit, minmax(300px, 1fr)); gap: 14px 24px; padding: 4px 16px 16px; }
+.mg-guide__sec h3 { margin: 0 0 6px; font-size: 16px; color: var(--status-info); }
+.mg-guide__text, .mg-guide__sec ol { font-size: 15.5px; line-height: 1.5; color: var(--text-primary); }
+.mg-guide__sec ol { margin: 0; padding-left: 22px; display: grid; gap: 4px; }
+.mg-guide__text p { margin: 0 0 6px; }
+.mg-q--kpi { width: 20px; height: 20px; font-size: 13px; margin-left: 6px; }
+.noc-card__ht { display: inline-flex; align-items: center; }
+
+.mg-q--on { background: var(--status-info); color: var(--bg-canvas); }
+.mg-guide__state { margin-left: auto; color: var(--status-info); font: inherit; font-size: 15px; background: transparent; border: 1px solid var(--status-info); border-radius: 6px; padding: 3px 10px; cursor: pointer; }
+.mg-guide__btn { cursor: default; }
+
+/* „Как работи тази страница“ на всяка страница (RouteGuide) — малка лента над страницата, панелът под нея */
+.mg-route-guide { margin: 0 0 10px; }
+.mg-route-guide__bar { display: flex; align-items: center; gap: 8px; justify-content: flex-start; flex-wrap: wrap; font-size: var(--nf, 16px); }
+html body .mg-help { margin-left: auto; min-height: 38px !important; font-size: 16px !important; font-weight: 700; border-color: var(--status-info) !important; color: var(--status-info) !important; } html body button.mg-help.on, html body button.mg-help.on:hover { background: var(--status-info) !important; color: var(--bg-canvas) !important; }
+.mg-guide .ui-btn { margin-left: auto; } .mg-guide .ui-btn + .mg-guide__state { margin-left: 0; }

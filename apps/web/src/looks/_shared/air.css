@@ -1,0 +1,24 @@
+/* „Кой пречи“: редове на цялата ширина, едър текст; само токените на темата. */
+.air-row { display: grid; grid-template-columns: minmax(15em, 1.1fr) minmax(17em, 1.3fr) minmax(22em, 2.4fr); gap: .6em 2em; align-items: start; padding: .9em 1em; border: 1px solid var(--border-default); border-left: 5px solid var(--border-default); border-radius: 6px; margin-top: .7em; }
+.air-row--hurts { border-left-color: var(--status-danger); } .air-row--helps { border-left-color: var(--status-success); } .air-row--neutral { border-left-color: var(--status-warning); }
+.air-who { display: flex; flex-direction: column; gap: .25em; min-width: 0; overflow-wrap: anywhere; }
+.air-who strong { font-size: 1.15em; } .air-who small, .air-txt small { font-size: .92em; color: var(--text-muted); }
+.air-tag { align-self: flex-start; font-weight: 600; padding: .1em .6em; border-radius: 4px; border: 1px solid currentColor; }
+.air-tag--hurts { color: var(--status-danger); } .air-tag--helps { color: var(--status-success); } .air-tag--neutral, .air-tag--path { color: var(--status-warning); } .air-tag--few { color: var(--text-muted); }
+.air-bar { display: grid; grid-template-columns: 6.5em 1fr 3em; gap: .6em; align-items: center; margin-bottom: .35em; }
+.air-bar > div { height: 1.1em; background: var(--bg-surface-2, var(--bg-surface)); border-radius: 3px; overflow: hidden; }
+.air-bar i { display: block; height: 100%; background: var(--text-muted); }
+.air-bar i.air-f--hurts { background: var(--status-danger); } .air-bar i.air-f--helps { background: var(--status-success); } .air-bar i.air-f--neutral { background: var(--status-warning); }
+.air-bar b { text-align: right; font-variant-numeric: tabular-nums; }
+.air-nums { display: flex; flex-wrap: wrap; gap: .4em 1.8em; } .air-nums > div { display: flex; flex-direction: column; } .air-nums b { font-size: 1.8em; line-height: 1.1; } .air-nums small { color: var(--text-muted); font-size: .92em; }
+.air-txt p { margin: 0 0 .35em; }
+.air-btn { background: none; border: 1px solid var(--accent-primary); color: var(--accent-primary); border-radius: 6px; padding: .3em .8em; font: inherit; cursor: pointer; margin: .2em 0; }
+.air .ms-seg { flex-wrap: wrap; }
+@media (max-width: 1100px) { .air-row { grid-template-columns: minmax(0, 1fr); } }
+.air .ms-link { color: var(--accent-primary); }
+.air-txt > small { display: block; margin-bottom: .35em; }
+.air-h { font-size: 1em; margin: .2em 0; }
+.air-send { display: grid; grid-template-columns: minmax(8em, 14em) minmax(12em, 32em) auto; gap: .3em 1.2em; align-items: center; justify-content: start; } .air-send .air-bar { margin: 0; }
+@media (max-width: 700px) { .air-send { grid-template-columns: minmax(0, 1fr); } }
+
+.air-plan { margin: .2em 0 .5em; padding-left: 1.6em; } .air-plan li { margin: .15em 0; }

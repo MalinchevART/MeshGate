@@ -1,0 +1,23 @@
+/* Възли — графиките вдясно и цветовата схема на „Тишина“. Само токени. */
+.nds-layout { display: grid; grid-template-columns: minmax(0, 1fr) 300px; gap: 10px; align-items: start; }
+.nds-side { display: flex; flex-direction: column; gap: 10px; min-width: 0; font-size: 13px; position: sticky; top: 8px; }
+.nds-box { padding: 10px 12px; border-radius: 8px; border: 1px solid var(--border-default); background: var(--bg-panel); }
+.nds-box h3 { margin: 0 0 7px; font-size: 13px; font-weight: 700; display: flex; align-items: baseline; gap: 8px; } .nds-box h3 small { color: var(--text-muted); font-weight: 500; font-size: 13px; }
+.nds-h3b { margin-top: 10px !important; }
+.nds-dim { color: var(--text-muted); margin: 0; }
+.nds-hours { display: flex; align-items: flex-end; gap: 2px; height: 70px; }
+.nds-hours__b { flex: 1; height: 100%; display: flex; flex-direction: column-reverse; justify-content: flex-start; min-width: 0; cursor: help; border-radius: 2px; overflow: hidden; } .nds-hours__b:hover { outline: 1px solid var(--accent-primary); }
+.nds-hours__b i { display: block; width: 100%; flex: none; }
+.nds-leg { display: flex; flex-wrap: wrap; gap: 4px 12px; margin: 7px 0 0; color: var(--text-muted); font-size: 13px; } .nds-leg em { font-style: normal; display: inline-flex; align-items: center; gap: 5px; } .nds-leg em::before { content: ''; width: 8px; height: 8px; border-radius: 2px; background: var(--c); }
+.nds-seg { display: flex; height: 12px; border-radius: 6px; overflow: hidden; background: var(--bg-surface); } .nds-seg i { display: block; height: 100%; cursor: help; } .nds-seg i + i { box-shadow: -1px 0 0 var(--bg-panel); }
+.nds-top { display: flex; flex-direction: column; gap: 4px; }
+.nds-top__r { --ent: var(--accent-primary); display: grid; grid-template-columns: minmax(0, 1fr) 60px 34px; gap: 8px; align-items: center; width: 100%; padding: 2px 4px; font: inherit; font-size: 13px; color: var(--text-primary); text-align: left; cursor: pointer; background: none; border: 0; border-radius: 5px; }
+.nds-top__r:hover, .nds-top__r.on { background: color-mix(in srgb, var(--ent) 14%, transparent); }
+.nds-top__r span { overflow: hidden; text-overflow: ellipsis; white-space: nowrap; } .nds-top__r div { height: 8px; background: var(--bg-surface); border-radius: 4px; overflow: hidden; } .nds-top__r i { display: block; height: 100%; background: var(--ent); border-radius: 4px; } .nds-top__r b { text-align: right; font-variant-numeric: tabular-nums; }
+/* цветовата схема на Тишина: тих акцент по състоянието на познаване */
+.nds-row { --tone: var(--status-danger); --ent: var(--accent-primary); }
+.nds-row--known { --tone: var(--status-success); } .nds-row--partial { --tone: var(--status-warning); }
+tr.nds-row > td:first-child { box-shadow: inset 3px 0 0 var(--tone); }
+.nds-row:is(button, a, div, li) { border-left: 3px solid var(--tone); background: color-mix(in srgb, var(--ent) 7%, var(--bg-surface)); }
+@media (max-width: 1100px) { .nds-layout { grid-template-columns: minmax(0, 1fr); } .nds-side { position: static; display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); } }
+.nds-seg__go { cursor: pointer; } .nds-seg__go:hover { filter: brightness(1.15); }

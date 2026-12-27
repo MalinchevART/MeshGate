@@ -1,0 +1,79 @@
+/* Е1ж — живият език на графиките. Само токени от палитрата. [data-motion] на <html>: full | calm | off. */
+.mv-caps { position: absolute; inset: 0; pointer-events: none; z-index: 4; overflow: hidden; }
+.mv-cap { position: absolute; transform: translate(-50%, -100%); display: inline-flex; gap: 6px; align-items: center; white-space: nowrap; pointer-events: auto;
+  font-size: 15px; font-weight: 600; padding: 4px 10px; border-radius: 8px; color: var(--text-primary);
+  background: color-mix(in srgb, var(--bg-panel) 92%, transparent); border: 1px solid var(--border-default); animation: mv-cap 4.2s ease-out forwards; }
+.mv-cap--icon { padding: 2px 7px; animation-duration: 2.6s; }
+.mv-cap--bad { border-color: var(--status-danger); } .mv-cap--ok { border-color: var(--status-success); } .mv-cap--new { border-color: var(--accent-primary); }
+.mv-sr { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); }
+@keyframes mv-cap { 0% { opacity: 0; translate: 0 8px; } 8% { opacity: 1; translate: 0 0; } 82% { opacity: 1; } 100% { opacity: 0; translate: 0 -12px; } }
+.mv-num { display: inline-block; transition: color .6s; font-variant-numeric: tabular-nums; } .mv-num--flash { color: var(--accent-primary); }
+.mv-bar { display: flex; flex-wrap: wrap; align-items: center; gap: 8px; margin-right: auto; position: relative; }
+.mv-sel { display: inline-flex; gap: 6px; align-items: center; font-size: 15px; color: var(--text-muted); }
+.mv-sel select { font: inherit; font-size: 15px; padding: 5px 8px; border-radius: 8px; border: 1px solid var(--border-default); background: var(--bg-panel); color: var(--text-primary); }
+.mv-lexpanel { position: absolute; top: calc(100% + 6px); left: 0; z-index: 30; width: min(960px, 92vw); display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 10px;
+  padding: 14px; border-radius: 12px; background: var(--bg-panel); border: 1px solid var(--accent-primary); }
+.mv-lexitem { display: flex; gap: 10px; align-items: center; font-size: 15px; } .mv-lexitem em { display: block; font-style: normal; color: var(--text-muted); font-size: 14px; }
+.mv-lexnote { grid-column: 1 / -1; margin: 4px 0 0; color: var(--text-muted); font-size: 14px; }
+@media (max-width: 1100px) { .mv-lexpanel { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
+/* живите знаци на речника */
+.mv-lex { position: relative; flex: none; width: 56px; height: 30px; display: inline-block; }
+.mv-lex i, .mv-lex b { position: absolute; top: 50%; left: 50%; width: 14px; height: 14px; margin: -7px 0 0 -7px; border-radius: 50%; }
+.mv-lex--packet i { background: var(--accent-primary); left: 8px; animation: mv-run 1.4s linear infinite; } .mv-lex--packet b { display: none; }
+.mv-lex--blocked i { background: var(--status-danger); } .mv-lex--blocked b { border: 3px solid var(--status-danger); animation: mv-ring 1.2s ease-out infinite; }
+.mv-lex--heard i { background: var(--status-success); } .mv-lex--heard b { border: 2px solid var(--status-success); animation: mv-ring 1.6s ease-out infinite; }
+.mv-lex--quiet i { background: var(--status-success); animation: mv-breath 2.6s ease-in-out infinite; } .mv-lex--quiet b { display: none; }
+.mv-lex--silent i { background: var(--text-muted); opacity: .6; } .mv-lex--silent b { display: none; }
+.mv-lex--new i { background: var(--accent-primary); } .mv-lex--new b { border: 3px solid var(--accent-primary); animation: mv-ring 2.4s ease-out infinite; }
+.mv-lex--noise i { background: var(--status-warning); animation: mv-shake .25s linear infinite; } .mv-lex--noise b { display: none; }
+.mv-lex--echo i { background: var(--accent-primary); outline: 3px solid color-mix(in srgb, var(--accent-primary) 45%, transparent); animation: mv-breath 1.6s ease-in-out infinite; } .mv-lex--echo b { display: none; }
+@keyframes mv-run { from { transform: translateX(0); } to { transform: translateX(34px); } }
+@keyframes mv-ring { from { transform: scale(.6); opacity: .9; } to { transform: scale(2.4); opacity: 0; } }
+@keyframes mv-breath { 0%, 100% { opacity: .45; } 50% { opacity: 1; } }
+@keyframes mv-shake { 0%, 100% { transform: translateX(0); } 25% { transform: translateX(-2px); } 75% { transform: translateX(2px); } }
+/* ехо: посоченият обект светва навсякъде */
+.mv-echo { outline: 2px solid var(--accent-primary); outline-offset: 1px; border-radius: 6px; }
+/* дишане на мрежата: рамката на главната сцена пулсира с честотата на пакетите (--mv-breath се задава от кода) */
+.dash-item[data-dash="hero"] { position: relative; }
+html[data-motion="full"] .dash-item[data-dash="hero"]::after { content: ""; position: absolute; inset: -2px; border-radius: 12px; pointer-events: none;
+  border: 2px solid var(--accent-primary); opacity: 0; animation: mv-breath var(--mv-breath, 4s) ease-in-out infinite; }
+html[data-motion="full"] .dash-item[data-dash="hero"]::after { animation-name: mv-frame; }
+@keyframes mv-frame { 0%, 100% { opacity: 0; } 50% { opacity: .35; } }
+/* спокойно / изключено */
+html[data-motion="calm"] .mv-lex i, html[data-motion="calm"] .mv-lex b { animation: none !important; }
+html[data-motion="off"] .mv-lex i, html[data-motion="off"] .mv-lex b { animation: none !important; }
+html[data-motion="off"] .mv-caps { display: none; }
+
+/* „спокойно“: без изграждане, проблясване и плуване — субтитрите само се появяват и изчезват */
+html[data-motion="calm"] .mv-cap { animation-name: mv-cap-calm; }
+@keyframes mv-cap-calm { 0% { opacity: 0; } 8% { opacity: 1; } 85% { opacity: 1; } 100% { opacity: 0; } }
+html[data-motion="calm"] .dash-item[data-dash="hero"]::after { display: none; }
+
+/* Е1ж стъпка 4 — слой с частици върху графиките */
+.mv-flow { position: absolute; left: 0; top: 0; pointer-events: none; z-index: 2; }
+.mv-host { position: relative; }
+html:not([data-motion="full"]) .mv-flow { display: none; }
+/* мост/линия, която току-що е спряла пакет — червен пулс (едно значение навсякъде: „червено пръсване = спрян“) */
+.mv-hit { animation: mv-hit 1s ease-out; }
+@keyframes mv-hit { 0% { box-shadow: 0 0 0 0 color-mix(in srgb, var(--status-danger) 70%, transparent); } 100% { box-shadow: 0 0 0 12px transparent; } }
+/* нов обект за първи път — разширяващ се кръг и „строене“ */
+@keyframes mv-build { 0% { transform: scale(0); opacity: 0; } 70% { transform: scale(1.15); opacity: 1; } 100% { transform: scale(1); } }
+@keyframes mv-slide-l { from { transform: translateX(-60px); opacity: 0; } to { transform: none; opacity: 1; } }
+@keyframes mv-slide-r { from { transform: translateX(60px); opacity: 0; } to { transform: none; opacity: 1; } }
+@keyframes mv-fadein { from { opacity: 0; } to { opacity: 1; } }
+html:not([data-motion="full"]) .mv-hit { animation: none; }
+.mv-hit2 { animation: mv-hit2 1s ease-out; }
+@keyframes mv-hit2 { 0% { box-shadow: 0 0 0 0 color-mix(in srgb, var(--status-danger) 70%, transparent); } 100% { box-shadow: 0 0 0 12px transparent; } }
+html:not([data-motion="full"]) .mv-hit2 { animation: none; }
+/* мостът в графиките: паднал = пунктир и сиво (линията „спира да тече“) */
+.mv-down { filter: grayscale(1); opacity: .6; }
+.mv-down .mv-slide svg path, .mv-down .mv-slide svg polyline, .mv-down .mv-slide svg line { stroke-dasharray: 5 4; }
+/* ред в таблица: box-shadow на <tr> не се рисува навсякъде → проблясва фонът на клетките */
+tr.mv-hit > td { animation: mv-hit-bg 1s ease-out; } tr.mv-hit2 > td { animation: mv-hit-bg2 1s ease-out; } tr.mv-hit, tr.mv-hit2 { animation: none; }
+@keyframes mv-hit-bg { from { background: color-mix(in srgb, var(--status-danger) 30%, transparent); } to { background: transparent; } }
+@keyframes mv-hit-bg2 { from { background: color-mix(in srgb, var(--status-danger) 30%, transparent); } to { background: transparent; } }
+html:not([data-motion="full"]) tr.mv-hit > td, html:not([data-motion="full"]) tr.mv-hit2 > td { animation: none; }
+/* спарклайн/хоризонт: при нова минута картината се плъзга наляво с една колона */
+.mv-slide { overflow: hidden; }
+html[data-motion="full"] .mv-slide > * { animation: mv-slidein .9s ease-out; }
+@keyframes mv-slidein { from { transform: translateX(var(--mv-step, 6px)); } to { transform: none; } }

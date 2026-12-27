@@ -1,0 +1,95 @@
+{
+  "name": "MeshGate - текстово съобщение от mesh в Telegram",
+  "nodes": [
+    {
+      "parameters": {
+        "topics": "msh/+/2/json/#",
+        "options": {}
+      },
+      "id": "a1",
+      "name": "MQTT msh JSON",
+      "type": "n8n-nodes-base.mqttTrigger",
+      "typeVersion": 1,
+      "position": [
+        0,
+        0
+      ],
+      "credentials": {
+        "mqtt": {
+          "id": "REPLACE_ME",
+          "name": "MeshGate MQTT (потребител n8n)"
+        }
+      }
+    },
+    {
+      "parameters": {
+        "jsCode": "// само текстови съобщения; JSON envelope на Meshtastic: {type:'text', payload:{text}, from, sender, channel}\nconst out = [];\nfor (const it of $input.all()) {\n  let m; try { m = JSON.parse(it.json.message); } catch (e) { continue; }\n  if (m.type !== 'text' || !m.payload || !m.payload.text) continue;\n  out.push({ json: { text: `Mesh съобщение от ${m.sender || m.from}: ${m.payload.text}`, topic: it.json.topic } });\n}\nreturn out;"
+      },
+      "id": "a2",
+      "name": "Само текст",
+      "type": "n8n-nodes-base.code",
+      "typeVersion": 2,
+      "position": [
+        260,
+        0
+      ]
+    },
+    {
+      "parameters": {
+        "chatId": "REPLACE_WITH_CHAT_ID",
+        "text": "={{ $json.text }}",
+        "additionalFields": {
+          "appendAttribution": false
+        }
+      },
+      "id": "a3",
+      "name": "Telegram",
+      "type": "n8n-nodes-base.telegram",
+      "typeVersion": 1.2,
+      "position": [
+        520,
+        0
+      ],
+      "credentials": {
+        "telegramApi": {
+          "id": "REPLACE_ME",
+          "name": "Telegram (замени с твоя бот)"
+        }
+      },
+      "webhookId": "00000000-0000-4000-8000-0000000000a3"
+    }
+  ],
+  "connections": {
+    "MQTT msh JSON": {
+      "main": [
+        [
+          {
+            "node": "Само текст",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Само текст": {
+      "main": [
+        [
+          {
+            "node": "Telegram",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    }
+  },
+  "active": false,
+  "settings": {
+    "executionOrder": "v1"
+  },
+  "pinData": {},
+  "tags": [],
+  "meta": {
+    "templateCredsSetupCompleted": false
+  }
+}

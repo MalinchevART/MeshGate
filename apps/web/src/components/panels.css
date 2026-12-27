@@ -1,0 +1,76 @@
+/* Общи стилове за панелите от вълна 2 (чист поток, токени, съветници, парк и пр.) — едри, широки, четливи. */
+.mgp { display: grid; gap: 14px; font-size: 17px; line-height: 1.45; width: 100%; }
+.mgp h3 { margin: 4px 0 0; font-size: 18px; font-weight: 800; }
+.mgp__row { display: flex; flex-wrap: wrap; gap: 12px 18px; align-items: center; }
+.mgp__facts { list-style: none; margin: 0; padding: 0; display: grid; gap: 8px; }
+.mgp__facts li { padding: 10px 14px; border: 1px solid var(--border-default); border-left-width: 5px; border-radius: 10px; }
+.mgp__facts li.ok { border-left-color: var(--status-ok, #3fb950); }
+.mgp__facts li.warn { border-left-color: var(--status-warn, #d29922); }
+.mgp__facts li.bad { border-left-color: var(--status-bad, #f85149); }
+.mgp__stats { display: grid; grid-template-columns: repeat(auto-fill, minmax(190px, 1fr)); gap: 12px; }
+.mgp__stat { padding: 10px 14px; border: 1px solid var(--border-default); border-radius: 12px; display: grid; gap: 2px; }
+.mgp__stat b { font-size: 26px; font-weight: 850; font-variant-numeric: tabular-nums; }
+.mgp__stat span { font-size: 15px; color: var(--text-secondary, var(--text-muted)); }
+.mgp__hint { margin: 0; font-size: 16px; color: var(--text-secondary, var(--text-muted)); }
+.mgp__bad { margin: 0; color: var(--status-bad, #f85149); font-weight: 700; }
+.mgp__btn { font-size: 17px; font-weight: 700; padding: 9px 18px; border-radius: 10px; border: 1px solid var(--accent-primary); background: transparent; color: var(--text-primary); cursor: pointer; }
+.mgp__btn:hover:not(:disabled) { background: color-mix(in srgb, var(--accent-primary) 18%, transparent); }
+.mgp__btn:disabled { opacity: .5; cursor: default; }
+.mgp input[type=text], .mgp input[type=number], .mgp select, .mgp textarea { font-size: 17px; padding: 8px 10px; min-width: 220px; max-width: 100%; }
+.mgp textarea { width: 100%; min-height: 160px; font-family: var(--font-mono, monospace); }
+.mgp__chips { display: flex; flex-wrap: wrap; gap: 8px; }
+.mgp__chip { font-size: 16px; padding: 5px 12px; border-radius: 999px; border: 1px solid var(--border-default); background: transparent; color: var(--text-primary); cursor: pointer; }
+.mgp__chip.on { border-color: var(--accent-primary); background: color-mix(in srgb, var(--accent-primary) 22%, transparent); font-weight: 700; }
+.mgp__table { width: 100%; border-collapse: collapse; font-size: 16px; }
+.mgp__table th, .mgp__table td { text-align: left; padding: 7px 10px; border-bottom: 1px solid var(--border-default); vertical-align: top; }
+.mgp code, .mgp .mono { font-family: var(--font-mono, monospace); font-size: 15px; word-break: break-all; }
+.mgp__secret { padding: 12px 14px; border: 1px dashed var(--accent-primary); border-radius: 10px; }
+.mgp__meter { height: 12px; border-radius: 6px; background: color-mix(in srgb, var(--text-muted) 25%, transparent); overflow: hidden; }
+.mgp__meter i { display: block; height: 100%; background: var(--accent-primary); }
+.mgp__steps { margin: 0; padding: 0; list-style: none; display: grid; gap: 10px; counter-reset: st; }
+.mgp__steps li { counter-increment: st; padding: 12px 14px 12px 52px; position: relative; border: 1px solid var(--border-default); border-radius: 12px; }
+.mgp__steps li::before { content: counter(st); position: absolute; left: 14px; top: 10px; width: 28px; height: 28px; border-radius: 50%; background: var(--accent-primary); color: var(--bg-base, #000); font-weight: 800; display: grid; place-items: center; }
+.mgp__steps li.done { border-color: var(--status-ok, #3fb950); }
+/* форми: етикет отгоре, поле на цялата клетка, пояснение отдолу */
+.mgp__form { display: grid; grid-template-columns: repeat(auto-fit, minmax(300px, 1fr)); gap: 16px 22px; align-items: start; }
+.mgp__form > .wide { grid-column: 1 / -1; }
+.mgp__f { display: grid; gap: 6px; font-weight: 700; }
+.mgp__f > small { font-size: 15px; font-weight: 400; color: var(--text-secondary, var(--text-muted)); }
+.mgp__f input:not([type=checkbox]), .mgp__f select { width: 100%; box-sizing: border-box; font-size: 17px; padding: 9px 11px; }
+.mgp__check { display: flex; gap: 10px; align-items: flex-start; font-size: 16px; }
+.mgp__check input { width: 20px; height: 20px; margin-top: 2px; flex: none; }
+.mgp__opts { display: grid; grid-template-columns: repeat(auto-fit, minmax(240px, 1fr)); gap: 10px; }
+.mgp__opt { text-align: left; display: grid; gap: 4px; padding: 12px 14px; border-radius: 12px; border: 2px solid var(--border-default); background: transparent; color: var(--text-primary); cursor: pointer; font-size: 16px; line-height: 1.4; }
+.mgp__opt b { font-size: 17px; }
+.mgp__opt.on { border-color: var(--accent-primary); background: color-mix(in srgb, var(--accent-primary) 16%, transparent); }
+.mgp__btn--go { background: var(--accent-primary); color: var(--bg-base, #000); }
+.mgp__btn--go:hover:not(:disabled) { background: color-mix(in srgb, var(--accent-primary) 82%, var(--text-primary)); }
+.mgp__btn--bad { border-color: var(--status-danger, #f85149); }
+.mgp__res { padding: 12px 16px; border-radius: 12px; border: 1px solid var(--border-default); border-left-width: 6px; display: grid; gap: 6px; }
+.mgp__res--ok { border-left-color: var(--status-success, #3fb950); }
+.mgp__res--warn { border-left-color: var(--status-warning, #d29922); }
+.mgp__res--bad { border-left-color: var(--status-danger, #f85149); }
+.mgp__tiles { display: grid; grid-template-columns: repeat(auto-fill, minmax(280px, 1fr)); gap: 14px; }
+.mgp__scroll { overflow-x: auto; }
+.mgp__stat { text-align: left; color: var(--text-primary); background: transparent; border-left-width: 6px; font: inherit; }
+button.mgp__stat { cursor: pointer; }
+button.mgp__stat:hover { background: color-mix(in srgb, var(--accent-primary) 12%, transparent); }
+.mgp__stat em { font-style: normal; font-size: 15px; font-weight: 700; color: var(--accent-primary); }
+.mgp__stat--ok { border-left-color: var(--status-success, #3fb950); }
+.mgp__stat--warn { border-left-color: var(--status-warning, #d29922); }
+.mgp__stat--crit { border-left-color: var(--status-danger, #f85149); }
+.mgp__link { font: inherit; font-weight: 700; padding: 0; border: 0; background: none; color: inherit; text-decoration: underline; cursor: pointer; text-align: left; }
+.mgp__dl { display: grid; grid-template-columns: max-content 1fr; gap: 6px 18px; margin: 10px 0; }
+.mgp__dl dt { font-weight: 700; } .mgp__dl dd { margin: 0; }
+/* размерите държат и срещу общите правила на облика за полета и бутони */
+.mgp .mgp__f input:not([type=checkbox]), .mgp .mgp__f select, .mgp .mgp__f textarea { font-size: 17px; font-weight: 500; }
+.mgp .mgp__btn { font-size: 17px; }
+.mgp .mgp__opt span { font-weight: 400; }
+.mgp .mgp__opt { align-content: start; }
+.mgp dd.mono, .mgp td.mono { font-size: 16px; }
+.mgp .mgp__link { font-size: 17px; }
+.xt-scopes { border: 1px solid var(--border-default); border-radius: 10px; margin: 12px 0; padding: 10px 14px; display: grid; grid-template-columns: repeat(auto-fit, minmax(320px, 1fr)); gap: 8px 18px; font-size: 16px; }
+.xt-scopes legend { font-weight: 800; padding: 0 6px; }
+.xt-scopes label { display: flex; gap: 10px; align-items: flex-start; }
+.xt-scopes input { width: 18px; height: 18px; margin-top: 3px; flex: none; }
+.mgp .mgp__f small { font-size: 15px; }

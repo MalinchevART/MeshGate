@@ -1,0 +1,25 @@
+/* Горно меню с подменю (общо за NOC и Метро) — само токени. */
+.tn { display: flex; align-items: stretch; gap: 2px; padding: 0 16px; overflow-x: auto; border-bottom: 1px solid var(--border-default); background: var(--bg-surface); position: sticky; z-index: 29; min-height: 40px; }
+.tn--noc { top: 56px; } .tn--sp { top: 64px; padding-left: 20px; }
+.tn a { position: relative; display: inline-flex; align-items: center; gap: 8px; padding: 0 16px; font-size: 13.5px; font-weight: 600; color: var(--text-muted); text-decoration: none; white-space: nowrap; border-bottom: 3px solid transparent; }
+.tn a svg { width: 16px; height: 16px; } .tn a:hover { color: var(--text-primary); background: color-mix(in srgb, var(--accent-primary) 6%, transparent); }
+.tn a.on { color: var(--accent-primary); border-bottom-color: var(--accent-primary); background: color-mix(in srgb, var(--accent-primary) 10%, transparent); }
+.tn--sp a { border-radius: 10px 10px 0 0; }
+.tn-dot { width: 8px; height: 8px; border-radius: 50%; background: var(--status-danger); }
+.tn-pick { display: inline-flex; border: 1px solid var(--border-default); border-radius: 8px; overflow: hidden; background: var(--bg-panel); }
+.tn-pick button { font: inherit; font-size: 13px; font-weight: 600; padding: 6px 14px; min-height: 32px; color: var(--text-muted); background: none; border: 0; cursor: pointer; } .tn-pick button + button { border-left: 1px solid var(--border-default); }
+.tn-pick button.on { background: var(--accent-primary); color: var(--on-accent); }
+/* NOC: лява релса и залепената лента на пулса слизат под втория ред */
+.noc-shell--topnav { --noc-h: 96px; }
+.noc-shell--topnav .noc-rail { top: var(--noc-h); max-height: calc(calc(100dvh / var(--z, 1)) - var(--noc-h)); width: 200px; }
+.noc-shell--topnav .noc-pulse--strip { top: var(--noc-h); }
+/* Метро: страничното подменю е само на избрания раздел */
+.sp--topnav .sp-side { top: 106px; height: calc(calc(100dvh / var(--z, 1)) - 106px); }
+.noc-shell--wall .tn { display: none; }
+
+/* свиване на главните менюта */
+html body .nv-h { all: unset; box-sizing: border-box; display: flex; align-items: center; gap: 8px; width: 100%; min-width: 0; color: inherit; } html body button.nv-h { cursor: pointer; } .nv-h > span { flex: 1; min-width: 0; } .nv-h > i { font-style: normal; font-size: 16px; line-height: 1; } html body .nv-h:focus-visible { outline: 3px solid var(--here); outline-offset: 2px; }
+html body button.nv-h:hover > span { text-decoration: underline; text-underline-offset: 3px; }
+html body .nv-all { width: 100%; }
+html body .sp-line > h3 .nv-h > i { all: unset; font-size: 16px; }
+html body .sp-line > h3 .nv-h > i, html body .sp-line.here > h3 .nv-h > i { background: none !important; color: inherit; width: auto; height: auto; } html body .noc-rail__sec h3 .nv-h { letter-spacing: .3px; gap: 6px; } html body .nv-all { margin-bottom: 8px; }

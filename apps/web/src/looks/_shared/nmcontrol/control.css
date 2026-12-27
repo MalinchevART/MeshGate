@@ -1,0 +1,43 @@
+/* N&M Control (общо за NOC и Метро) — само токени, едър текст, цялата ширина. */
+.nmc { --r: 6px; display: flex; flex-direction: column; gap: 12px; min-width: 0; font-size: 16px; color: var(--text-primary); }
+.nmc--sp { --r: 12px; }
+.nmc *, .nmc *::before, .nmc *::after { box-sizing: border-box; }
+.nmc p { margin: 0; }
+.nmc-stage { --c: var(--text-muted); display: grid; grid-template-columns: minmax(200px, 1fr) minmax(220px, 1.6fr) minmax(200px, 1fr); align-items: center; padding: 10px 0 6px; }
+.nmc-stage--search, .nmc-stage--found { --c: var(--accent-primary); } .nmc-stage--on { --c: var(--status-success); } .nmc-stage--fail, .nmc-stage--lost { --c: var(--status-danger); }
+.nmc-end { display: grid; justify-items: center; gap: 4px; text-align: center; padding: 18px 14px; min-width: 0; border: 2px solid var(--c); border-radius: calc(var(--r) * 2); background: var(--bg-surface); }
+.nmc-end--me { border-color: var(--accent-primary); }
+.nmc-stage--none .nmc-end:not(.nmc-end--me) { border-style: dashed; }
+.nmc-end b { font-size: 20px; } .nmc-end small { font-size: 15px; color: var(--text-muted); max-width: 100%; }
+.nmc-ic { height: 48px; display: grid; place-items: center; } .nmc-ic--c { color: var(--c); } .nmc-ic--c svg { width: 46px; height: 46px; }
+.nmc-addr { overflow-wrap: anywhere; font-family: var(--font-mono, ui-monospace, Consolas, monospace); }
+.nmc-wire { display: grid; grid-template-columns: minmax(12px, 1fr) auto minmax(12px, 1fr); align-items: center; gap: 12px; }
+.nmc-wire i { height: 0; border-top: 3px dashed var(--c); } .nmc-stage--on .nmc-wire i { border-top-style: solid; }
+.nmc-wire strong { font-size: 18px; color: var(--c); text-align: center; } .nmc-stage--none .nmc-wire strong { color: var(--text-primary); }
+
+.nmc-two { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 12px; align-items: stretch; }
+.nmc-form { display: grid; grid-template-columns: minmax(0, 1fr) 120px auto; gap: 14px 12px; align-items: end; }
+.nmc-form > :not(.nmc-f) { grid-column: 1 / -1; }
+.nmc-f { display: grid; gap: 6px; min-width: 0; } .nmc-f > span { font-size: 15px; font-weight: 600; display: flex; align-items: center; gap: 6px; }
+.nmc .nmc-f input { font: inherit; font-size: 18px; width: 100%; height: 46px; padding: 0 14px; color: var(--text-primary); background: var(--bg-canvas); border: 1px solid var(--border-default); border-radius: var(--r); }
+.nmc .nmc-f input:focus-visible { outline: 2px solid var(--accent-primary); outline-offset: 1px; } .nmc .nmc-f input[aria-invalid="true"] { border-color: var(--status-danger); }
+.nmc-seg { display: flex; height: 46px; border: 1px solid var(--border-default); border-radius: var(--r); overflow: hidden; }
+.nmc .nmc-seg button { font: inherit; font-weight: 600; padding: 0 16px; color: var(--text-muted); background: none; border: 0; cursor: pointer; } .nmc .nmc-seg button.on { color: var(--on-accent); background: var(--accent-primary); }
+.nmc-check { display: flex; align-items: center; gap: 8px; cursor: pointer; } .nmc-check input { width: 20px; height: 20px; accent-color: var(--accent-primary); }
+.nmc-msg { border: 1px solid var(--m); border-left-width: 6px; border-radius: var(--r); padding: 12px 16px; background: color-mix(in srgb, var(--m) 9%, transparent); }
+.nmc-msg--bad { --m: var(--status-danger); } .nmc-msg--ok { --m: var(--status-success); } .nmc-msg b { font-size: 18px; display: block; margin-bottom: 4px; }
+.nmc-bad, .nmc-badt { color: var(--status-danger); } .nmc-ok { color: var(--status-success); } .nmc-note { color: var(--text-muted); }
+.nmc-btns { display: flex; flex-wrap: wrap; gap: 10px; }
+.nmc .nmc-btn { font: inherit; font-weight: 600; min-height: 44px; padding: 0 20px; display: inline-flex; align-items: center; text-decoration: none; cursor: pointer; color: var(--text-primary); background: var(--bg-surface); border: 1px solid var(--border-default); border-radius: var(--r); }
+.nmc .nmc-btn:hover:not(:disabled) { border-color: var(--accent-primary); } .nmc .nmc-btn:disabled, .nmc .nmc-seg button:disabled { opacity: .55; cursor: default; }
+.nmc .nmc-btn--main { color: var(--on-accent); background: var(--accent-primary); border-color: var(--accent-primary); } .nmc .nmc-btn--off { color: var(--status-danger); }
+.nmc-dl { display: grid; margin: 0 0 16px; } .nmc-dl div { display: grid; grid-template-columns: 170px minmax(0, 1fr); gap: 12px; padding: 9px 0; border-bottom: 1px solid var(--border-default); }
+.nmc-dl dt { color: var(--text-muted); } .nmc-dl dd { margin: 0; font-weight: 600; } .nmc-dl + .nmc-msg { margin-bottom: 16px; }
+.nmc-gives { list-style: none; margin: 0; padding: 0; display: grid; gap: 16px; } .nmc-gives li { display: grid; grid-template-columns: 30px minmax(0, 1fr); gap: 12px; }
+.nmc-gives svg { width: 26px; height: 26px; color: var(--accent-primary); } .nmc-gives p { color: var(--text-muted); margin-top: 2px; }
+.nmc .nmc-lnk { display: inline-block; margin-top: 4px; font-weight: 600; color: var(--accent-primary); text-decoration: none; } .nmc-lnk:hover { text-decoration: underline; }
+@media (max-width: 1100px) { .nmc-two { grid-template-columns: minmax(0, 1fr); } }
+@media (max-width: 760px) {
+  .nmc-stage { grid-template-columns: minmax(0, 1fr); gap: 10px; } .nmc-form { grid-template-columns: minmax(0, 1fr); } .nmc-seg button { flex: 1; }
+  .nmc-dl div { grid-template-columns: minmax(0, 1fr); gap: 2px; }
+}

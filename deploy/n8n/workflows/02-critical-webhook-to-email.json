@@ -1,0 +1,68 @@
+{
+  "name": "MeshGate - критично събитие (webhook) на имейл",
+  "nodes": [
+    {
+      "parameters": {
+        "httpMethod": "POST",
+        "path": "meshgate-critical",
+        "options": {}
+      },
+      "id": "b1",
+      "name": "Webhook от MeshGate",
+      "type": "n8n-nodes-base.webhook",
+      "typeVersion": 2,
+      "position": [
+        0,
+        0
+      ],
+      "webhookId": "00000000-0000-4000-8000-0000000000b1"
+    },
+    {
+      "parameters": {
+        "fromEmail": "meshgate@example.local",
+        "toEmail": "REPLACE_ME@example.com",
+        "subject": "=MeshGate: {{ $json.body.topic }}",
+        "emailFormat": "text",
+        "text": "={{ $json.body.message }}",
+        "options": {}
+      },
+      "id": "b2",
+      "name": "Имейл",
+      "type": "n8n-nodes-base.emailSend",
+      "typeVersion": 2.1,
+      "position": [
+        260,
+        0
+      ],
+      "credentials": {
+        "smtp": {
+          "id": "REPLACE_ME",
+          "name": "SMTP (замени)"
+        }
+      },
+      "webhookId": "00000000-0000-4000-8000-0000000000b2"
+    }
+  ],
+  "connections": {
+    "Webhook от MeshGate": {
+      "main": [
+        [
+          {
+            "node": "Имейл",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    }
+  },
+  "active": false,
+  "settings": {
+    "executionOrder": "v1"
+  },
+  "pinData": {},
+  "tags": [],
+  "meta": {
+    "templateCredsSetupCompleted": false
+  }
+}

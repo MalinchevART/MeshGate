@@ -1,0 +1,33 @@
+blueprint:
+  name: MeshGate - тих гейт
+  description: Известие, когато нито един гейт не е чут от MeshGate през последните минути.
+  domain: automation
+  input:
+    quiet_gate:
+      name: Сензор „Тих гейт“
+      selector:
+        entity:
+          domain: binary_sensor
+    minutes:
+      name: Минути тишина преди известие
+      default: 5
+      selector:
+        number:
+          min: 1
+          max: 120
+          unit_of_measurement: min
+    notify_service:
+      name: Услуга за известие (напр. notify.mobile_app_telefon)
+      selector:
+        text:
+trigger:
+  - platform: state
+    entity_id: !input quiet_gate
+    to: "on"
+    for:
+      minutes: !input minutes
+action:
+  - service: !input notify_service
+    data:
+      title: MeshGate - тих гейт
+      message: Нито един гейт не е чут през последните минути.

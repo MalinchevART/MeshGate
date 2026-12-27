@@ -1,0 +1,28 @@
+/* NOC: жиците между каналите, дървото на мрежата, матрицата с думи. */
+.lb { position: relative; } .lb svg { display: block; touch-action: none; }
+.lb-h { font-size: 19px; font-weight: 800; fill: var(--text-primary); }
+.lb-port rect { fill: color-mix(in srgb, var(--text-muted) 9%, transparent); stroke: var(--border-default); }
+.lb-port circle { fill: var(--bg-base, #111); stroke: var(--text-muted); stroke-width: 2.5; }
+.lb-port[role=button] { cursor: grab; outline: none; } .lb-port[role=button]:hover rect, .lb-port:focus-visible rect { stroke: var(--accent-primary); stroke-width: 2; }
+.lb-port.on circle { fill: var(--status-success); stroke: var(--status-success); } .lb-port.arm circle, .lb-port.arm rect { stroke: var(--accent-primary); stroke-width: 3; } .lb-port.drop circle { stroke: var(--accent-primary); }
+.lb-w { cursor: pointer; outline: none; --w: var(--status-warning); } .lb-w .hit { fill: none; stroke: transparent; stroke-width: 20; } .lb-w .ln { fill: none; stroke: var(--w); stroke-width: 3; }
+.lb-w rect { fill: var(--bg-surface, #1a1a1a); stroke: var(--w); } .lb-w text { font-size: 14px; font-weight: 700; fill: var(--text-primary); }
+/* нова или спряна = прекъсната; тест = жълта; работи = плътна, зелена и пулсира */
+.lb-w.test { --w: #ffd23f; } .lb-w.live { --w: var(--status-success); } .lb-w.new, .lb-w.off { --w: var(--text-secondary, #9aa3b2); } .lb-w.new .ln, .lb-w.off .ln { stroke-dasharray: 10 8; }   .lb-w.live:not(.sim) .ln { animation: lk-pulse 1.5s ease-in-out infinite; } @keyframes lk-pulse { 50% { stroke-width: 7; filter: drop-shadow(0 0 6px var(--status-success)); } } @media (prefers-reduced-motion: reduce) { html:not([data-motion=full]) .lb-w.live:not(.sim) .ln { animation: none; stroke-width: 5; } }
+.lb-w:hover .ln, .lb-w.sel .ln, .lb-w:focus-visible .ln { stroke-width: 5.5; }
+.lb-pull { fill: none; stroke: var(--accent-primary); stroke-width: 3; stroke-dasharray: 7 5; pointer-events: none; }
+.lb-k { height: 4px !important; width: 26px !important; border-radius: 2px !important; } .lb-k--live { background: var(--status-success); } .lb-k--watch { background: #ffd23f; } .lb-k--new { background: repeating-linear-gradient(90deg, var(--text-secondary, #9aa3b2) 0 7px, transparent 7px 11px); }
+/* дървото */
+.zb--noc { --nx-prog: #b98cff; }
+.nx-n { cursor: pointer; outline: none; } .nx-n rect, .nx-n polygon { fill: color-mix(in srgb, var(--c, var(--text-muted)) 20%, var(--bg-surface, #191919)); stroke: var(--c, var(--text-muted)); stroke-width: 1.4; } .nx-n text { fill: var(--text-primary); font-size: 13.5px; font-weight: 700; } .nx-b text, .nx-core text { font-size: 17px; } .nx-b text .s { font-size: 13px; fill: var(--c); }
+.nx-core rect { --c: var(--accent-primary); } .nx-node { --c: #8f8bff; } .nx-prog rect, .nx-prog polygon { stroke: var(--nx-prog); stroke-width: 2.4; } .nx-prog rect.in { fill: none; stroke-width: 1; }
+.nx-sec { fill: color-mix(in srgb, var(--nx-prog) 9%, transparent); stroke: var(--nx-prog); stroke-width: 1.5; stroke-dasharray: 8 6; } .nx-more { font-size: 12px; font-weight: 700; fill: var(--text-secondary, var(--text-muted)); }
+.nx-n:hover rect, .nx-n:hover polygon, .nx-n:focus-visible rect, .nx-n:focus-visible polygon { stroke-width: 3; } .nx-n.sel rect, .nx-n.sel polygon { stroke: var(--text-primary); stroke-width: 3.5; } .nx-d circle { stroke: transparent; stroke-width: 7; pointer-events: all; } .nx-d:hover circle, .nx-d.sel circle { stroke: var(--text-primary); stroke-width: 2.5; }
+.nx-l { fill: none; stroke-linecap: round; opacity: .42; pointer-events: none; } .nx.focus .nx-l:not(.lit):not(.nx-rel) { opacity: .05; } .nx.focus .nx-n:not(.lit) { opacity: .22; }
+.nx.focus .nx-l.lit { opacity: 1; filter: drop-shadow(0 0 4px currentColor) brightness(1.25); stroke-width: 4; } .nx.focus .nx-n.lit rect, .nx.focus .nx-n.lit polygon { fill: color-mix(in srgb, var(--c) 42%, var(--bg-surface, #191919)); stroke-width: 2.6; }
+.nx-rel { stroke-dasharray: 2 6; opacity: .9; } [data-motion=full] .nx.focus .nx-l.lit { stroke-dasharray: 16 7; animation: nx-go .9s linear infinite; } @keyframes nx-go { to { stroke-dashoffset: 23; } }
+.nx-bad { animation: nx-blink 1.2s steps(2, jump-none) infinite; } @keyframes nx-blink { 50% { opacity: .25; } } @media (prefers-reduced-motion: reduce) { .nx-bad { animation: none; } }
+/* матрицата с думи */
+.zw { overflow-x: auto; } .zw table { border-collapse: separate; border-spacing: 5px; width: 100%; min-width: 900px; } .zw th { font-size: 16px; text-align: left; padding: 6px 8px; } .zw td { padding: 0; }
+.zw button { font: inherit; width: 100%; min-height: 66px; display: grid; align-content: center; gap: 2px; text-align: left; padding: 8px 11px; border-radius: 6px; border: 1px solid var(--c); border-left: 6px solid var(--c); background: color-mix(in srgb, var(--c) 12%, transparent); color: var(--text-primary); cursor: pointer; }
+.zw button b { font-size: 16px; } .zw button small { font-size: 14px; color: var(--text-secondary, var(--text-muted)); } .zw button.on { outline: 3px solid var(--accent-primary); } .zw .none { display: block; min-height: 66px; background: color-mix(in srgb, var(--text-muted) 6%, transparent); border-radius: 6px; }

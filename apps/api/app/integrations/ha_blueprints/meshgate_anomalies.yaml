@@ -1,0 +1,30 @@
+blueprint:
+  name: MeshGate - отворени аномалии
+  description: Известие, когато броят отворени аномалии надхвърли прага.
+  domain: automation
+  input:
+    anomalies:
+      name: Сензор „Отворени аномалии“
+      selector:
+        entity:
+          domain: sensor
+    threshold:
+      name: Праг (брой)
+      default: 3
+      selector:
+        number:
+          min: 1
+          max: 100
+    notify_service:
+      name: Услуга за известие
+      selector:
+        text:
+trigger:
+  - platform: numeric_state
+    entity_id: !input anomalies
+    above: !input threshold
+action:
+  - service: !input notify_service
+    data:
+      title: MeshGate - аномалии
+      message: "Отворени аномалии: {{ states(trigger.entity_id) }}"

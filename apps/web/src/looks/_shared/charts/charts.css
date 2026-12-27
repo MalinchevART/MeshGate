@@ -1,0 +1,75 @@
+.mgc { margin: 0; display: grid; gap: 8px; min-width: 0; }
+.mgc__head { display: flex; align-items: center; gap: 10px; font-size: 18px; }
+.mgc__head b { font-weight: 800; }
+.mgc__say { margin: 0; font-size: 16px; line-height: 1.4; color: var(--text-secondary, var(--text-muted)); }
+.mgc__body { position: relative; min-width: 0; }
+.mgc__body svg { display: block; overflow: visible; }
+.mgc__legend { list-style: none; margin: 0; padding: 0; display: flex; flex-wrap: wrap; gap: 6px 18px; font-size: 15px; color: var(--text-secondary, var(--text-muted)); }
+.mgc__legend i { display: inline-block; width: 14px; height: 14px; border-radius: 4px; margin-right: 7px; vertical-align: -2px; }
+.mgc__legend em { font-style: normal; opacity: .85; }
+.mgc__tip { position: absolute; z-index: 5; pointer-events: none; background: var(--bg-surface, var(--bg-panel)); color: var(--text-primary); border: 1px solid var(--border-default); border-radius: 10px; padding: 8px 12px; font-size: 15px; line-height: 1.35; box-shadow: 0 6px 22px rgba(0,0,0,.35); white-space: nowrap; }
+.mgc__tip b { font-weight: 800; }
+.mgc__hit { cursor: pointer; }
+.mgc__hit:focus-visible { outline: 2px solid var(--accent-primary); outline-offset: 2px; }
+.mgc-sm { display: grid; grid-template-columns: repeat(auto-fill, minmax(190px, 1fr)); gap: 12px; }
+.mgc-sm__cell { all: unset; box-sizing: border-box; cursor: pointer; display: grid; gap: 2px; padding: 10px 12px 6px; border: 1px solid var(--border-default); border-radius: 12px; background: color-mix(in srgb, var(--bg-surface, var(--bg-panel)) 70%, transparent); min-width: 0; }
+.mgc-sm__cell:hover, .mgc-sm__cell:focus-visible { border-color: var(--accent-primary); outline: none; }
+.mgc-sm__l { display: flex; justify-content: space-between; gap: 8px; font-size: 15px; font-weight: 700; }
+.mgc-sm__l span:first-child { overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.mgc-sm__n { font-size: 24px; font-weight: 850; font-variant-numeric: tabular-nums; }
+.mgc-sm__n small { font-size: 14px; font-weight: 600; color: var(--text-secondary, var(--text-muted)); margin-left: 4px; }
+/* №17: превключвател на период и панел „История“ */
+.mgc-period { display: inline-flex; gap: 6px; flex-wrap: wrap; }
+.mgc-period button { all: unset; box-sizing: border-box; cursor: pointer; padding: 8px 16px; min-height: 40px; font-size: 17px; font-weight: 700; border: 1px solid var(--border-default); border-radius: 999px; color: var(--text-secondary, var(--text-muted)); background: transparent; }
+.mgc-period button:hover { border-color: var(--accent-primary); color: var(--text-primary); }
+.mgc-period button.on { background: var(--accent-primary); border-color: var(--accent-primary); color: var(--text-on-accent, #fff); }
+.mgc-period button:focus-visible { outline: 2px solid var(--accent-primary); outline-offset: 2px; }
+.mgc-hist { display: grid; gap: 12px; min-width: 0; width: 100%; }
+.mgc-hist__bar { display: flex; align-items: center; justify-content: space-between; gap: 12px; flex-wrap: wrap; }
+.mgc-hist__src { font-size: 15px; color: var(--text-secondary, var(--text-muted)); }
+.mgc-hist__empty { padding: 22px 8px; font-size: 17px; color: var(--text-secondary, var(--text-muted)); }
+.mgc-hist__chips { display: flex; flex-wrap: wrap; gap: 8px 10px; align-items: center; }
+.mgc-hist__chip { padding: 6px 12px; border: 1px solid var(--border-default); border-radius: 999px; font-size: 16px; }
+/* №12 / №18: маркери на промени и дупки в данните */
+.mgc-ov__gap { fill: var(--text-muted); opacity: .28; }
+.mgc-ov__gap:hover { opacity: .42; }
+.mgc-ov__mark { stroke: var(--status-info); stroke-width: 2; stroke-dasharray: 5 3; }
+.mgc-ov__flag { fill: var(--status-info); }
+.mgc-ov__hit { fill: transparent; cursor: help; }
+/* №12: ред „Ефект“ */
+.fx-line { margin-top: 4px; font-size: 15px; line-height: 1.4; color: var(--text-secondary, var(--text-muted)); }
+.fx-line .fx { cursor: help; }
+.fx b { color: var(--text-primary); }
+.fx--dim { opacity: .8; }
+.fx-box { margin-top: 14px; }
+.fx-h { margin: 0 0 6px; font-size: 18px; }
+/* №18: панел „Обновяване“ */
+.upg { display: grid; gap: 14px; font-size: 17px; line-height: 1.45; width: 100%; }
+.upg__facts { list-style: none; margin: 0; padding: 0; display: grid; gap: 8px; }
+.upg__facts li { padding: 10px 14px; border: 1px solid var(--border-default); border-left-width: 5px; border-radius: 10px; }
+.upg__facts li.ok { border-left-color: var(--status-success); } .upg__facts li.warn { border-left-color: var(--status-warning); }
+.upg small, .upg__hint { color: var(--text-secondary, var(--text-muted)); font-size: 15px; }
+.upg__act { display: flex; align-items: center; gap: 14px; flex-wrap: wrap; }
+.upg-btn { all: unset; box-sizing: border-box; cursor: pointer; padding: 10px 20px; min-height: 44px; font-size: 17px; font-weight: 700; border-radius: 10px; background: var(--accent-primary); color: var(--text-on-accent, #fff); }
+.upg-btn:disabled { opacity: .55; cursor: progress; } .upg-btn:focus-visible { outline: 2px solid var(--text-primary); outline-offset: 2px; }
+.upg__res { padding: 12px 16px; border-radius: 10px; border: 1px solid var(--border-default); display: grid; gap: 6px; }
+.upg__res.ok { border-color: var(--status-success); } .upg__res.bad, .upg__bad { border-color: var(--status-danger); color: var(--status-danger); }
+.upg__res ul { margin: 0; padding-left: 20px; }
+.upg__cmd code, .upg__res code { font-family: var(--font-mono, monospace); padding: 2px 6px; border-radius: 6px; background: color-mix(in srgb, var(--text-muted) 16%, transparent); }
+.upg__h { margin: 4px 0 0; font-size: 19px; }
+.upg__gaps { list-style: none; margin: 0; padding: 0; display: grid; gap: 6px; }
+.upg__swatch { display: inline-block; width: 18px; height: 12px; border-radius: 3px; vertical-align: -1px; background: repeating-linear-gradient(135deg, color-mix(in srgb, var(--text-muted) 55%, transparent) 0 4px, transparent 4px 8px); border: 1px solid var(--border-default); }
+
+/* Е1ж — живият език: влизане (графиката се „изгражда“ отляво надясно), пружинна стрелка, трептене, пулс на сектор */
+.mgc__body { animation: mgc-in .7s ease-out both; }
+@keyframes mgc-in { from { clip-path: inset(0 100% 0 0); } to { clip-path: inset(0 0 0 0); } }
+.mgc-needle { transition: transform .9s cubic-bezier(.34, 1.56, .64, 1); }
+.mgc-tremble { animation: mgc-tremble .22s linear infinite; }
+@keyframes mgc-tremble { 0%, 100% { transform: translate(0, 0); } 25% { transform: translate(-1.2px, .6px); } 75% { transform: translate(1.2px, -.6px); } }
+.mgc-pulse { animation: mgc-pulse 1.1s ease-out; transform-box: fill-box; transform-origin: center; }
+@keyframes mgc-pulse { 0% { transform: scale(1); filter: brightness(1); } 30% { transform: scale(1.06); filter: brightness(1.5); } 100% { transform: scale(1); filter: brightness(1); } }
+html[data-motion="calm"] .mgc-tremble, html[data-motion="calm"] .mgc-pulse, html[data-motion="calm"] .mgc__body { animation: none; }
+html[data-motion="off"] .mgc__body, html[data-motion="off"] .mgc-tremble, html[data-motion="off"] .mgc-pulse { animation: none; }
+html[data-motion="off"] .mgc-needle { transition: none; }
+/* Е1ж: сянката на стрелката (преди час) — бавно избледнява, за да не се бърка със стрелката */
+.mgc-ghost { transition: transform .9s ease-out; }

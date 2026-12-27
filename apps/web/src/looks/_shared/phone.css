@@ -1,0 +1,28 @@
+/* Страницата е на цялата ширина и на 4К */
+.noc-main, .sp-main { max-width: none; }
+.ph-menu { display: none !important; }
+/* горният ред се свива, вместо да излиза */
+html body :is(.noc-top, .sp-top).fit1 :is(kbd, .sp-user__t, .noc-user span, .sp-online em, .sp-brand em, .noc-brand em, .noc-clock span) { display: none; } html body :is(.noc-top, .sp-top).fit1 { gap: 8px; } html body :is(.noc-top, .sp-top).fit1 :is(.noc-tools, .sp-tools) { gap: 6px; }
+html body :is(.noc-top, .sp-top).fit2 :is(.sp-search span, .noc-btn--wall, .noc-clock) { display: none; } html body :is(.noc-top, .sp-top).fit2 .sp-wait { font-size: 0; } html body :is(.noc-top, .sp-top).fit2 .sp-wait b { font-size: 18px; } html body :is(.noc-top, .sp-top).fit2 :is(button, .noc-alarm, .sp-alarm) { font-size: 14px !important; padding-left: 9px !important; padding-right: 9px !important; }
+html body :is(.noc-top, .sp-top).fit3 { flex-wrap: wrap; }
+/* съдържанието не разпъва страницата */
+.sp-page, .sp-stack { grid-template-columns: minmax(0, 1fr); } .sp-page > *, .sp-stack > *, .noc-col > * { min-width: 0; }
+@media (max-width: 820px) {
+  html body .ph-menu { display: inline-flex !important; font-size: 22px !important; padding: 4px 14px !important; }
+  html body :is(.noc-top, .sp-top) { flex-wrap: wrap; gap: 8px 10px; padding: 6px 10px; } html body :is(.noc-top, .sp-top) > * { flex: none; } html body :is(.noc-top, .sp-top) > :is(.noc-sp, .sp-sp) { display: none; } html body :is(.noc-tools, .sp-tools) { order: 9; flex: 1 1 100% !important; min-width: 0; overflow-x: auto; flex-wrap: nowrap; padding-bottom: 4px; scrollbar-width: none; } .noc-tools > *, .sp-tools > * { flex: none; } html body :is(.noc-clock, .sp-brand em, .noc-brand em) { display: none; }
+  html body :is(.noc-top, .sp-top) { position: static; }
+  .noc-body, .sp-body { display: block !important; background: none !important; }
+  html:not(.mg-menu) .noc-rail, html:not(.mg-menu) .sp-side { display: none; }
+  .noc-shell .noc-rail, .sp .sp-side { position: static !important; width: 100% !important; max-height: none !important; border: 0; } .noc-rail a, .sp-side li a { min-height: 44px; align-items: center; font-size: 17px; }
+  .noc-main, .sp-main { padding: 10px 10px 40px; }
+  .noc-pulse--strip { position: static !important; }
+  html body :is(.noc-grid, .sp-cols) { grid-template-columns: minmax(0, 1fr); } .sp-cols > * { grid-column: 1 / -1 !important; }
+  .prace-r { grid-template-columns: minmax(90px, 40%) minmax(0, 1fr) 74px; gap: 8px; } .dgr { min-width: 900px; } .anl-r { grid-template-columns: 110px minmax(0, 1fr) 30px; gap: 8px; }
+  .sp-page, .sp-stack, .dash, .mg-route-guide { grid-template-columns: minmax(0, 1fr); min-width: 0; } .sp-page > *, .dash > * { min-width: 0; }
+  .sp-head, .sp-head__act, .mg-guide__head { flex-wrap: wrap; } .sp-seg { flex-wrap: wrap; } .sp-time { overflow-x: auto; } .sp-time__bars { min-width: 620px; }
+  .mo-sv__p, .mo-sv__p--slim, .mo-sv__l { display: grid !important; grid-template-columns: repeat(2, minmax(0, 1fr)) !important; }
+  html body .mg-guide__btn { flex-wrap: wrap; } html body .mon-lead { display: block; } html body .sp-bcard { min-width: 0; } html body .sp-bcard header, html body .sp-bcard__nums { flex-wrap: wrap; } html body .sp-bcards { grid-template-columns: minmax(0, 1fr); }
+  html body .db-row { grid-template-columns: minmax(0, 1fr) !important; } html body .dash svg { max-width: 100%; } .mo-core__b { display: none; }
+  html body .sp-bcard { padding: 12px; } html body .sp-bcard > * { min-width: 0; } html body .sp-bcard__nums { grid-template-columns: repeat(3, minmax(0, 1fr)); } html body .sp-bcard__thick { width: 24px; } html body .sp-bcard__track { overflow: hidden; } html body .sp-panel { overflow-x: auto; }
+  html body :is(.sp-page, .noc-col) > :is(section, div) { overflow-x: auto; }
+}

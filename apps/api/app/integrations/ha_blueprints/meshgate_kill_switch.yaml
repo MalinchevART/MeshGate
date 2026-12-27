@@ -1,0 +1,25 @@
+blueprint:
+  name: MeshGate - спри изхода при проблем
+  description: Изключва превключвателя „Изход към ефира“ (kill switch), когато избран мост е в проблем. Пускането отново през HA е позволено само ако е включено в MeshGate (Интеграции - Home Assistant).
+  domain: automation
+  input:
+    problem:
+      name: Сензор за здраве на моста
+      selector:
+        entity:
+          domain: binary_sensor
+    outbound_switch:
+      name: Превключвател „Изход към ефира“
+      selector:
+        entity:
+          domain: switch
+trigger:
+  - platform: state
+    entity_id: !input problem
+    to: "on"
+    for:
+      minutes: 2
+action:
+  - service: switch.turn_off
+    target:
+      entity_id: !input outbound_switch

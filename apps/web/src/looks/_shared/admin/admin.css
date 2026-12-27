@@ -1,0 +1,20 @@
+/* Общи части за Администрация — само токени. */
+.adm-dim { color: var(--text-muted); font-size: 13px; }
+.adm-ring { display: inline-flex; align-items: center; gap: 8px; cursor: help; } .adm-ring b { font-size: 13px; }
+.adm-ring__bg { fill: none; stroke: var(--bg-surface); stroke-width: 5; } .adm-ring__v { fill: none; stroke: var(--status-success); stroke-width: 5; stroke-linecap: round; } .adm-ring__v.bad { stroke: var(--status-danger); }
+.adm-lanes { display: flex; flex-direction: column; gap: 4px; font-size: 13px; }
+.adm-lane { display: grid; grid-template-columns: minmax(130px, 220px) minmax(0, 1fr); gap: 10px; align-items: center; }
+.adm-lane__n { overflow: hidden; text-overflow: ellipsis; white-space: nowrap; } .adm-lane__n em { font-style: normal; color: var(--text-muted); font-family: var(--font-mono, ui-monospace, Consolas, monospace); font-size: 13px; }
+.adm-lane__t { position: relative; overflow: hidden; height: 14px; border-radius: 6px; background: var(--bg-surface); } .adm-lane__t i { position: absolute; top: 1px; bottom: 1px; min-width: 4px; border-radius: 3px; background: var(--accent-primary); opacity: 0.75; cursor: help; } .adm-lane__t i:hover { opacity: 1; }
+.adm-lane__ax { display: flex; justify-content: space-between; color: var(--text-muted); font-size: 13px; }
+.adm-str { display: flex; align-items: center; gap: 12px; flex-wrap: wrap; padding: 8px 12px; border-radius: 8px; border: 1px solid var(--border-default); background: var(--bg-panel); cursor: help; font-size: 13px; }
+.adm-str small { color: var(--text-muted); font-size: 13px; } .adm-str b { font-size: 20px; font-variant-numeric: tabular-nums; }
+.adm-str__bar { flex: 0 1 180px; min-width: 90px; height: 8px; border-radius: 4px; background: var(--bg-surface); overflow: hidden; } .adm-str__bar i { display: block; height: 100%; border-radius: 4px; }
+.adm-str__p { display: flex; gap: 10px; flex-wrap: wrap; } .adm-str__p em { font-style: normal; color: var(--text-muted); } .adm-str__p em.on { color: var(--status-success); }
+.adm-kinds { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 10px; align-items: start; }
+.adm-kind { --c: var(--accent-primary); padding: 9px 11px; border-radius: 8px; border: 1px solid var(--border-default); border-top: 3px solid var(--c); background: var(--bg-surface); min-width: 0; }
+.adm-kind > header { display: flex; align-items: center; gap: 8px; } .adm-kind > header h3 { margin: 0; font-size: 13px; flex: 1; } .adm-kind > header b { font-size: 18px; color: var(--c); }
+.adm-kind > p { margin: 3px 0 8px; font-size: 13px; color: var(--text-muted); }
+.adm-ucard { display: flex; flex-direction: column; gap: 5px; padding: 8px 9px; margin-top: 6px; border-radius: 6px; border: 1px solid var(--border-default); background: var(--bg-panel); font-size: 13px; }
+.adm-ucard__h { display: flex; align-items: center; gap: 6px; flex-wrap: wrap; } .adm-ucard select { max-width: 100%; }
+@media (max-width: 1200px) { .adm-kinds { grid-template-columns: repeat(2, minmax(0, 1fr)); } }

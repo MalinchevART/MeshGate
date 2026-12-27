@@ -1,0 +1,4 @@
+/* при тревога се отбелязва само засегнатата карта; целият екран не се оцветява */
+.mood--alarm .mood-hit { animation: mood-hit 1.6s ease-in-out infinite; }
+@keyframes mood-hit { 50% { box-shadow: 0 0 0 6px color-mix(in srgb, var(--status-danger) 35%, transparent); } }
+html:not([data-motion="full"]) .mood--alarm .mood-hit { animation: none !important; }

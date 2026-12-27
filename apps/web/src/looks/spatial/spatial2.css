@@ -1,0 +1,310 @@
+/* Облик „Пространствен“, кръг 2 — шел на един ред, водеща новина, кутия на вниманието, числа-линкове, смислов мащаб,
+ * нови екрани (Карта, Филтри, Автоматизация, Профил, Съветник, Помощ, Мониторинг). Само токени; текст ≥15 px. */
+
+/* — премиум слой: по-дълбоки панели и мек светлинен ръб — */
+.sp { --sp-glow: color-mix(in srgb, var(--accent-primary) 14%, transparent); }
+.sp-panel { background: linear-gradient(180deg, color-mix(in srgb, var(--bg-panel) 92%, var(--accent-primary)) 0%, var(--bg-panel) 90px);
+  box-shadow: 0 1px 0 color-mix(in srgb, var(--text-primary) 6%, transparent) inset, 0 10px 28px -18px color-mix(in srgb, var(--bg-canvas) 70%, black); }
+.sp-panel__head h2 { font-size: 21px; font-weight: 800; letter-spacing: -.1px; }
+.sp-head h1 { font-size: 38px; font-weight: 850; letter-spacing: -.6px; }
+.sp-stack { display: grid; gap: 18px; align-content: start; }
+
+/* — хедър на един ред — */
+.sp-top { flex-wrap: nowrap; gap: 12px; }
+.sp-tools { flex-wrap: nowrap; gap: 8px; min-width: 0; }
+.sp-brand { min-width: 0; flex: none; }
+.sp-search kbd { margin-left: 4px; }
+.sp-btn--icon { width: 40px; justify-content: center; padding: 0; font-size: 18px; }
+.sp-btn--big { min-height: 48px; padding: 10px 20px; font-size: 17px; border-radius: 12px; }
+.sp-btn--ghost { background: transparent; }
+.sp-view { position: relative; }
+.sp-view__pop { position: absolute; right: 0; top: calc(100% + 8px); z-index: 60; background: var(--bg-surface); border: 1px solid var(--sp-edge); border-radius: 14px; padding: 14px; display: grid; gap: 12px; min-width: 340px;
+  box-shadow: 0 18px 40px -12px color-mix(in srgb, black 60%, transparent); }
+.sp-view__pop > div { display: grid; gap: 6px; } .sp-view__pop > div > span { font-size: 15px; color: var(--text-muted); font-weight: 600; }
+.sp-view__pop .kit-sel { width: 100%; } .sp-view__pop .kit-sel select { flex: 1; font-size: 16px; min-height: 38px; }
+.sp-view__pop .kit-sel__lbl, .sp-view__pop .kit-sel__ico { display: none; }
+.sp-wait { display: inline-flex; align-items: center; gap: 7px; border-radius: 999px; padding: 6px 14px; min-height: 38px; cursor: pointer; font-weight: 700; font-size: 15px;
+  border: 1px solid var(--status-success); background: color-mix(in srgb, var(--status-success) 12%, var(--bg-panel)); color: var(--text-primary); white-space: nowrap; }
+.sp-wait b { font-size: 17px; }
+.sp-wait--warn { border-color: var(--status-warning); background: color-mix(in srgb, var(--status-warning) 16%, var(--bg-panel)); }
+.sp-wait--bad { border-color: var(--status-danger); background: color-mix(in srgb, var(--status-danger) 16%, var(--bg-panel)); }
+.sp-wait--bad b { color: var(--status-danger); }
+.sp-alarm, .sp-online, .sp-btn { white-space: nowrap; }
+@media (max-width: 1640px) { .sp-online em, .sp-user__t { display: none; } }
+@media (max-width: 1480px) { .sp-search span, .sp-search kbd, .sp-brand em { display: none; } .sp-alarm { padding: 6px 11px; } }
+@media (max-width: 1400px) { .sp { --sp-side: 214px; } }
+
+/* — Машината на времето „сега“ = целият прозорец — */
+.sp-time--live .sp-time__col { background: color-mix(in srgb, var(--accent-primary) 70%, var(--bg-panel)); }
+.sp-time__bar.on .sp-time__col { background: var(--status-warning); outline: 0; box-shadow: 0 0 0 2px var(--text-primary); }
+
+/* — числа-линкове — */
+.sp-kpi { padding-bottom: 12px; }
+.sp-kpi__s { position: static; width: 100%; height: 26px; margin-top: 6px; }
+.sp-kpi__go { position: absolute; right: 14px; top: 12px; font-size: 15px; color: var(--c); font-weight: 700; opacity: 0; transition: opacity .15s; }
+.sp-kpi:hover .sp-kpi__go, .sp-kpi:focus-visible .sp-kpi__go { opacity: 1; }
+.sp-kpi__v { font-size: 42px; }
+.sp-fig { display: grid; text-align: left; gap: 2px; background: none; border: 0; border-left: 5px solid var(--c); padding: 4px 14px; color: var(--text-primary); cursor: pointer; border-radius: 0 10px 10px 0; }
+.sp-fig:hover { background: color-mix(in srgb, var(--c) 10%, transparent); }
+.sp-fig b { font-size: 34px; font-weight: 850; line-height: 1.05; font-variant-numeric: tabular-nums; }
+.sp-fig span { font-size: 16px; font-weight: 600; } .sp-fig em { font-style: normal; font-size: 15px; color: var(--text-muted); } .sp-fig small { font-size: 15px !important; color: var(--c); font-weight: 700; }
+
+/* — водеща новина + кутия — */
+.sp-hero { display: grid; grid-template-columns: minmax(0, 7fr) minmax(0, 5fr); gap: 18px; scroll-margin-top: 80px; }
+@media (max-width: 1280px) { .sp-hero { grid-template-columns: 1fr; } }
+.sp-lead { --t: var(--status-danger); position: relative; overflow: hidden; border-radius: 18px; padding: 24px 28px 22px; border: 1px solid color-mix(in srgb, var(--t) 55%, var(--sp-edge));
+  background: radial-gradient(120% 140% at 0% 0%, color-mix(in srgb, var(--t) 22%, var(--bg-panel)) 0%, var(--bg-panel) 62%); display: grid; gap: 12px; align-content: start; }
+.sp-lead::after { content: ''; position: absolute; right: -60px; top: -60px; width: 240px; height: 240px; border-radius: 50%; border: 22px solid color-mix(in srgb, var(--t) 14%, transparent); pointer-events: none; }
+.sp-lead--warn { --t: var(--status-warning); } .sp-lead--info { --t: var(--status-info); } .sp-lead--ok { --t: var(--status-success); }
+.sp-lead__k { font-size: 15px; letter-spacing: 1.6px; text-transform: uppercase; font-weight: 800; color: var(--t); display: flex; align-items: center; gap: 10px; flex-wrap: wrap; }
+.sp-lead__k em { font-style: normal; }
+.sp-lead__ico { width: 34px; height: 34px; border-radius: 50%; display: grid; place-items: center; background: color-mix(in srgb, var(--t) 24%, transparent); font-size: 18px; letter-spacing: 0; }
+.sp-lead h2 { margin: 0; font-size: 32px; line-height: 1.18; font-weight: 850; letter-spacing: -.4px; max-width: 30ch; }
+.sp-lead p { margin: 0; font-size: 17px; color: var(--text-muted); max-width: 70ch; }
+.sp-lead__who { display: flex; gap: 8px; flex-wrap: wrap; }
+.sp-lead__act { display: flex; gap: 10px; flex-wrap: wrap; align-items: center; margin-top: 4px; }
+.sp-lead__why { font-size: 17px !important; color: var(--text-primary) !important; background: color-mix(in srgb, var(--t) 8%, transparent); border-left: 4px solid var(--t); padding: 10px 14px; border-radius: 0 10px 10px 0; }
+.sp-hero__q { display: grid; align-content: start; }
+.sp-inbox ol { list-style: none; margin: 0; padding: 0; display: grid; gap: 10px; max-height: 470px; overflow: auto; }
+.sp-inbox__c { --t: var(--status-danger); border: 1px solid var(--sp-edge); border-left: 6px solid var(--t); border-radius: 12px; padding: 10px 12px; display: grid; gap: 6px; background: var(--sp-soft); cursor: default; }
+.sp-inbox__c--warn { --t: var(--status-warning); } .sp-inbox__c--info { --t: var(--status-info); }
+.sp-inbox__c.cur { box-shadow: 0 0 0 2px var(--t); }
+.sp-inbox__h { display: flex; gap: 8px; align-items: baseline; } .sp-inbox__h b { font-size: 16px; line-height: 1.3; }
+.sp-inbox__ico { flex: none; width: 24px; text-align: center; }
+.sp-inbox__n { margin-left: auto; font-style: normal; font-weight: 800; color: var(--t); }
+.sp-inbox__w { display: flex; gap: 8px; align-items: center; flex-wrap: wrap; }
+.sp-inbox__a { display: flex; gap: 6px; flex-wrap: wrap; }
+.sp-inbox__a .sp-btn { min-height: 34px; padding: 4px 11px; }
+.sp-inbox__why { margin: 0; font-size: 15px; color: var(--text-muted); }
+.sp-inbox__foot { margin: 10px 0 0; display: flex; gap: 8px; align-items: center; flex-wrap: wrap; }
+
+/* — чипове — */
+.sp-bchip { display: inline-flex; align-items: center; gap: 7px; border: 2px solid var(--c); border-radius: 999px; padding: 2px 12px 2px 4px; font-weight: 700; font-size: 15px; cursor: pointer;
+  background: color-mix(in srgb, var(--c) 14%, var(--bg-panel)); color: var(--text-primary); white-space: nowrap; }
+.sp-bchip i { width: 16px; height: 16px; border-radius: 50%; background: var(--c); box-shadow: 0 0 0 3px var(--bg-panel) inset; }
+.sp-bchip small { font-weight: 500; color: var(--text-muted); }
+.sp-zn-chip { display: inline-flex; align-items: center; gap: 7px; font-weight: 600; } .sp-zn-chip i { width: 12px; height: 12px; border-radius: 3px; background: var(--c); flex: none; }
+.sp-flows__n { display: flex; gap: 6px; align-items: center; flex-wrap: wrap; }
+.sp .nav-btn { font-size: 15px !important; padding: 5px 12px !important; min-height: 34px; border-radius: 9px; border: 1px solid var(--status-danger); background: transparent; color: var(--status-danger); font-weight: 700; cursor: pointer; }
+.sp .nav-btn:hover { background: color-mix(in srgb, var(--status-danger) 14%, transparent); }
+
+/* — смислов мащаб — */
+.sp-crumbs { display: flex; gap: 6px; align-items: center; flex-wrap: wrap; font-size: 16px; }
+.sp-crumbs b { color: var(--text-muted); margin: 0 4px; }
+.sp-crumbs button { background: none; border: 0; color: var(--accent-primary); font-weight: 700; cursor: pointer; padding: 2px 4px; text-decoration: underline; text-underline-offset: 3px; }
+.sp-crumbs em { font-style: normal; font-weight: 800; }
+.sp-zoom { display: flex; gap: 12px; align-items: center; flex-wrap: wrap; margin-bottom: 14px; }
+.sp-zoom__lv { display: inline-flex; border: 1px solid var(--border-default); border-radius: 12px; overflow: hidden; }
+.sp-zoom__lv button { background: var(--bg-panel); border: 0; padding: 8px 14px; color: var(--text-muted); font-weight: 700; cursor: pointer; display: grid; text-align: left; line-height: 1.15; }
+.sp-zoom__lv button small { font-weight: 500; }
+.sp-zoom__lv button.on { background: color-mix(in srgb, var(--accent-primary) 22%, var(--bg-panel)); color: var(--text-primary); box-shadow: inset 0 -3px 0 var(--accent-primary); }
+.sp-zoom__pm { display: inline-flex; gap: 6px; } .sp-zoom__pm button { width: 40px; justify-content: center; font-size: 20px; }
+.sp-ov { display: grid; grid-template-columns: 200px repeat(var(--n), minmax(120px, 1fr)); gap: 10px; align-items: stretch; }
+.sp-ov__h { font-weight: 800; padding: 8px 10px; border-radius: 10px; background: color-mix(in srgb, var(--c) 16%, var(--bg-panel)); border-bottom: 4px solid var(--c); display: flex; align-items: center; gap: 8px; }
+.sp-ov__rl { display: grid; align-content: center; gap: 2px; padding: 8px 12px; border-radius: 12px; border-left: 6px solid var(--c); background: var(--sp-soft); }
+.sp-ov__rl b { font-size: 17px; } .sp-ov__rl span { color: var(--text-muted); font-size: 15px; }
+.sp-ov__c { position: relative; display: grid; place-items: center; min-height: 104px; border-radius: 12px; border: 1px dashed var(--border-default); cursor: pointer; background: none; color: var(--text-primary); }
+.sp-ov__c:hover { border-color: var(--accent-primary); border-style: solid; }
+.sp-ov__b { border-radius: 50%; display: grid; place-items: center; font-weight: 850; color: var(--text-primary); background: color-mix(in srgb, var(--c) 30%, var(--bg-panel)); border: 3px solid var(--c); }
+.sp-ov__c small { position: absolute; bottom: 6px; left: 0; right: 0; text-align: center; color: var(--text-muted); }
+.sp-groups { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 14px; }
+@media (max-width: 1280px) { .sp-groups { grid-template-columns: 1fr; } }
+.sp-group { border: 1px solid var(--sp-edge); border-top: 6px solid var(--c); border-radius: 14px; padding: 14px; background: var(--sp-soft); display: grid; gap: 10px; align-content: start; }
+.sp-group h3 { margin: 0; font-size: 20px; display: flex; gap: 8px; align-items: baseline; } .sp-group h3 b { font-size: 30px; color: var(--c); }
+.sp-group__lines { display: grid; gap: 6px; }
+.sp-group__ln { display: grid; grid-template-columns: 150px 1fr 54px; gap: 8px; align-items: center; font-size: 15px; }
+.sp-group__ln i { display: block; height: 12px; border-radius: 6px; background: var(--c); min-width: 3px; }
+.sp-group__ln b { text-align: right; }
+
+/* — „Затвори линията“ — */
+.sp-close { display: grid; grid-template-columns: minmax(0, 8fr) minmax(280px, 4fr); gap: 18px; }
+@media (max-width: 1280px) { .sp-close { grid-template-columns: 1fr; } }
+.sp-toggle { display: inline-flex; align-items: center; gap: 12px; cursor: pointer; font-weight: 800; font-size: 17px; background: none; border: 0; color: var(--text-primary); padding: 4px 0; }
+.sp-toggle i { width: 64px; height: 34px; border-radius: 17px; background: var(--status-success); position: relative; transition: background .2s; }
+.sp-toggle i::after { content: ''; position: absolute; top: 4px; left: 34px; width: 26px; height: 26px; border-radius: 50%; background: var(--bg-canvas); transition: left .25s; }
+.sp-toggle.off i { background: var(--status-danger); } .sp-toggle.off i::after { left: 4px; }
+.sp-sim { position: relative; }
+.sp-sim .sp-st-gone { transition: opacity .6s, transform .6s; }
+.sp-simfig { display: grid; gap: 12px; align-content: start; }
+.sp-simfig .sp-fig b { font-size: 40px; }
+
+/* — пакет: досие + „Пусни пакет“ — */
+.sp-run2 { display: grid; gap: 12px; }
+.sp-run2 svg { display: block; overflow: visible; }
+.sp-run2__bar { display: flex; gap: 10px; align-items: center; flex-wrap: wrap; }
+.sp-ear-row { cursor: pointer; }
+.sp-ear-tok { fill: var(--accent-primary); stroke: var(--bg-canvas); stroke-width: 3; }
+.sp-ears { list-style: none; margin: 0; padding: 0; display: grid; gap: 6px; }
+.sp-ears li { display: grid; grid-template-columns: 64px minmax(0, 1fr) auto; gap: 10px; align-items: center; padding: 6px 8px; border-radius: 10px; background: var(--sp-soft); }
+.sp-ears li b.first { color: var(--status-success); }
+
+/* — карта — */
+.sp-map { position: relative; border-radius: 14px; overflow: hidden; background: radial-gradient(90% 90% at 50% 40%, color-mix(in srgb, var(--accent-primary) 6%, var(--bg-surface)), var(--bg-surface)); border: 1px solid var(--sp-edge); }
+.sp-map svg { display: block; }
+.sp-map__land { fill: color-mix(in srgb, var(--text-muted) 9%, transparent); stroke: color-mix(in srgb, var(--text-muted) 55%, transparent); stroke-width: 1.5; stroke-dasharray: 5 4; }
+.sp-map__rail { fill: none; stroke-linecap: round; opacity: .9; }
+.sp-map__pt { cursor: pointer; }
+.sp-map__pt text { paint-order: stroke; stroke: var(--bg-surface); stroke-width: 4px; }
+.sp-map__legend { display: flex; gap: 16px; flex-wrap: wrap; margin-top: 10px; font-size: 15px; color: var(--text-muted); align-items: center; }
+.sp-map__legend i { display: inline-block; width: 22px; height: 6px; border-radius: 3px; margin-right: 6px; vertical-align: middle; }
+.sp-map-layout { display: grid; grid-template-columns: minmax(0, 8fr) minmax(300px, 4fr); gap: 18px; }
+@media (max-width: 1280px) { .sp-map-layout { grid-template-columns: 1fr; } }
+
+/* — филтри: от линия/спирка — */
+.sp-pick { display: grid; grid-template-columns: repeat(auto-fill, minmax(230px, 1fr)); gap: 10px; }
+.sp-pickc { --c: var(--accent-primary); display: grid; gap: 4px; text-align: left; padding: 12px 14px; border-radius: 12px; border: 2px solid var(--sp-edge); background: var(--sp-soft); cursor: pointer; color: var(--text-primary); }
+.sp-pickc:hover { border-color: var(--c); } .sp-pickc.on { border-color: var(--c); background: color-mix(in srgb, var(--c) 16%, var(--bg-panel)); }
+.sp-pickc b { font-size: 17px; display: flex; align-items: center; gap: 8px; } .sp-pickc b i { width: 14px; height: 14px; border-radius: 50%; background: var(--c); flex: none; }
+.sp-pickc span { color: var(--text-muted); font-size: 15px; }
+.sp-steps { display: grid; grid-template-columns: 1fr; gap: 14px; counter-reset: st; }
+@media (max-width: 1280px) { .sp-steps { grid-template-columns: 1fr; } }
+.sp-step { border: 1px solid var(--sp-edge); border-radius: 14px; padding: 14px 16px; background: var(--sp-soft); display: grid; gap: 10px; align-content: start; }
+.sp-step h3 { margin: 0; font-size: 18px; display: flex; gap: 10px; align-items: center; }
+.sp-step h3::before { counter-increment: st; content: counter(st); width: 30px; height: 30px; border-radius: 50%; display: grid; place-items: center; background: var(--accent-primary); color: var(--on-accent); font-size: 16px; }
+.sp-step.done h3::before { content: '✔'; background: var(--status-success); }
+.sp-rules { display: grid; gap: 10px; }
+.sp-rule { --c: var(--text-muted); display: grid; grid-template-columns: minmax(0, 2.2fr) 120px minmax(0, 1.4fr) auto; gap: 14px; align-items: center; padding: 12px 14px; border-radius: 12px; border: 1px solid var(--sp-edge); border-left: 6px solid var(--c); background: var(--sp-soft); }
+.sp-rule b { font-size: 17px; } .sp-rule__n { font-size: 26px; font-weight: 850; text-align: right; font-variant-numeric: tabular-nums; }
+@media (max-width: 1280px) { .sp-rule { grid-template-columns: 1fr auto; } }
+
+/* — автоматизация: правило = маршрут Т → У → Д — */
+.sp-route3 { display: grid; grid-template-columns: minmax(0, 1fr) 40px minmax(0, 1fr) 40px minmax(0, 1fr); align-items: center; gap: 0; }
+.sp-route3 > span { border-radius: 12px; padding: 10px 12px; border: 2px solid var(--c); background: color-mix(in srgb, var(--c) 10%, var(--bg-panel)); display: grid; gap: 2px; min-height: 64px; align-content: center; }
+.sp-route3 > span small { font-size: 15px !important; color: var(--c); font-weight: 800; letter-spacing: 1px; text-transform: uppercase; }
+.sp-route3 > i { height: 6px; background: var(--border-default); position: relative; } .sp-route3 > i::after { content: ''; position: absolute; right: -2px; top: -6px; border: 9px solid transparent; border-left-color: var(--border-default); }
+.sp-arule { display: grid; gap: 10px; padding: 14px; border-radius: 14px; border: 1px solid var(--sp-edge); background: var(--sp-soft); }
+.sp-arule.off { opacity: .62; }
+.sp-arule__h { display: flex; gap: 10px; align-items: center; flex-wrap: wrap; } .sp-arule__h b { font-size: 18px; }
+.sp-funnel { display: grid; gap: 8px; }
+.sp-funnel div { display: grid; grid-template-columns: 160px 1fr 70px; gap: 10px; align-items: center; }
+.sp-funnel i { display: block; height: 18px; border-radius: 9px; background: var(--accent-primary); min-width: 3px; }
+
+/* — профил / помощ / съветник — */
+.sp-me { display: flex; gap: 20px; align-items: center; }
+.sp-me__av { width: 84px; height: 84px; border-radius: 50%; display: grid; place-items: center; font-size: 34px; font-weight: 850; background: var(--accent-primary); color: var(--on-accent); box-shadow: 0 0 0 6px color-mix(in srgb, var(--accent-primary) 25%, transparent); }
+.sp-pal { display: grid; grid-template-columns: repeat(5, minmax(0, 1fr)); gap: 12px; }
+@media (max-width: 1280px) { .sp-pal { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
+.sp-pal button { display: grid; gap: 8px; border: 2px solid var(--sp-edge); border-radius: 14px; padding: 10px; background: none; color: var(--text-primary); cursor: pointer; text-align: left; font-weight: 700; font-size: 16px; }
+.sp-pal button.on { border-color: var(--accent-primary); box-shadow: 0 0 0 3px color-mix(in srgb, var(--accent-primary) 30%, transparent); }
+.sp-pal__sw { height: 76px; border-radius: 10px; border: 1px solid; position: relative; overflow: hidden; display: flex; align-items: flex-end; gap: 4px; padding: 8px; }
+.sp-pal__sw i { position: absolute; left: 8px; right: 40%; top: 8px; height: 26px; border-radius: 6px; }
+.sp-pal__sw b { width: 18px; height: 18px; border-radius: 50%; }
+.sp-mini { display: grid; gap: 4px; } .sp-mini svg { width: 100%; height: auto; }
+.sp-wiz { display: grid; grid-template-columns: 300px minmax(0, 1fr); gap: 18px; }
+@media (max-width: 1280px) { .sp-wiz { grid-template-columns: 1fr; } }
+.sp-wiz__line { list-style: none; margin: 0; padding: 0 0 0 18px; border-left: 8px solid var(--accent-primary); border-radius: 4px; display: grid; gap: 4px; }
+.sp-wiz__line li button { position: relative; display: grid; gap: 1px; width: 100%; text-align: left; background: none; border: 0; color: var(--text-muted); cursor: pointer; padding: 8px 10px; border-radius: 10px; font-size: 16px; font-weight: 700; }
+.sp-wiz__line li button small { font-weight: 500; }
+.sp-wiz__line li button::before { content: ''; position: absolute; left: -33px; top: 12px; width: 22px; height: 22px; border-radius: 50%; background: var(--bg-canvas); border: 5px solid var(--accent-primary); }
+.sp-wiz__line li.done button::before { background: var(--status-success); border-color: var(--status-success); }
+.sp-wiz__line li.on button { color: var(--text-primary); background: color-mix(in srgb, var(--accent-primary) 16%, var(--bg-panel)); }
+.sp-wiz__line li.on button::before { background: var(--accent-primary); box-shadow: 0 0 0 5px color-mix(in srgb, var(--accent-primary) 30%, transparent); }
+.sp-wiz__body { display: grid; gap: 14px; align-content: start; }
+.sp-wiz__body h2 { margin: 0; font-size: 28px; } .sp-wiz__body p { margin: 0; font-size: 17px; color: var(--text-muted); max-width: 80ch; }
+.sp-check { display: flex; align-items: center; gap: 10px; font-size: 17px; font-weight: 700; }
+.sp-check i { width: 28px; height: 28px; border-radius: 50%; display: grid; place-items: center; font-style: normal; background: var(--border-default); }
+.sp-check.ok i { background: var(--status-success); color: var(--bg-canvas); }
+.sp-help { display: grid; grid-template-columns: repeat(auto-fill, minmax(300px, 1fr)); gap: 14px; }
+.sp-hcard { --c: var(--accent-primary); display: grid; gap: 6px; text-align: left; border: 1px solid var(--sp-edge); border-top: 5px solid var(--c); border-radius: 14px; padding: 14px 16px; background: var(--sp-soft); color: var(--text-primary); cursor: pointer; }
+.sp-hcard b { font-size: 18px; display: flex; gap: 8px; align-items: center; } .sp-hcard span { color: var(--text-muted); font-size: 15px; }
+.sp-glyphs { display: grid; grid-template-columns: repeat(auto-fill, minmax(280px, 1fr)); gap: 8px 18px; }
+.sp-glyphs div { display: grid; grid-template-columns: 44px 1fr; gap: 10px; align-items: center; font-size: 15px; }
+.sp-glyphs div > :first-child { display: grid; place-items: center; height: 40px; border-radius: 10px; background: var(--sp-soft); font-size: 20px; }
+.sp-keys { display: grid; grid-template-columns: repeat(auto-fill, minmax(260px, 1fr)); gap: 8px; } .sp-keys div { display: flex; gap: 10px; align-items: center; font-size: 15px; }
+.sp-keys kbd { font-size: 15px !important; padding: 3px 8px; }
+
+/* — мониторинг — */
+.sp-tl2 { list-style: none; margin: 0; padding: 0 0 0 26px; border-left: 6px solid var(--border-default); display: grid; gap: 10px; }
+.sp-tl2 li { --t: var(--status-danger); position: relative; display: grid; gap: 4px; padding: 10px 14px; border-radius: 12px; background: var(--sp-soft); border: 1px solid var(--sp-edge); }
+.sp-tl2 li::before { content: ''; position: absolute; left: -39px; top: 14px; width: 20px; height: 20px; border-radius: 50%; background: var(--t); border: 4px solid var(--bg-panel); }
+.sp-tl2 li.res { --t: var(--status-success); opacity: .82; } .sp-tl2 li.warn { --t: var(--status-warning); }
+.sp-tl2__h { display: flex; gap: 10px; align-items: center; flex-wrap: wrap; } .sp-tl2__h b { font-size: 17px; }
+.sp-hbars { display: grid; gap: 8px; } .sp-hbars div { display: grid; grid-template-columns: minmax(150px, 220px) 1fr 80px; gap: 10px; align-items: center; } .sp-hbars i { display: block; height: 16px; border-radius: 8px; background: var(--c, var(--accent-primary)); min-width: 3px; } .sp-hbars b { text-align: right; font-variant-numeric: tabular-nums; }
+
+/* — класически екрани в метро рамка (Маршрути, n8n, Система, Профили, План, UI) — */
+.sp-skin { font-size: 16px; }
+.sp-skin .card, .sp-skin .mg-panel, .sp-skin section.panel { background: var(--bg-panel); border: 1px solid var(--sp-edge); border-radius: var(--sp-r); }
+.sp-skin table { font-size: 16px; } .sp-skin th, .sp-skin td { padding: 9px 10px; }
+.sp-skin button { font-size: 15px; } .sp-skin .small, .sp-skin small, .sp-skin .muted { font-size: 15px !important; }
+.sp-skin h1.h-page, .sp-skin > h1:first-child { display: none; }
+.sp-skin h2 { font-size: 21px; } .sp-skin h3 { font-size: 18px; }
+
+/* — витрина: радар на телевизор — */
+.sp-wall__auto { position: absolute; left: 24px; bottom: 20px; display: flex; gap: 10px; align-items: center; font-size: 17px; }
+.sp-lead__ev { font-size: 17px !important; color: var(--text-primary) !important; opacity: .86; }
+.sp-lead__foot { margin-top: auto; padding-top: 16px; border-top: 1px solid color-mix(in srgb, var(--t) 30%, var(--sp-edge)); display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 12px; }
+.sp-lead { grid-template-rows: auto auto auto auto auto 1fr; }
+.sp-fig__of { font-size: 20px !important; color: var(--text-muted); font-weight: 600; }
+.sp-wall { grid-template-rows: auto auto 1fr auto; }
+.sp-wall header { gap: 14px; } .sp-wall header h2 { flex: 1; }
+.sp-wall__clock { font-size: 44px; font-weight: 850; font-variant-numeric: tabular-nums; letter-spacing: -1px; } .sp-wall__clock small { font-size: 24px; color: var(--text-muted); }
+.sp-wall__news { --t: var(--status-danger); font-size: 22px; padding: 10px 18px; border-radius: 12px; border-left: 8px solid var(--t); background: color-mix(in srgb, var(--t) 14%, var(--bg-panel)); }
+.sp-wall__news--warn { --t: var(--status-warning); } .sp-wall__news--info { --t: var(--status-info); }
+.sp-wall__news em { font-style: normal; color: var(--text-muted); }
+.sp-track.closed line { stroke-dasharray: 10 8; }
+.sp-station { transition: opacity .6s ease, transform .6s ease; }
+.sp-station.lost { opacity: .9 !important; }
+.sp-station.lost circle, .sp-station.lost rect { stroke: var(--status-danger) !important; stroke-dasharray: 4 3; fill: color-mix(in srgb, var(--status-danger) 22%, var(--bg-canvas)) !important; animation: sp-lost 1.6s ease-in-out infinite; }
+.sp-station.lost .sp-lbl { fill: var(--status-danger); text-decoration: line-through; }
+.sp-station.rerouted .sp-lbl { fill: var(--status-warning); }
+.sp-lost-x { fill: var(--status-danger); font-size: 15px; font-weight: 900; }
+@keyframes sp-lost { 50% { opacity: .35; } }
+html:not([data-motion="full"]) .sp-station.lost circle, html:not([data-motion="full"]) .sp-station.lost rect { animation: none; }
+.sp-close { grid-template-columns: 1fr !important; }
+.sp-simfig { grid-template-columns: repeat(4, minmax(0, 1fr)); }
+.sp-simfig > p { grid-column: 1 / -1; }
+@media (max-width: 1280px) { .sp-simfig { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
+.sp-more.lost rect { stroke: var(--status-danger) !important; fill: color-mix(in srgb, var(--status-danger) 20%, var(--bg-canvas)) !important; }
+.sp-ov__c { display: flex; flex-direction: column; gap: 4px; align-items: center; justify-content: center; padding: 8px 4px; }
+.sp-ov__c small { position: static; }
+.sp-scroll--tall { max-height: 72vh; overflow: auto; }
+.sp-scroll--tall thead th { position: sticky; top: 0; background: var(--bg-panel); z-index: 1; }
+.sp-dossier { position: sticky; top: 80px; }
+.sp-h3 { font-size: 18px; margin: 14px 0 8px; }
+.sp-bars--big { height: 260px; } .sp-bars i { cursor: pointer; }
+.sp-dayheat td.sp-dayheat__c { padding: 0; min-width: 22px; height: 34px; cursor: pointer; border-left: 1px solid var(--bg-panel); }
+.sp-dayheat td.sp-dayheat__c span { display: block; height: 34px; }
+.sp-inline { display: inline-flex; gap: 8px; align-items: center; font-size: 15px; } .sp-inline select { font-size: 15px; min-height: 34px; }
+.sp-hbars span .sp-bchip { font-size: 15px; }
+.sp-time__pin { font-size: 15px !important; } .sp .sp-health { font-size: 15px !important; }
+.sp h4 { font-size: 16px; margin: 12px 0 6px; } .sp-skin h3, .sp-skin h4 { font-size: 17px !important; }
+.sp-groups--4 { grid-template-columns: repeat(4, minmax(0, 1fr)); }
+@media (max-width: 1500px) { .sp-groups--4 { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
+.sp-group.on { box-shadow: 0 0 0 3px var(--c); }
+.sp-ucard { display: grid; grid-template-columns: 34px minmax(0, 1fr) auto; gap: 10px; align-items: center; padding: 6px 0; border-top: 1px solid var(--sp-edge); }
+.sp-ucard > span:nth-child(2) { display: grid; } .sp-ucard em { font-style: normal; }
+.sp-exp { display: inline-flex; align-items: center; gap: 6px; font-size: 15px; } .sp-exp b { color: var(--status-warning); }
+.sp-ahist { display: flex; align-items: flex-end; gap: 2px; height: 90px; margin-bottom: 14px; position: relative; padding-bottom: 22px; }
+.sp-ahist span { flex: 1; height: 100%; display: flex; flex-direction: column-reverse; }
+.sp-ahist i { display: block; } .sp-ahist i.o { background: var(--accent-primary); } .sp-ahist i.a { background: var(--cat-3); }
+.sp-ahist em { position: absolute; left: 0; bottom: 0; font-style: normal; font-size: 15px; color: var(--text-muted); }
+.sp-dl__r { display: contents; }
+.sp-dayheat { table-layout: fixed; } .sp-dayheat th:first-child { width: 280px; } .sp-dayheat th:last-child { width: 110px; }
+
+/* скелет на зареждане */
+.sp-skel { display: grid; gap: 10px; padding: 6px 0; }
+.sp-skel i { display: block; height: 18px; border-radius: 6px; background: linear-gradient(90deg, var(--surface-2, rgba(128,128,128,.12)) 25%, var(--border, rgba(128,128,128,.25)) 50%, var(--surface-2, rgba(128,128,128,.12)) 75%); background-size: 200% 100%; animation: sp-skel 1.4s linear infinite; }
+.sp-skel i:first-child { height: 36px; width: 40%; } .sp-skel i:last-child { width: 70%; }
+@keyframes sp-skel { to { background-position: -200% 0; } }
+html:not([data-motion="full"]) .sp-skel i { animation: none; }
+
+/* Ход 1 — един герой: метро картата + едно изречение заемат първия екран */
+.sp-herostage { display: grid; grid-template-rows: auto 1fr; gap: 12px; min-height: calc(calc(100dvh / var(--z, 1)) - 250px); --t: var(--status-success); }
+.sp-herostage--bad { --t: var(--status-danger); } .sp-herostage--warn { --t: var(--status-warning); } .sp-herostage--info { --t: var(--status-info); }
+.sp-herostage__say { display: grid; grid-template-columns: minmax(0, 1fr) auto; column-gap: 24px; align-items: center; gap: 2px 24px; padding-left: 18px; border-left: 6px solid var(--t); }
+.sp-herostage__k { font-size: 15px; letter-spacing: 1.6px; text-transform: uppercase; font-weight: 800; color: var(--t); }
+.sp-herostage h1 { margin: 0; font-size: clamp(24px, 2.1vw, 36px); line-height: 1.15; font-weight: 850; letter-spacing: -.4px; max-width: 60ch; }
+.sp-herostage p { margin: 0; font-size: 17px; color: var(--text-muted); max-width: 90ch; }
+.sp-herostage__say > div:first-child, .sp-herostage h1, .sp-herostage p { grid-column: 1; }
+.sp-herostage__act { grid-column: 2; grid-row: 1 / span 3; margin-top: 0; display: flex; gap: 10px; }
+.sp-herostage__map { min-width: 0; border: 1px solid var(--sp-edge); border-radius: 18px; padding: 12px 16px; background: var(--bg-panel); overflow: auto; }
+.sp-day { display: grid; gap: 18px; grid-template-columns: minmax(0, 1.5fr) minmax(0, 1fr) minmax(0, 1fr); }
+@media (max-width: 1500px) { .sp-day { grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); } .sp-day > :first-child { grid-column: 1 / -1; } }
+/* №12 / №18: маркер на промяна и дупка в данните в „Машина на времето“ */
+.sp-time__pin--chg { top: auto; bottom: 22px; color: var(--status-info); }
+.sp-time__bar.gap { background: repeating-linear-gradient(135deg, color-mix(in srgb, var(--text-muted) 30%, transparent) 0 5px, transparent 5px 10px); border-radius: 4px; }
+
+/* таблото: новината е един ред, картата е карта, а не цял екран */
+.sp-herostage--row, .sp-herostage--card { min-height: 0; display: block; } .sp-herostage--row h1 { font-size: 25px; } .sp-herostage--card .sp-herostage__map { height: 100%; }
+.mv-inmenu .mv-bar { margin: 0; max-width: 430px; } .mv-inmenu .mv-lexpanel { position: static; width: 100%; grid-template-columns: repeat(2, minmax(0, 1fr)); } .sp-tk { display: grid; gap: 0; margin: 0; padding: 0; list-style: none; } .sp-tk li { display: grid; grid-template-columns: 74px minmax(0, 1fr); gap: 2px 10px; padding: 7px 4px; border-bottom: 1px solid var(--sp-edge); cursor: pointer; font-size: 16px; } .sp-tk li:hover { background: var(--sp-soft); } .sp-tk b, .sp-tk span { overflow: hidden; text-overflow: ellipsis; white-space: nowrap; } .sp-tk li > span:last-child { grid-column: 2; }
+@media (min-width: 1300px) { .sp-tk { grid-template-columns: repeat(2, minmax(0, 1fr)); column-gap: 30px; } }

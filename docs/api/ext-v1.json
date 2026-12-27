@@ -1,0 +1,2579 @@
+{
+  "components": {
+    "schemas": {
+      "Attribution": {
+        "properties": {
+          "bridge_id": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Bridge Id"
+          },
+          "gateway_id": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Gateway Id"
+          },
+          "source_kind": {
+            "description": "direct | bridge",
+            "title": "Source Kind",
+            "type": "string"
+          },
+          "zone": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Zone"
+          }
+        },
+        "required": [
+          "source_kind"
+        ],
+        "title": "Attribution",
+        "type": "object"
+      },
+      "BridgeItem": {
+        "properties": {
+          "counters": {
+            "additionalProperties": {
+              "type": "integer"
+            },
+            "description": "броячи на двигателя от старта",
+            "title": "Counters",
+            "type": "object"
+          },
+          "direction": {
+            "title": "Direction",
+            "type": "string"
+          },
+          "enabled": {
+            "title": "Enabled",
+            "type": "boolean"
+          },
+          "guards": {
+            "additionalProperties": {
+              "$ref": "#/components/schemas/GuardSummary"
+            },
+            "title": "Guards",
+            "type": "object"
+          },
+          "health": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Health"
+          },
+          "id": {
+            "title": "Id",
+            "type": "string"
+          },
+          "name": {
+            "title": "Name",
+            "type": "string"
+          },
+          "region_filter": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Region Filter"
+          },
+          "role": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Role"
+          },
+          "totals": {
+            "additionalProperties": {
+              "additionalProperties": {
+                "type": "integer"
+              },
+              "type": "object"
+            },
+            "description": "received/passed/blocked за m1, m15, h24",
+            "title": "Totals",
+            "type": "object"
+          }
+        },
+        "required": [
+          "id",
+          "name",
+          "enabled",
+          "direction"
+        ],
+        "title": "BridgeItem",
+        "type": "object"
+      },
+      "BridgeList": {
+        "properties": {
+          "data": {
+            "items": {
+              "$ref": "#/components/schemas/BridgeItem"
+            },
+            "title": "Data",
+            "type": "array"
+          }
+        },
+        "required": [
+          "data"
+        ],
+        "title": "BridgeList",
+        "type": "object"
+      },
+      "ContextIn": {
+        "properties": {
+          "bridge_id": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Bridge Id"
+          },
+          "channel": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Channel"
+          },
+          "from": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "integer"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "From"
+          },
+          "gateway_id": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Gateway Id"
+          },
+          "gw_score_gt": {
+            "anyOf": [
+              {
+                "maximum": 100.0,
+                "minimum": -1.0,
+                "type": "integer"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Gw Score Gt"
+          },
+          "gw_score_lt": {
+            "anyOf": [
+              {
+                "maximum": 101.0,
+                "minimum": 0.0,
+                "type": "integer"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Gw Score Lt"
+          },
+          "portnum": {
+            "anyOf": [
+              {
+                "type": "integer"
+              },
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Portnum"
+          }
+        },
+        "title": "ContextIn",
+        "type": "object"
+      },
+      "ExtAliasIn": {
+        "additionalProperties": false,
+        "properties": {
+          "alias": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "description": "локален прякор; празно/null го изтрива",
+            "title": "Alias"
+          },
+          "node_id": {
+            "description": "!xxxxxxxx",
+            "title": "Node Id",
+            "type": "string"
+          }
+        },
+        "required": [
+          "node_id"
+        ],
+        "title": "ExtAliasIn",
+        "type": "object"
+      },
+      "FilterActivateIn": {
+        "properties": {
+          "mode": {
+            "default": "dry_run",
+            "description": "през /v1/ext само dry_run; enforce се пуска от администратор в MeshGate",
+            "title": "Mode",
+            "type": "string"
+          },
+          "ttl_hours": {
+            "anyOf": [
+              {
+                "exclusiveMinimum": 0.0,
+                "maximum": 8760.0,
+                "type": "number"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Ttl Hours"
+          }
+        },
+        "title": "FilterActivateIn",
+        "type": "object"
+      },
+      "FiltersFromContextIn": {
+        "properties": {
+          "action": {
+            "default": "deny",
+            "description": "deny | rate",
+            "title": "Action",
+            "type": "string"
+          },
+          "context": {
+            "$ref": "#/components/schemas/ContextIn"
+          },
+          "name": {
+            "anyOf": [
+              {
+                "maxLength": 96,
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Name"
+          },
+          "params": {
+            "title": "Params",
+            "type": "object"
+          }
+        },
+        "required": [
+          "context"
+        ],
+        "title": "FiltersFromContextIn",
+        "type": "object"
+      },
+      "GatewayChannel": {
+        "properties": {
+          "channel": {
+            "title": "Channel",
+            "type": "string"
+          },
+          "last_ts": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Last Ts"
+          },
+          "packets": {
+            "title": "Packets",
+            "type": "integer"
+          }
+        },
+        "required": [
+          "channel",
+          "packets"
+        ],
+        "title": "GatewayChannel",
+        "type": "object"
+      },
+      "GatewayCounters": {
+        "properties": {
+          "dup_copies": {
+            "default": 0,
+            "title": "Dup Copies",
+            "type": "integer"
+          },
+          "first_wins": {
+            "default": 0,
+            "title": "First Wins",
+            "type": "integer"
+          },
+          "packets": {
+            "default": 0,
+            "title": "Packets",
+            "type": "integer"
+          },
+          "unique_pkts": {
+            "default": 0,
+            "title": "Unique Pkts",
+            "type": "integer"
+          }
+        },
+        "title": "GatewayCounters",
+        "type": "object"
+      },
+      "GatewayItem": {
+        "properties": {
+          "channels": {
+            "items": {
+              "$ref": "#/components/schemas/GatewayChannel"
+            },
+            "title": "Channels",
+            "type": "array"
+          },
+          "counters": {
+            "$ref": "#/components/schemas/GatewayCounters"
+          },
+          "first_seen": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "First Seen"
+          },
+          "gateway_id": {
+            "title": "Gateway Id",
+            "type": "string"
+          },
+          "kind": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Kind"
+          },
+          "last_heard": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Last Heard"
+          },
+          "long_name": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Long Name"
+          },
+          "name": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Name"
+          },
+          "node_status": {
+            "title": "Node Status",
+            "type": "string"
+          },
+          "packets": {
+            "title": "Packets",
+            "type": "integer"
+          },
+          "trust": {
+            "description": "unknown | observed | trusted",
+            "title": "Trust",
+            "type": "string"
+          },
+          "zone": {
+            "description": "own (trusted) | external",
+            "title": "Zone",
+            "type": "string"
+          }
+        },
+        "required": [
+          "gateway_id",
+          "trust",
+          "zone",
+          "node_status",
+          "packets",
+          "counters"
+        ],
+        "title": "GatewayItem",
+        "type": "object"
+      },
+      "GatewayList": {
+        "properties": {
+          "data": {
+            "items": {
+              "$ref": "#/components/schemas/GatewayItem"
+            },
+            "title": "Data",
+            "type": "array"
+          },
+          "hours": {
+            "title": "Hours",
+            "type": "integer"
+          }
+        },
+        "required": [
+          "data",
+          "hours"
+        ],
+        "title": "GatewayList",
+        "type": "object"
+      },
+      "GuardSummary": {
+        "properties": {
+          "enabled": {
+            "title": "Enabled",
+            "type": "boolean"
+          },
+          "h24": {
+            "additionalProperties": {
+              "type": "integer"
+            },
+            "description": "pass | block | would_block за 24 ч",
+            "title": "H24",
+            "type": "object"
+          },
+          "mode": {
+            "title": "Mode",
+            "type": "string"
+          }
+        },
+        "required": [
+          "enabled",
+          "mode"
+        ],
+        "title": "GuardSummary",
+        "type": "object"
+      },
+      "HTTPValidationError": {
+        "properties": {
+          "detail": {
+            "items": {
+              "$ref": "#/components/schemas/ValidationError"
+            },
+            "title": "Detail",
+            "type": "array"
+          }
+        },
+        "title": "HTTPValidationError",
+        "type": "object"
+      },
+      "MeInfo": {
+        "properties": {
+          "api": {
+            "title": "Api",
+            "type": "string"
+          },
+          "scopes": {
+            "items": {
+              "type": "string"
+            },
+            "title": "Scopes",
+            "type": "array"
+          },
+          "token": {
+            "title": "Token",
+            "type": "string"
+          },
+          "version": {
+            "title": "Version",
+            "type": "string"
+          },
+          "ws": {
+            "title": "Ws",
+            "type": "object"
+          }
+        },
+        "required": [
+          "api",
+          "version",
+          "token",
+          "scopes",
+          "ws"
+        ],
+        "title": "MeInfo",
+        "type": "object"
+      },
+      "NodeAttr": {
+        "properties": {
+          "bridge_id": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Bridge Id"
+          },
+          "confidence": {
+            "title": "Confidence",
+            "type": "number"
+          },
+          "gateway_id": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Gateway Id"
+          },
+          "source": {
+            "title": "Source",
+            "type": "string"
+          },
+          "ts": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Ts"
+          },
+          "value": {
+            "title": "Value"
+          },
+          "zone": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Zone"
+          }
+        },
+        "required": [
+          "source",
+          "confidence"
+        ],
+        "title": "NodeAttr",
+        "type": "object"
+      },
+      "NodeItem": {
+        "properties": {
+          "attrs": {
+            "additionalProperties": {
+              "$ref": "#/components/schemas/NodeAttr"
+            },
+            "description": "текуща стойност по атрибут: най-високо доверие",
+            "title": "Attrs",
+            "type": "object"
+          },
+          "firmware": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Firmware"
+          },
+          "first_seen": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "First Seen"
+          },
+          "hw_model": {
+            "anyOf": [
+              {
+                "type": "integer"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Hw Model"
+          },
+          "id": {
+            "title": "Id",
+            "type": "string"
+          },
+          "last_heard": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Last Heard"
+          },
+          "name": {
+            "$ref": "#/components/schemas/NodeName"
+          },
+          "num": {
+            "title": "Num",
+            "type": "integer"
+          },
+          "position": {
+            "anyOf": [
+              {
+                "type": "object"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Position"
+          },
+          "pubkey_changed": {
+            "default": false,
+            "title": "Pubkey Changed",
+            "type": "boolean"
+          },
+          "pubkey_fingerprint": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Pubkey Fingerprint"
+          },
+          "role": {
+            "anyOf": [
+              {
+                "type": "integer"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Role"
+          },
+          "status": {
+            "description": "unknown | partial | known",
+            "title": "Status",
+            "type": "string"
+          },
+          "updated_at": {
+            "title": "Updated At",
+            "type": "string"
+          }
+        },
+        "required": [
+          "id",
+          "num",
+          "status",
+          "name",
+          "updated_at"
+        ],
+        "title": "NodeItem",
+        "type": "object"
+      },
+      "NodeName": {
+        "properties": {
+          "alias": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Alias"
+          },
+          "badge": {
+            "title": "Badge",
+            "type": "string"
+          },
+          "long_name": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Long Name"
+          },
+          "quality": {
+            "title": "Quality",
+            "type": "string"
+          },
+          "short_name": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Short Name"
+          },
+          "title": {
+            "title": "Title",
+            "type": "string"
+          }
+        },
+        "required": [
+          "title",
+          "badge",
+          "quality"
+        ],
+        "title": "NodeName",
+        "type": "object"
+      },
+      "NodePage": {
+        "properties": {
+          "data": {
+            "items": {
+              "$ref": "#/components/schemas/NodeItem"
+            },
+            "title": "Data",
+            "type": "array"
+          },
+          "next_cursor": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Next Cursor"
+          },
+          "next_since": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "description": "подай като ?since= при следващото обновяване",
+            "title": "Next Since"
+          }
+        },
+        "required": [
+          "data"
+        ],
+        "title": "NodePage",
+        "type": "object"
+      },
+      "NotifyIn": {
+        "properties": {
+          "channel": {
+            "anyOf": [
+              {
+                "maxLength": 64,
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "description": "име или id на настроен канал (Известия → Канали)",
+            "title": "Channel"
+          },
+          "kind": {
+            "anyOf": [
+              {
+                "maxLength": 32,
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "description": "вид канал (telegram, slack, …) — до всички ВКЛЮЧЕНИ канали от него; вместо `channel`",
+            "title": "Kind"
+          },
+          "link": {
+            "anyOf": [
+              {
+                "maxLength": 500,
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "description": "http(s) адрес „отвори“",
+            "title": "Link"
+          },
+          "severity": {
+            "default": "info",
+            "description": "info | important | critical",
+            "title": "Severity",
+            "type": "string"
+          },
+          "text": {
+            "maxLength": 2000,
+            "minLength": 1,
+            "title": "Text",
+            "type": "string"
+          },
+          "title": {
+            "anyOf": [
+              {
+                "maxLength": 200,
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Title"
+          }
+        },
+        "required": [
+          "text"
+        ],
+        "title": "NotifyIn",
+        "type": "object"
+      },
+      "PacketEvent": {
+        "description": "mg.packet.v1 — една и съща форма в REST (/packets) и в WS (канал `packet`).",
+        "properties": {
+          "attribution": {
+            "$ref": "#/components/schemas/Attribution"
+          },
+          "channel": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Channel"
+          },
+          "heard_by_count": {
+            "title": "Heard By Count",
+            "type": "integer"
+          },
+          "hops": {
+            "anyOf": [
+              {
+                "type": "integer"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "description": "hop_start − hop_limit; null = неизвестно",
+            "title": "Hops"
+          },
+          "key": {
+            "$ref": "#/components/schemas/PacketKey"
+          },
+          "portnum": {
+            "anyOf": [
+              {
+                "type": "integer"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Portnum"
+          },
+          "size": {
+            "anyOf": [
+              {
+                "type": "integer"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Size"
+          },
+          "ts": {
+            "title": "Ts",
+            "type": "string"
+          },
+          "verdict": {
+            "description": "accepted | self_echo",
+            "title": "Verdict",
+            "type": "string"
+          },
+          "via_mqtt": {
+            "anyOf": [
+              {
+                "type": "boolean"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Via Mqtt"
+          }
+        },
+        "required": [
+          "key",
+          "ts",
+          "attribution",
+          "heard_by_count",
+          "verdict"
+        ],
+        "title": "PacketEvent",
+        "type": "object"
+      },
+      "PacketKey": {
+        "properties": {
+          "from": {
+            "description": "подател !xxxxxxxx (MeshPacket.from)",
+            "title": "From",
+            "type": "string"
+          },
+          "packet_id": {
+            "description": "MeshPacket.id (брояч на подателя; уникален само заедно с `from`)",
+            "title": "Packet Id",
+            "type": "integer"
+          }
+        },
+        "required": [
+          "from",
+          "packet_id"
+        ],
+        "title": "PacketKey",
+        "type": "object"
+      },
+      "PacketPage": {
+        "properties": {
+          "data": {
+            "items": {
+              "$ref": "#/components/schemas/PacketEvent"
+            },
+            "title": "Data",
+            "type": "array"
+          },
+          "next_cursor": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "description": "подай като ?before= за следващата (по-стара) страница",
+            "title": "Next Cursor"
+          }
+        },
+        "required": [
+          "data"
+        ],
+        "title": "PacketPage",
+        "type": "object"
+      },
+      "ValidationError": {
+        "properties": {
+          "loc": {
+            "items": {
+              "anyOf": [
+                {
+                  "type": "string"
+                },
+                {
+                  "type": "integer"
+                }
+              ]
+            },
+            "title": "Location",
+            "type": "array"
+          },
+          "msg": {
+            "title": "Message",
+            "type": "string"
+          },
+          "type": {
+            "title": "Error Type",
+            "type": "string"
+          }
+        },
+        "required": [
+          "loc",
+          "msg",
+          "type"
+        ],
+        "title": "ValidationError",
+        "type": "object"
+      }
+    },
+    "securitySchemes": {
+      "BearerToken": {
+        "description": "API токен от Интеграции → Външен API (mg_…)",
+        "scheme": "bearer",
+        "type": "http"
+      }
+    }
+  },
+  "info": {
+    "description": "Стабилен договор за MeshControl (плъгин meshgate-source), N&M Контролния център и n8n. Bearer токен с обхвати; промени само добавящи в рамките на v1. WS /v1/ext/ws — вж. x-websocket.",
+    "title": "MeshGate Federation API",
+    "version": "1.0.0"
+  },
+  "openapi": "3.1.0",
+  "paths": {
+    "/v1/ext/analytics/{metric}": {
+      "get": {
+        "operationId": "analytics_metric_v1_ext_analytics__metric__get",
+        "parameters": [
+          {
+            "in": "path",
+            "name": "metric",
+            "required": true,
+            "schema": {
+              "title": "Metric",
+              "type": "string"
+            }
+          },
+          {
+            "in": "query",
+            "name": "hours",
+            "required": false,
+            "schema": {
+              "default": 24,
+              "maximum": 720,
+              "minimum": 1,
+              "title": "Hours",
+              "type": "integer"
+            }
+          },
+          {
+            "in": "query",
+            "name": "gateway",
+            "required": false,
+            "schema": {
+              "anyOf": [
+                {
+                  "type": "string"
+                },
+                {
+                  "type": "null"
+                }
+              ],
+              "title": "Gateway"
+            }
+          },
+          {
+            "in": "query",
+            "name": "bridge",
+            "required": false,
+            "schema": {
+              "anyOf": [
+                {
+                  "type": "string"
+                },
+                {
+                  "type": "null"
+                }
+              ],
+              "title": "Bridge"
+            }
+          },
+          {
+            "in": "query",
+            "name": "channel",
+            "required": false,
+            "schema": {
+              "anyOf": [
+                {
+                  "type": "string"
+                },
+                {
+                  "type": "null"
+                }
+              ],
+              "title": "Channel"
+            }
+          },
+          {
+            "in": "query",
+            "name": "zone",
+            "required": false,
+            "schema": {
+              "anyOf": [
+                {
+                  "type": "string"
+                },
+                {
+                  "type": "null"
+                }
+              ],
+              "title": "Zone"
+            }
+          },
+          {
+            "in": "query",
+            "name": "by",
+            "required": false,
+            "schema": {
+              "anyOf": [
+                {
+                  "type": "string"
+                },
+                {
+                  "type": "null"
+                }
+              ],
+              "title": "By"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "content": {
+              "application/json": {
+                "schema": {}
+              }
+            },
+            "description": "Successful Response"
+          },
+          "404": {
+            "description": "unknown_metric"
+          },
+          "422": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/HTTPValidationError"
+                }
+              }
+            },
+            "description": "Validation Error"
+          }
+        },
+        "security": [
+          {
+            "BearerToken": [
+              "read:analytics"
+            ]
+          }
+        ],
+        "summary": "Метрика на анализатора (summary, traffic, dup_ratio, …)",
+        "tags": [
+          "ext-v1"
+        ],
+        "x-required-scope": "read:analytics"
+      }
+    },
+    "/v1/ext/anomalies": {
+      "get": {
+        "operationId": "anomalies_v1_ext_anomalies_get",
+        "parameters": [
+          {
+            "in": "query",
+            "name": "status",
+            "required": false,
+            "schema": {
+              "anyOf": [
+                {
+                  "type": "string"
+                },
+                {
+                  "type": "null"
+                }
+              ],
+              "title": "Status"
+            }
+          },
+          {
+            "in": "query",
+            "name": "kind",
+            "required": false,
+            "schema": {
+              "anyOf": [
+                {
+                  "type": "string"
+                },
+                {
+                  "type": "null"
+                }
+              ],
+              "title": "Kind"
+            }
+          },
+          {
+            "in": "query",
+            "name": "limit",
+            "required": false,
+            "schema": {
+              "default": 100,
+              "maximum": 500,
+              "minimum": 1,
+              "title": "Limit",
+              "type": "integer"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "content": {
+              "application/json": {
+                "schema": {}
+              }
+            },
+            "description": "Successful Response"
+          },
+          "422": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/HTTPValidationError"
+                }
+              }
+            },
+            "description": "Validation Error"
+          }
+        },
+        "security": [
+          {
+            "BearerToken": [
+              "read:analytics"
+            ]
+          }
+        ],
+        "summary": "Аномалии (active | open | ack | resolved | all)",
+        "tags": [
+          "ext-v1"
+        ],
+        "x-required-scope": "read:analytics"
+      }
+    },
+    "/v1/ext/anomalies/{anomaly_id}/ack": {
+      "post": {
+        "operationId": "anomaly_ack_v1_ext_anomalies__anomaly_id__ack_post",
+        "parameters": [
+          {
+            "in": "path",
+            "name": "anomaly_id",
+            "required": true,
+            "schema": {
+              "title": "Anomaly Id",
+              "type": "integer"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "content": {
+              "application/json": {
+                "schema": {}
+              }
+            },
+            "description": "Successful Response"
+          },
+          "404": {
+            "description": "anomaly_not_found"
+          },
+          "409": {
+            "description": "already_ack | already_resolved"
+          },
+          "422": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/HTTPValidationError"
+                }
+              }
+            },
+            "description": "Validation Error"
+          }
+        },
+        "security": [
+          {
+            "BearerToken": [
+              "write:anomalies"
+            ]
+          }
+        ],
+        "summary": "Потвърждава аномалия (ack) — обхват write:anomalies (№16)",
+        "tags": [
+          "ext-v1"
+        ],
+        "x-required-scope": "write:anomalies"
+      }
+    },
+    "/v1/ext/bridges": {
+      "get": {
+        "operationId": "bridges_v1_ext_bridges_get",
+        "responses": {
+          "200": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/BridgeList"
+                }
+              }
+            },
+            "description": "Successful Response"
+          }
+        },
+        "security": [
+          {
+            "BearerToken": [
+              "read:bridges"
+            ]
+          }
+        ],
+        "summary": "Мостове: здраве и обобщени броячи на защитите (без адреси/пароли)",
+        "tags": [
+          "ext-v1"
+        ],
+        "x-required-scope": "read:bridges"
+      }
+    },
+    "/v1/ext/bridges/{bridge_id}/counters": {
+      "get": {
+        "operationId": "bridge_counters_v1_ext_bridges__bridge_id__counters_get",
+        "parameters": [
+          {
+            "in": "path",
+            "name": "bridge_id",
+            "required": true,
+            "schema": {
+              "title": "Bridge Id",
+              "type": "string"
+            }
+          },
+          {
+            "in": "query",
+            "name": "hours",
+            "required": false,
+            "schema": {
+              "default": 1,
+              "maximum": 720,
+              "minimum": 1,
+              "title": "Hours",
+              "type": "integer"
+            }
+          },
+          {
+            "in": "query",
+            "name": "guard",
+            "required": false,
+            "schema": {
+              "anyOf": [
+                {
+                  "type": "string"
+                },
+                {
+                  "type": "null"
+                }
+              ],
+              "title": "Guard"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "content": {
+              "application/json": {
+                "schema": {}
+              }
+            },
+            "description": "Successful Response"
+          },
+          "404": {
+            "description": "not_found"
+          },
+          "422": {
+            "description": "bad hours/guard"
+          }
+        },
+        "security": [
+          {
+            "BearerToken": [
+              "read:bridges"
+            ]
+          }
+        ],
+        "summary": "Броячи на защитите на моста по минути (№16)",
+        "tags": [
+          "ext-v1"
+        ],
+        "x-required-scope": "read:bridges"
+      }
+    },
+    "/v1/ext/capabilities": {
+      "get": {
+        "operationId": "capabilities_ep_v1_ext_capabilities_get",
+        "responses": {
+          "200": {
+            "content": {
+              "application/json": {
+                "schema": {}
+              }
+            },
+            "description": "Successful Response"
+          }
+        },
+        "security": [
+          {
+            "BearerToken": []
+          }
+        ],
+        "summary": "Какво умее инстанцията: модули, режим на изхода, версии на договорите",
+        "tags": [
+          "ext-v1"
+        ],
+        "x-required-scope": null
+      }
+    },
+    "/v1/ext/critical": {
+      "get": {
+        "operationId": "critical_events_v1_ext_critical_get",
+        "parameters": [
+          {
+            "in": "query",
+            "name": "status",
+            "required": false,
+            "schema": {
+              "default": "active",
+              "title": "Status",
+              "type": "string"
+            }
+          },
+          {
+            "in": "query",
+            "name": "kind",
+            "required": false,
+            "schema": {
+              "anyOf": [
+                {
+                  "type": "string"
+                },
+                {
+                  "type": "null"
+                }
+              ],
+              "title": "Kind"
+            }
+          },
+          {
+            "in": "query",
+            "name": "hours",
+            "required": false,
+            "schema": {
+              "default": 168,
+              "maximum": 720,
+              "minimum": 1,
+              "title": "Hours",
+              "type": "integer"
+            }
+          },
+          {
+            "in": "query",
+            "name": "limit",
+            "required": false,
+            "schema": {
+              "default": 100,
+              "maximum": 500,
+              "minimum": 1,
+              "title": "Limit",
+              "type": "integer"
+            }
+          },
+          {
+            "in": "query",
+            "name": "offset",
+            "required": false,
+            "schema": {
+              "default": 0,
+              "minimum": 0,
+              "title": "Offset",
+              "type": "integer"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "content": {
+              "application/json": {
+                "schema": {}
+              }
+            },
+            "description": "Successful Response"
+          },
+          "422": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/HTTPValidationError"
+                }
+              }
+            },
+            "description": "Validation Error"
+          }
+        },
+        "security": [
+          {
+            "BearerToken": [
+              "read:critical"
+            ]
+          }
+        ],
+        "summary": "Критични събития (active | open | resolved | all) — обхват read:critical (№16)",
+        "tags": [
+          "ext-v1"
+        ],
+        "x-required-scope": "read:critical"
+      }
+    },
+    "/v1/ext/filters/from-context": {
+      "post": {
+        "operationId": "filters_from_context_v1_ext_filters_from_context_post",
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/FiltersFromContextIn"
+              }
+            }
+          },
+          "required": true
+        },
+        "responses": {
+          "200": {
+            "content": {
+              "application/json": {
+                "schema": {}
+              }
+            },
+            "description": "Successful Response"
+          },
+          "422": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/HTTPValidationError"
+                }
+              }
+            },
+            "description": "Validation Error"
+          }
+        },
+        "security": [
+          {
+            "BearerToken": [
+              "write:filters"
+            ]
+          }
+        ],
+        "summary": "Чернова на филтър от контекста на реда (изключена, с preview)",
+        "tags": [
+          "ext-v1"
+        ],
+        "x-required-scope": "write:filters"
+      }
+    },
+    "/v1/ext/filters/{rule_id}/activate": {
+      "post": {
+        "operationId": "filters_activate_v1_ext_filters__rule_id__activate_post",
+        "parameters": [
+          {
+            "in": "path",
+            "name": "rule_id",
+            "required": true,
+            "schema": {
+              "title": "Rule Id",
+              "type": "string"
+            }
+          }
+        ],
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/FilterActivateIn"
+              }
+            }
+          },
+          "required": true
+        },
+        "responses": {
+          "200": {
+            "content": {
+              "application/json": {
+                "schema": {}
+              }
+            },
+            "description": "Successful Response"
+          },
+          "403": {
+            "description": "enforce не е разрешен през /v1/ext"
+          },
+          "404": {
+            "description": "не е твоя чернова"
+          },
+          "422": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/HTTPValidationError"
+                }
+              }
+            },
+            "description": "Validation Error"
+          }
+        },
+        "security": [
+          {
+            "BearerToken": [
+              "write:filters"
+            ]
+          }
+        ],
+        "summary": "Пуска СВОЯ чернова като dry_run (enforce — само от админ в MeshGate)",
+        "tags": [
+          "ext-v1"
+        ],
+        "x-required-scope": "write:filters"
+      }
+    },
+    "/v1/ext/gateways": {
+      "get": {
+        "operationId": "gateways_v1_ext_gateways_get",
+        "parameters": [
+          {
+            "in": "query",
+            "name": "hours",
+            "required": false,
+            "schema": {
+              "default": 24,
+              "maximum": 720,
+              "minimum": 1,
+              "title": "Hours",
+              "type": "integer"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/GatewayList"
+                }
+              }
+            },
+            "description": "Successful Response"
+          },
+          "422": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/HTTPValidationError"
+                }
+              }
+            },
+            "description": "Validation Error"
+          }
+        },
+        "security": [
+          {
+            "BearerToken": [
+              "read:gateways"
+            ]
+          }
+        ],
+        "summary": "Гейтове: доверие/зона, имена, броячи",
+        "tags": [
+          "ext-v1"
+        ],
+        "x-required-scope": "read:gateways"
+      }
+    },
+    "/v1/ext/me": {
+      "get": {
+        "operationId": "me_v1_ext_me_get",
+        "responses": {
+          "200": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/MeInfo"
+                }
+              }
+            },
+            "description": "Successful Response"
+          }
+        },
+        "security": [
+          {
+            "BearerToken": []
+          }
+        ],
+        "summary": "Кой съм: токен, обхвати, версия",
+        "tags": [
+          "ext-v1"
+        ],
+        "x-required-scope": null
+      }
+    },
+    "/v1/ext/names": {
+      "get": {
+        "operationId": "names_ep_v1_ext_names_get",
+        "parameters": [
+          {
+            "description": "ISO-8601; ≥ since",
+            "in": "query",
+            "name": "since",
+            "required": false,
+            "schema": {
+              "anyOf": [
+                {
+                  "type": "string"
+                },
+                {
+                  "type": "null"
+                }
+              ],
+              "description": "ISO-8601; ≥ since",
+              "title": "Since"
+            }
+          },
+          {
+            "description": "next_cursor от предишна страница",
+            "in": "query",
+            "name": "cursor",
+            "required": false,
+            "schema": {
+              "anyOf": [
+                {
+                  "type": "string"
+                },
+                {
+                  "type": "null"
+                }
+              ],
+              "description": "next_cursor от предишна страница",
+              "title": "Cursor"
+            }
+          },
+          {
+            "in": "query",
+            "name": "limit",
+            "required": false,
+            "schema": {
+              "default": 500,
+              "maximum": 2000,
+              "minimum": 1,
+              "title": "Limit",
+              "type": "integer"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "content": {
+              "application/json": {
+                "schema": {}
+              }
+            },
+            "description": "Successful Response"
+          },
+          "422": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/HTTPValidationError"
+                }
+              }
+            },
+            "description": "Validation Error"
+          }
+        },
+        "security": [
+          {
+            "BearerToken": [
+              "read:names"
+            ]
+          }
+        ],
+        "summary": "Общи имена на нодове (nm.entity.v1): име, кратко име, цветови слот; на партиди",
+        "tags": [
+          "ext-v1"
+        ],
+        "x-required-scope": "read:names"
+      },
+      "put": {
+        "description": "Е1 т.7 (остатък от прегледа): MeshControl и другите от комплекта задават прякор, който MeshGate\nпоказва навсякъде. Същото като ръчния прякор в картата на възела — само локално, с одит.",
+        "operationId": "names_put_v1_ext_names_put",
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/ExtAliasIn"
+              }
+            }
+          },
+          "required": true
+        },
+        "responses": {
+          "200": {
+            "content": {
+              "application/json": {
+                "schema": {}
+              }
+            },
+            "description": "Successful Response"
+          },
+          "422": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/HTTPValidationError"
+                }
+              }
+            },
+            "description": "Validation Error"
+          }
+        },
+        "security": [
+          {
+            "BearerToken": [
+              "write:names"
+            ]
+          }
+        ],
+        "summary": "Локален прякор на нод от външно приложение (write:names). Никога не отива в mesh.",
+        "tags": [
+          "ext-v1"
+        ],
+        "x-required-scope": "write:names"
+      }
+    },
+    "/v1/ext/nodes": {
+      "get": {
+        "operationId": "nodes_v1_ext_nodes_get",
+        "parameters": [
+          {
+            "description": "ISO-8601; връща възли, променени ≥ since",
+            "in": "query",
+            "name": "since",
+            "required": false,
+            "schema": {
+              "anyOf": [
+                {
+                  "type": "string"
+                },
+                {
+                  "type": "null"
+                }
+              ],
+              "description": "ISO-8601; връща възли, променени ≥ since",
+              "title": "Since"
+            }
+          },
+          {
+            "description": "next_cursor от предишна страница",
+            "in": "query",
+            "name": "cursor",
+            "required": false,
+            "schema": {
+              "anyOf": [
+                {
+                  "type": "string"
+                },
+                {
+                  "type": "null"
+                }
+              ],
+              "description": "next_cursor от предишна страница",
+              "title": "Cursor"
+            }
+          },
+          {
+            "in": "query",
+            "name": "limit",
+            "required": false,
+            "schema": {
+              "default": 200,
+              "maximum": 1000,
+              "minimum": 1,
+              "title": "Limit",
+              "type": "integer"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/NodePage"
+                }
+              }
+            },
+            "description": "Successful Response"
+          },
+          "422": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/HTTPValidationError"
+                }
+              }
+            },
+            "description": "Validation Error"
+          }
+        },
+        "security": [
+          {
+            "BearerToken": [
+              "read:nodes"
+            ]
+          }
+        ],
+        "summary": "Възли (инкрементално, ?since=)",
+        "tags": [
+          "ext-v1"
+        ],
+        "x-required-scope": "read:nodes"
+      }
+    },
+    "/v1/ext/nodes/{node_id}/paths": {
+      "get": {
+        "operationId": "node_paths_v1_ext_nodes__node_id__paths_get",
+        "parameters": [
+          {
+            "in": "path",
+            "name": "node_id",
+            "required": true,
+            "schema": {
+              "title": "Node Id",
+              "type": "string"
+            }
+          },
+          {
+            "in": "query",
+            "name": "hours",
+            "required": false,
+            "schema": {
+              "default": 24,
+              "maximum": 720,
+              "minimum": 1,
+              "title": "Hours",
+              "type": "integer"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "content": {
+              "application/json": {
+                "schema": {}
+              }
+            },
+            "description": "Successful Response"
+          },
+          "422": {
+            "description": "bad_node_id"
+          }
+        },
+        "security": [
+          {
+            "BearerToken": [
+              "read:nodes"
+            ]
+          }
+        ],
+        "summary": "От кои гейтове/мостове/зони чуваме възела",
+        "tags": [
+          "ext-v1"
+        ],
+        "x-required-scope": "read:nodes"
+      }
+    },
+    "/v1/ext/nodes/{node_id}/profile": {
+      "get": {
+        "operationId": "node_profile_v1_ext_nodes__node_id__profile_get",
+        "parameters": [
+          {
+            "in": "path",
+            "name": "node_id",
+            "required": true,
+            "schema": {
+              "title": "Node Id",
+              "type": "string"
+            }
+          },
+          {
+            "in": "query",
+            "name": "hours",
+            "required": false,
+            "schema": {
+              "default": 24,
+              "maximum": 720,
+              "minimum": 1,
+              "title": "Hours",
+              "type": "integer"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "content": {
+              "application/json": {
+                "schema": {}
+              }
+            },
+            "description": "Successful Response"
+          },
+          "404": {
+            "description": "not_found"
+          },
+          "422": {
+            "description": "bad_node_id"
+          }
+        },
+        "security": [
+          {
+            "BearerToken": [
+              "read:nodes"
+            ]
+          }
+        ],
+        "summary": "Профил на възел: име, регистър, откъде го чуваме (№16)",
+        "tags": [
+          "ext-v1"
+        ],
+        "x-required-scope": "read:nodes"
+      }
+    },
+    "/v1/ext/notify": {
+      "post": {
+        "operationId": "notify_send_v1_ext_notify_post",
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/NotifyIn"
+              }
+            }
+          },
+          "required": true
+        },
+        "responses": {
+          "200": {
+            "content": {
+              "application/json": {
+                "schema": {}
+              }
+            },
+            "description": "Successful Response"
+          },
+          "404": {
+            "description": "channel_not_found"
+          },
+          "422": {
+            "description": "лош channel/kind/severity/link"
+          },
+          "429": {
+            "description": "rate_limited"
+          },
+          "502": {
+            "description": "нито един канал не доставя; data.results казва защо"
+          }
+        },
+        "security": [
+          {
+            "BearerToken": [
+              "write:notify"
+            ]
+          }
+        ],
+        "summary": "Известие от друг продукт през каналите на Гейта — обхват write:notify",
+        "tags": [
+          "ext-v1"
+        ],
+        "x-required-scope": "write:notify"
+      }
+    },
+    "/v1/ext/packets": {
+      "get": {
+        "operationId": "packets_v1_ext_packets_get",
+        "parameters": [
+          {
+            "description": "курсор (next_cursor) или ISO-8601 време",
+            "in": "query",
+            "name": "before",
+            "required": false,
+            "schema": {
+              "anyOf": [
+                {
+                  "type": "string"
+                },
+                {
+                  "type": "null"
+                }
+              ],
+              "description": "курсор (next_cursor) или ISO-8601 време",
+              "title": "Before"
+            }
+          },
+          {
+            "in": "query",
+            "name": "limit",
+            "required": false,
+            "schema": {
+              "default": 100,
+              "maximum": 500,
+              "minimum": 1,
+              "title": "Limit",
+              "type": "integer"
+            }
+          },
+          {
+            "description": "само от този подател (!hex)",
+            "in": "query",
+            "name": "from",
+            "required": false,
+            "schema": {
+              "anyOf": [
+                {
+                  "type": "string"
+                },
+                {
+                  "type": "null"
+                }
+              ],
+              "description": "само от този подател (!hex)",
+              "title": "From"
+            }
+          },
+          {
+            "in": "query",
+            "name": "channel",
+            "required": false,
+            "schema": {
+              "anyOf": [
+                {
+                  "type": "string"
+                },
+                {
+                  "type": "null"
+                }
+              ],
+              "title": "Channel"
+            }
+          },
+          {
+            "in": "query",
+            "name": "portnum",
+            "required": false,
+            "schema": {
+              "anyOf": [
+                {
+                  "type": "integer"
+                },
+                {
+                  "type": "null"
+                }
+              ],
+              "title": "Portnum"
+            }
+          },
+          {
+            "description": "само чути през този гейт (!hex)",
+            "in": "query",
+            "name": "gateway",
+            "required": false,
+            "schema": {
+              "anyOf": [
+                {
+                  "type": "string"
+                },
+                {
+                  "type": "null"
+                }
+              ],
+              "description": "само чути през този гейт (!hex)",
+              "title": "Gateway"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/PacketPage"
+                }
+              }
+            },
+            "description": "Successful Response"
+          },
+          "422": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/HTTPValidationError"
+                }
+              }
+            },
+            "description": "Validation Error"
+          }
+        },
+        "security": [
+          {
+            "BearerToken": [
+              "read:packets"
+            ]
+          }
+        ],
+        "summary": "Mesh пакети (mg.packet.v1), курсорно страниране към по-старите",
+        "tags": [
+          "ext-v1"
+        ],
+        "x-required-scope": "read:packets"
+      }
+    },
+    "/v1/ext/packets/{from_node}/{packet_id}/heard": {
+      "get": {
+        "operationId": "packet_heard_v1_ext_packets__from_node___packet_id__heard_get",
+        "parameters": [
+          {
+            "in": "path",
+            "name": "from_node",
+            "required": true,
+            "schema": {
+              "title": "From Node",
+              "type": "string"
+            }
+          },
+          {
+            "in": "path",
+            "name": "packet_id",
+            "required": true,
+            "schema": {
+              "title": "Packet Id",
+              "type": "integer"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "content": {
+              "application/json": {
+                "schema": {}
+              }
+            },
+            "description": "Successful Response"
+          },
+          "422": {
+            "description": "bad_node_id"
+          }
+        },
+        "security": [
+          {
+            "BearerToken": [
+              "read:packets"
+            ]
+          }
+        ],
+        "summary": "Кой гейт през кой мост е чул пакета (по ключ from+id)",
+        "tags": [
+          "ext-v1"
+        ],
+        "x-required-scope": "read:packets"
+      }
+    },
+    "/v1/ext/timeline": {
+      "get": {
+        "operationId": "timeline_ep_v1_ext_timeline_get",
+        "parameters": [
+          {
+            "in": "query",
+            "name": "hours",
+            "required": false,
+            "schema": {
+              "default": 24,
+              "maximum": 72,
+              "minimum": 1,
+              "title": "Hours",
+              "type": "integer"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "content": {
+              "application/json": {
+                "schema": {}
+              }
+            },
+            "description": "Successful Response"
+          },
+          "422": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/HTTPValidationError"
+                }
+              }
+            },
+            "description": "Validation Error"
+          }
+        },
+        "security": [
+          {
+            "BearerToken": [
+              "read:analytics"
+            ]
+          }
+        ],
+        "summary": "Времева линия: час по час гейтове, защити, зони, маркери на промени и дупки (№16)",
+        "tags": [
+          "ext-v1"
+        ],
+        "x-required-scope": "read:analytics"
+      }
+    },
+    "/v1/ext/zones/flows": {
+      "get": {
+        "operationId": "zone_flows_v1_ext_zones_flows_get",
+        "parameters": [
+          {
+            "in": "query",
+            "name": "hours",
+            "required": false,
+            "schema": {
+              "default": 24,
+              "maximum": 720,
+              "minimum": 1,
+              "title": "Hours",
+              "type": "integer"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "content": {
+              "application/json": {
+                "schema": {}
+              }
+            },
+            "description": "Successful Response"
+          },
+          "422": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/HTTPValidationError"
+                }
+              }
+            },
+            "description": "Validation Error"
+          }
+        },
+        "security": [
+          {
+            "BearerToken": [
+              "read:zones"
+            ]
+          }
+        ],
+        "summary": "Потоци между зоните (allow/deny/monitor)",
+        "tags": [
+          "ext-v1"
+        ],
+        "x-required-scope": "read:zones"
+      }
+    }
+  },
+  "x-api-version": "v1",
+  "x-scopes": {
+    "events:subscribe": "WebSocket /v1/ext/ws (канали според read: обхватите)",
+    "read:analytics": "метрики и аномалии",
+    "read:bridges": "мостове (здраве, броячи на защитите)",
+    "read:critical": "критични събития и здраве на Гейта (само четене)",
+    "read:gateways": "гейтове (доверие, зона, броячи)",
+    "read:names": "общи имена, кратки имена и цветови слот на нодове (nm.entity.v1)",
+    "read:nodes": "възли, атрибути с източник/доверие, пътища",
+    "read:packets": "пакети, „чут от“ (heard), курсорно страниране",
+    "read:zones": "потоци между зоните",
+    "write:anomalies": "потвърждаване (ack) на аномалия — запис, не се поражда от read:*",
+    "write:filters": "чернова на филтър от контекст и активиране",
+    "write:names": "локален прякор на нод (PUT /v1/ext/names) — само в Гейта, никога в mesh; с одит",
+    "write:notify": "изпращане на известие през каналите на Гейта (POST /v1/ext/notify) — запис в журнала на доставките"
+  },
+  "x-websocket": {
+    "auth": {
+      "close_codes": {
+        "4400": "първото съобщение не е {auth}",
+        "4401": "лош токен",
+        "4403": "няма events:subscribe",
+        "4408": "няма auth за 5 s",
+        "4429": "твърде много клиенти"
+      },
+      "first_message": {
+        "auth": "<token>"
+      },
+      "needs_scope": "events:subscribe",
+      "timeout_s": 5
+    },
+    "backpressure": "опашка 500 съобщения на клиент; при препълване се изпуска най-старото и клиентът получава {type: lag, dropped, dropped_total}",
+    "channels": {
+      "anomaly": {
+        "needs_scope": "read:analytics",
+        "schema": "mg.anomaly.v1"
+      },
+      "bridge.counters": {
+        "needs_scope": "read:bridges",
+        "schema": "mg.bridge.counters.v1"
+      },
+      "critical": {
+        "needs_scope": "read:critical",
+        "schema": "mg.critical.v1"
+      },
+      "filter.changed": {
+        "needs_scope": "read:zones",
+        "schema": "mg.filter.changed.v1"
+      },
+      "gateway.state": {
+        "needs_scope": "read:gateways",
+        "schema": "mg.gateway.state.v1"
+      },
+      "node.enriched": {
+        "needs_scope": "read:nodes",
+        "schema": "mg.node.enriched.v1"
+      },
+      "packet": {
+        "needs_scope": "read:packets",
+        "schema": "mg.packet.v1"
+      }
+    },
+    "client_messages": {
+      "ping": 1,
+      "sub": [
+        "канал",
+        "…"
+      ],
+      "unsub": [
+        "канал",
+        "…"
+      ]
+    },
+    "path": "/v1/ext/ws",
+    "server_messages": [
+      "ready",
+      "subscribed",
+      "event",
+      "lag",
+      "ping",
+      "pong",
+      "error"
+    ]
+  }
+}
